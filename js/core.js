@@ -1,4 +1,4 @@
-const VERSION='11';
+const VERSION='12';
 // ───────── Popi : état, niveaux, soins, boss ─────────
 const LV=['Débutante','Motivée','Régulière','Tonique','Solide','Déterminée','Athlète','Reine de la salle','Légende'];
 const QUESTS=[
