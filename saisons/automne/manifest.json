@@ -1,0 +1,315 @@
+{
+ "season": "automne",
+ "zones": [
+  {
+   "index": 0,
+   "id": "prairie",
+   "nom": "Prairie",
+   "progress_start": 0.0,
+   "progress_end": 0.125
+  },
+  {
+   "index": 1,
+   "id": "village",
+   "nom": "Village",
+   "progress_start": 0.125,
+   "progress_end": 0.25
+  },
+  {
+   "index": 2,
+   "id": "foret",
+   "nom": "Forêt",
+   "progress_start": 0.25,
+   "progress_end": 0.375
+  },
+  {
+   "index": 3,
+   "id": "marais",
+   "nom": "Marais brumeux",
+   "progress_start": 0.375,
+   "progress_end": 0.5
+  },
+  {
+   "index": 4,
+   "id": "riviere",
+   "nom": "Rivière et pont",
+   "progress_start": 0.5,
+   "progress_end": 0.625
+  },
+  {
+   "index": 5,
+   "id": "champs",
+   "nom": "Champs et moulin",
+   "progress_start": 0.625,
+   "progress_end": 0.75
+  },
+  {
+   "index": 6,
+   "id": "cimetiere",
+   "nom": "Cimetière",
+   "progress_start": 0.75,
+   "progress_end": 0.875
+  },
+  {
+   "index": 7,
+   "id": "chateau",
+   "nom": "Château",
+   "progress_start": 0.875,
+   "progress_end": 1.0
+  }
+ ],
+ "layers": {
+  "clouds": {
+   "speed": 0.08,
+   "width": 2232,
+   "tiles": [
+    {
+     "file": "clouds_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "clouds_1.webp",
+     "x": 2000,
+     "w": 232
+    }
+   ]
+  },
+  "far": {
+   "speed": 0.2,
+   "width": 3960,
+   "tiles": [
+    {
+     "file": "far_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "far_1.webp",
+     "x": 2000,
+     "w": 1960
+    }
+   ]
+  },
+  "midfar": {
+   "speed": 0.35,
+   "width": 6120,
+   "tiles": [
+    {
+     "file": "midfar_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "midfar_1.webp",
+     "x": 2000,
+     "w": 2000
+    },
+    {
+     "file": "midfar_2.webp",
+     "x": 4000,
+     "w": 2000
+    },
+    {
+     "file": "midfar_3.webp",
+     "x": 6000,
+     "w": 120
+    }
+   ]
+  },
+  "mid": {
+   "speed": 0.55,
+   "width": 9000,
+   "tiles": [
+    {
+     "file": "mid_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "mid_1.webp",
+     "x": 2000,
+     "w": 2000
+    },
+    {
+     "file": "mid_2.webp",
+     "x": 4000,
+     "w": 2000
+    },
+    {
+     "file": "mid_3.webp",
+     "x": 6000,
+     "w": 2000
+    },
+    {
+     "file": "mid_4.webp",
+     "x": 8000,
+     "w": 1000
+    }
+   ]
+  },
+  "nearback": {
+   "speed": 0.8,
+   "width": 12600,
+   "tiles": [
+    {
+     "file": "nearback_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "nearback_1.webp",
+     "x": 2000,
+     "w": 2000
+    },
+    {
+     "file": "nearback_2.webp",
+     "x": 4000,
+     "w": 2000
+    },
+    {
+     "file": "nearback_3.webp",
+     "x": 6000,
+     "w": 2000
+    },
+    {
+     "file": "nearback_4.webp",
+     "x": 8000,
+     "w": 2000
+    },
+    {
+     "file": "nearback_5.webp",
+     "x": 10000,
+     "w": 2000
+    },
+    {
+     "file": "nearback_6.webp",
+     "x": 12000,
+     "w": 600
+    }
+   ]
+  },
+  "near": {
+   "speed": 1.0,
+   "width": 15480,
+   "tiles": [
+    {
+     "file": "near_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "near_1.webp",
+     "x": 2000,
+     "w": 2000
+    },
+    {
+     "file": "near_2.webp",
+     "x": 4000,
+     "w": 2000
+    },
+    {
+     "file": "near_3.webp",
+     "x": 6000,
+     "w": 2000
+    },
+    {
+     "file": "near_4.webp",
+     "x": 8000,
+     "w": 2000
+    },
+    {
+     "file": "near_5.webp",
+     "x": 10000,
+     "w": 2000
+    },
+    {
+     "file": "near_6.webp",
+     "x": 12000,
+     "w": 2000
+    },
+    {
+     "file": "near_7.webp",
+     "x": 14000,
+     "w": 1480
+    }
+   ]
+  },
+  "front": {
+   "speed": 1.4,
+   "width": 21240,
+   "tiles": [
+    {
+     "file": "front_0.webp",
+     "x": 0,
+     "w": 2000
+    },
+    {
+     "file": "front_1.webp",
+     "x": 2000,
+     "w": 2000
+    },
+    {
+     "file": "front_2.webp",
+     "x": 4000,
+     "w": 2000
+    },
+    {
+     "file": "front_3.webp",
+     "x": 6000,
+     "w": 2000
+    },
+    {
+     "file": "front_4.webp",
+     "x": 8000,
+     "w": 2000
+    },
+    {
+     "file": "front_5.webp",
+     "x": 10000,
+     "w": 2000
+    },
+    {
+     "file": "front_6.webp",
+     "x": 12000,
+     "w": 2000
+    },
+    {
+     "file": "front_7.webp",
+     "x": 14000,
+     "w": 2000
+    },
+    {
+     "file": "front_8.webp",
+     "x": 16000,
+     "w": 2000
+    },
+    {
+     "file": "front_9.webp",
+     "x": 18000,
+     "w": 2000
+    },
+    {
+     "file": "front_10.webp",
+     "x": 20000,
+     "w": 1240
+    }
+   ]
+  }
+ },
+ "design_height": 800,
+ "reference_screen_width": 1080,
+ "travel_px_near_layer": 14400,
+ "popi_screen_x": 360,
+ "popi_feet_y": 664,
+ "overlay": "overlay.webp",
+ "draw_order": [
+  "clouds",
+  "far",
+  "midfar",
+  "mid",
+  "nearback",
+  "near",
+  "front"
+ ]
+}

@@ -44,7 +44,7 @@ function terrLabel(p){if(p>=KM_REG-.05)return'Devant le château';const r=regIdx
 const hillP=(y,amp,ph,col,x0,x1)=>{let d=`M${x0} 270L${x0} ${y}`;for(let x=x0;x<=x1;x+=30)d+=`L${x} ${(y+Math.sin((x+ph)/52)*amp+Math.sin((x+ph)/23)*amp*.4).toFixed(1)}`;return`<path d="${d}L${x1} 270z" fill="${col}"/>`};
 function camT(p){const r=regIdx(),x=p*UNIT,cam=x-PX,y=gnd(x,r)+20,a=Math.max(-20,Math.min(20,Math.atan(slopeAt(x,r))*180/Math.PI)),dist=KM_REG-p,k=1-Math.min(dist,KM_REG)/KM_REG;
  return{cam:`translate(${(-cam).toFixed(1)} 0)`,h0:`translate(${(-cam*.3).toFixed(1)} 0)`,h1:`translate(${(-cam*.55).toFixed(1)} 0)`,h2:`translate(${(-cam*.8).toFixed(1)} 0)`,pop:`translate(${PX} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`,fx:`translate(${PX} ${y.toFixed(1)})`,gh:`translate(318 150) scale(${(.16+.3*k).toFixed(3)})`,gho:Math.max(0,Math.min(1,(dist-6)/2))*.85}}
-function heroSVG(){const r=regIdx(),R=curReg(),nx=REGIONS[(r+1)%4],p=S.trip.pos,T=camT(p),h=new Date().getHours(),night=isNight(),dusk=!night&&((h>=18&&h<21)||(h>=6&&h<8)),sky=night?['#2C3A7C','#7571BD']:dusk?['#FFCBB8','#C9B6F2']:R.sky,f=fxOn(),m=petMood(),t=speedTier(),castleX=KM_REG*UNIT,vx=VILLAGE_KM*UNIT,x0=-160,x1=castleX+330;
+function heroVec(){const r=regIdx(),R=curReg(),nx=REGIONS[(r+1)%4],p=S.trip.pos,T=camT(p),h=new Date().getHours(),night=isNight(),dusk=!night&&((h>=18&&h<21)||(h>=6&&h<8)),sky=night?['#2C3A7C','#7571BD']:dusk?['#FFCBB8','#C9B6F2']:R.sky,f=fxOn(),m=petMood(),t=speedTier(),castleX=KM_REG*UNIT,vx=VILLAGE_KM*UNIT,x0=-160,x1=castleX+330;
  let s=`<svg id="wsvg" class="sc wsc ${t===2?'fast':''}" viewBox="0 0 360 270" role="img" aria-label="${R.n}"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="360" height="270" fill="url(#hsky)"/>`;
  if(night){for(let i=0;i<22;i++)s+=`<circle class="twinkle tw" style="animation-delay:-${(i*.6)%4}s" cx="${(i*53)%350+5}" cy="${(i*31)%110+8}" r="${i%4?1:1.7}" fill="#fff"/>`;s+=`<circle cx="300" cy="50" r="20" fill="#FFF3C4"/><circle cx="294" cy="44" r="3" fill="#F2DFA0" opacity=".7"/><circle cx="306" cy="57" r="4.4" fill="#F2DFA0" opacity=".6"/>`}
  else s+=r===3?`<circle cx="300" cy="50" r="17" fill="#fff" opacity=".9"/>`:`<circle cx="300" cy="50" r="${dusk?24:21}" fill="${dusk?'#FFE0C2':r===1?'#FFE88A':'#FFF0A6'}"/><circle class="glow" cx="300" cy="50" r="34" fill="#FFF6C8" opacity=".35"/>`;
@@ -99,14 +99,16 @@ function heroSVG(){const r=regIdx(),R=curReg(),nx=REGIONS[(r+1)%4],p=S.trip.pos,
   if(f.k==='toy')s+=`<g transform="translate(92 0)"><g class="ballb">${spBall(0,0,1.8)}</g></g>`+sparkle(-40,-90,1.6,0)+sparkle(50,-100,1.4,.6)}
  return s+'</g></svg>'}
 function heroFoot(){const arr=atCastle(),left=+(KM_REG-S.trip.pos).toFixed(1);
- return`<div class="vfoot2"><div class="bar" style="background:#E4EEF0"><i id="wprog" style="width:${S.trip.pos/KM_REG*100}%"></i></div><div class="row between small muted" style="margin-top:6px"><span id="wlab">${terrLabel(S.trip.pos)}</span><span id="wkm">${arr?'Au château !':f1(left)+' km du château'}</span></div></div>`}
+ return`<div class="vfoot2"><div class="bar" style="background:#E4EEF0"><i id="wprog" style="width:${S.trip.pos/KM_REG*100}%"></i></div><div class="row between small muted" style="margin-top:6px"><span id="wlab">${locLabel(S.trip.pos)}</span><span id="wkm">${arr?'Au château !':f1(left)+' km du château'}</span></div></div>`}
 const heroChip=()=>{const R=curReg();return`<span class="chip vs">${R.se} · ${R.t}°</span>`};
 
 // ── animation : Popi avance vraiment quand on gagne des kilomètres ──
 let WALK=null;const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function setCam(p){const g=id=>document.getElementById(id);if(!g('wcam'))return false;const T=camT(p);
- g('wcam').setAttribute('transform',T.cam);g('wh0').setAttribute('transform',T.h0);g('wh1').setAttribute('transform',T.h1);g('wh2').setAttribute('transform',T.h2);g('wpopi').setAttribute('transform',T.pop);g('wfx').setAttribute('transform',T.fx);g('wghost').setAttribute('transform',T.gh);g('wghost').setAttribute('opacity',T.gho);
- const l=g('wlab'),k=g('wkm'),b=g('wprog');if(l)l.textContent=terrLabel(p);if(k)k.textContent=p>=KM_REG-.05?'Au château !':f1(+(KM_REG-p).toFixed(1))+' km du château';if(b)b.style.width=(p/KM_REG*100)+'%';return true}
+function setCam(p){const g=id=>document.getElementById(id);let ok=false;
+ if(g('wimg')){setCamImg(p);ok=true}
+ else if(g('wcam')){const T=camT(p);g('wcam').setAttribute('transform',T.cam);g('wh0').setAttribute('transform',T.h0);g('wh1').setAttribute('transform',T.h1);g('wh2').setAttribute('transform',T.h2);g('wpopi').setAttribute('transform',T.pop);g('wfx').setAttribute('transform',T.fx);g('wghost').setAttribute('transform',T.gh);g('wghost').setAttribute('opacity',T.gho);ok=true}
+ if(!ok)return false;
+ const l=g('wlab'),k=g('wkm'),b=g('wprog');if(l)l.textContent=locLabel(p);if(k)k.textContent=p>=KM_REG-.05?'Au château !':f1(+(KM_REG-p).toFixed(1))+' km du château';if(b)b.style.width=(p/KM_REG*100)+'%';return true}
 let LOOP=0;
 const walkP=(w,now)=>w.from+(w.to-w.from)*ease(Math.min(1,(now-w.t0)/w.dur));
 function walkLoop(tok){const sv=document.getElementById('wsvg');if(tok!==LOOP||!WALK||!sv)return;const w=WALK,now=performance.now();
