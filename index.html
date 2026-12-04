@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ma forme au féminin</title><meta name="theme-color" content="#CFE8F5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma forme"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>:root{
+  /* Plan : poudre rosée, lavande, menthe, pêche. Fond crème rosé, encre prune. Quicksand pour l'interface, Instrument Serif pour les chiffres et titres de niveau. */
+  --bg:#F6FAF5; --card:#FFFFFF; --ink:#2E4054; --ink2:#5F7585; --line:#E1EDEE;
+  --rose:#D4E9F8; --rose-d:#3F86B8; --rose-dd:#2A6590; --lav:#E4F4D8; --mint:#D3F0E2; --peach:#FFEFC0; --butter:#FFF3BE; --sky:#DCEAF8;
+  --sh:0 8px 28px rgba(70,125,155,.10); --sh2:0 2px 8px rgba(70,125,155,.08);
+  --f:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif; --fd:'Instrument Serif',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--f);font-weight:500;color:var(--ink);background:radial-gradient(1200px 600px at 10% -10%,#DDF0E6 0,transparent 60%),radial-gradient(900px 600px at 100% 0,#DDF3E4 0,transparent 55%),#EAF4EE;display:flex;justify-content:center;align-items:center;font-size:15px;line-height:1.4}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6FB1DC;outline-offset:2px;border-radius:10px}
+.ic{flex:none;display:block}
+#app{position:relative;width:100%;max-width:430px;height:100%;max-height:920px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:520px){#app{height:min(900px,96%);border-radius:38px;box-shadow:0 30px 80px rgba(70,115,145,.22),0 0 0 10px #fff}}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 18px 28px;scroll-behavior:smooth}
+main::-webkit-scrollbar{width:0}
+h1,h2,h3{font-weight:700;line-height:1.15}
+.serif{font-family:var(--fd);font-weight:400}
+.muted{color:var(--ink2)}
+.small{font-size:12.5px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--sh)}
+.card.soft{box-shadow:var(--sh2);border:1px solid var(--line)}
+.sec{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{font-size:17px}
+.sec a,.link{color:var(--rose-dd);font-weight:700;font-size:13px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:var(--lav);font-size:12.5px;font-weight:700;white-space:nowrap}
+.chip.sel{background:var(--rose-d);color:#fff}
+.chip.mint{background:var(--mint)}.chip.peach{background:var(--peach)}.chip.butter{background:var(--butter)}.chip.sky{background:var(--sky)}.chip.rose{background:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 6px;margin:0 -18px;scroll-snap-type:x proximity}
+.hscroll::-webkit-scrollbar{height:0}
+.hscroll>*{scroll-snap-align:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:99px;font-weight:700;font-size:15px;background:linear-gradient(135deg,#6FB1DC,#3F86B8);color:#fff;box-shadow:0 8px 18px rgba(194,85,119,.28);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--rose-dd);box-shadow:none;border:1.5px solid var(--rose)}
+.btn.soft{background:var(--rose);color:var(--rose-dd);box-shadow:none}
+.btn[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--sh2)}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#D4E9F8,#DDF3E4);display:grid;place-items:center;font-family:var(--fd);font-size:24px;color:var(--rose-dd);flex:none}
+.coin{display:inline-flex;align-items:center;gap:6px;background:#fff;padding:6px 12px;border-radius:99px;box-shadow:var(--sh2);font-weight:700;font-size:14px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8EC5E6,#3F86B8);transition:width .6s}
+.hero{background:linear-gradient(135deg,#D7ECF8 0%,#DDF3E4 100%);border-radius:28px;padding:18px;position:relative;overflow:hidden}
+.hero .lvl{font-family:var(--fd);font-size:54px;line-height:.9;color:var(--rose-dd)}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.45)}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fd);font-size:28px;font-weight:400}
+.q{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#fff;box-shadow:var(--sh2);width:100%;text-align:left}
+.q .box{width:26px;height:26px;border-radius:9px;border:2px solid var(--rose);display:grid;place-items:center;flex:none;color:#fff}
+.q.done .box{background:var(--rose-d);border-color:var(--rose-d)}
+.q.done .t{text-decoration:line-through;color:var(--ink2)}
+.pill{font-size:11.5px;font-weight:700;color:var(--rose-dd);background:var(--rose);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.seg{display:flex;background:#fff;border-radius:99px;padding:4px;box-shadow:var(--sh2)}
+.seg button{flex:1;padding:9px;border-radius:99px;font-weight:700;color:var(--ink2)}
+.seg button.on{background:var(--rose-d);color:#fff}
+nav{display:flex;justify-content:space-around;padding:8px 8px 12px;background:#fff;box-shadow:0 -6px 24px rgba(70,125,155,.08);border-radius:26px 26px 0 0}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:18px;color:var(--ink2);font-size:11px;font-weight:700;min-width:62px}
+nav button.on{background:var(--rose);color:var(--rose-dd)}
+.zic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c)}
+.ex{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border-radius:20px;box-shadow:var(--sh2);width:100%;text-align:left}
+.ex h3{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#EDF4F1;color:var(--ink2)}
+.tag.warn{background:var(--butter);color:#8A6A12}
+.tag.ok{background:var(--mint);color:#2B6B4C}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:11px 16px;box-shadow:var(--sh2)}
+.search input{border:0;outline:0;background:none;flex:1;min-width:0}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.field:last-child{border:0}
+.field input[type=number],.field input[type=text]{width:92px;text-align:right;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#FCFFFD;font-weight:700}
+.field input[type=text]{width:130px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--rose-dd);display:grid;place-items:center}
+.stepper b{min-width:44px;text-align:center}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;border-radius:22px;padding:14px;box-shadow:var(--sh2);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.item .pic{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:var(--lav);color:var(--rose-dd)}
+.item.locked .pic{background:#EDF4F1;color:#AEBFC9}
+.item.own .pic{background:var(--mint);color:#2B6B4C}
+.item .btn{padding:8px 14px;font-size:13px;box-shadow:none}
+.slot{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;background:var(--mint);color:#2B6B4C}
+.slot.empty{background:none;border:2px dashed #D3E0E6;color:#C4D3DB}
+.ov{position:absolute;inset:0;background:rgba(58,48,66,.42);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:30px 30px 0 0;padding:10px 18px 26px;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:#D3E0E6;margin:0 auto 14px}
+.modal{align-items:center;justify-content:center;padding:24px}
+.modal .box{background:#fff;border-radius:30px;padding:26px 22px;text-align:center;width:100%;animation:pop .35s cubic-bezier(.2,1.2,.3,1)}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes pop{from{transform:scale(.85);opacity:0}}
+.run{position:absolute;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
+.run main{padding-top:6px}
+.diag{background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:26px;padding:10px;border:1.5px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.diag svg{width:100%;height:210px;display:block}
+.diag.big svg{height:250px}
+.diag .cap{text-align:center;font-weight:700;color:var(--c);margin-top:4px;min-height:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair svg{width:100%;height:130px;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:18px}
+.pair b{display:block;text-align:center;font-size:11px;letter-spacing:.1em;color:var(--c);margin-top:4px}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps li i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--rose);color:var(--rose-dd);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.tip{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--c2,var(--lav));margin-top:10px}
+.toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#2E4054;color:#fff;padding:10px 16px;border-radius:99px;z-index:40;font-weight:700;font-size:13.5px;animation:pop .3s;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.spark{animation:twinkle 1.6s infinite}
+@keyframes twinkle{50%{transform:scale(1.15) rotate(8deg)}}
+.badge{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border-radius:18px;box-shadow:var(--sh2)}
+.badge.off{opacity:.55}
+.badge .pic{width:42px;height:42px;border-radius:14px;background:var(--butter);display:grid;place-items:center;color:#9A7410;flex:none}
+.mini{height:6px;border-radius:9px;background:#E1EDEE;overflow:hidden;margin-top:6px}.mini i{display:block;height:100%;background:var(--rose-d);border-radius:9px}
+.uni{background:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:2px solid transparent;box-shadow:var(--sh2)}
+.uni.on{border-color:var(--rose-d)}
+.draft{background:#fff;border-radius:20px;padding:12px;box-shadow:var(--sh2)}
+.note{font-size:12.5px;color:var(--ink2);background:#fff;border:1px dashed #D3E0E6;border-radius:14px;padding:8px 12px}
+
+/* ───── v2 : papier découpé, bleu / vert / jaune ───── */
+:root{--rose:#D4E9F8;--lav:#E4F4D8;--mint:#D3F0E2;--peach:#FFE3CF;--butter:#FFF1B8;--sky:#D8EBFA;--bg:#F6FAF5}
+body{background:radial-gradient(1000px 600px at 8% -8%,#DDF0E6 0,transparent 60%),radial-gradient(900px 600px at 100% 0,#FFF3C4 0,transparent 55%),#EAF4EE}
+.ic.pc{overflow:visible}
+.card{border:2px solid #fff;box-shadow:0 2px 0 rgba(95,150,185,.20),0 14px 24px -12px rgba(70,125,155,.28)}
+.card.soft{border:2px solid #fff;box-shadow:0 2px 0 rgba(95,150,185,.14),0 8px 16px -10px rgba(70,125,155,.22)}
+.item,.ex,.q,.badge,.uni,.coin,.search{border:2px solid #fff;box-shadow:0 2px 0 rgba(95,150,185,.16),0 8px 16px -10px rgba(70,125,155,.22)}
+.btn{box-shadow:0 3px 0 #2A6590,0 10px 18px -8px rgba(42,101,144,.5);background:linear-gradient(180deg,#6FB1DC,#3F86B8)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2A6590}
+.btn.ghost,.btn.soft{box-shadow:0 2px 0 rgba(95,150,185,.25)}
+.btn[disabled]{box-shadow:none}
+.hero{background:linear-gradient(135deg,#D7ECF8 0%,#DDF3E4 60%,#FFF3BE 130%);border:2px solid #fff;box-shadow:0 3px 0 rgba(95,150,185,.2),0 16px 28px -14px rgba(70,125,155,.4)}
+.chip{box-shadow:0 1px 0 rgba(95,150,185,.18)}
+.chip.sel{box-shadow:0 2px 0 #2A6590}
+.tag.i1{background:var(--mint);color:#2B6B4C}.tag.i2{background:var(--butter);color:#8A6A12}.tag.i3{background:var(--peach);color:#A04D2B}
+.zic{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);width:50px;height:50px;border-radius:18px}
+nav button.on{background:var(--rose)}
+nav button .ic{margin-bottom:-2px}
+.badgeN{position:absolute;top:-3px;right:-3px;background:var(--rose-d);color:#fff;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:grid;place-items:center}
+.petcard{display:flex;align-items:center;gap:8px;padding:12px 16px 12px 8px}
+.petbtn{flex:none}
+.bubble{background:var(--butter);border-radius:16px 16px 16px 4px;padding:9px 12px;font-weight:700;font-size:13.5px;margin-top:4px;display:inline-block}
+.boss .hp{height:14px;border-radius:99px;background:#E1EDEE;margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.boss .hp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F7CB52,#6CBF8B);transition:width .6s}
+.scenebox{border-radius:28px;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 0 rgba(95,150,185,.25),0 18px 28px -14px rgba(70,125,155,.45);background:#EAF6EC}
+.scene{display:block;width:100%;height:auto}
+.scene [data-act]:hover{fill:rgba(95,168,220,.08)}
+.bob{animation:bob 1.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.mpet{display:block}
+.item .pic{background:linear-gradient(180deg,#F3FAF6,#E7F3EC);color:inherit;width:76px;height:64px}
+.item.locked .pic{opacity:.45;filter:grayscale(.6)}
+.diag{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,#fff),color-mix(in srgb,var(--c) 18%,#fff));border:2px solid #fff;box-shadow:0 2px 0 rgba(95,150,185,.18),0 12px 20px -12px rgba(70,125,155,.3)}
+.diag svg,.pair svg{filter:drop-shadow(0 1.5px 0 rgba(46,64,84,.16))}
+.pair svg{background:color-mix(in srgb,var(--c) 8%,#fff)}
+.sheet{background:var(--bg)}
+.q .box{border-color:var(--rose-d)}
+.avatar{background:linear-gradient(135deg,#D4E9F8,#E4F4D8)}
+.hscroll{scroll-padding:0 18px}
+.zic{width:54px;height:54px}
+.petcard .row{flex-wrap:wrap}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ps" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="0" flood-color="#2E4054" flood-opacity=".2"/></filter></defs></svg><div id="app"></div>
+<script>const IC={
+home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8z"/>',
+dumbbell:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z"/>',
+user:'<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.8 3.4-5.8 7-5.8s6.4 2 7 5.8"/>',
+play:'<path d="M8 5.5v13l11-6.5-11-6.5z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+close:'<path d="M6 6l12 12M18 6L6 18"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 1.8 1.8 2C11 8.5 11 5.5 12 3z"/>',
+star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8L12 3.5z"/>',
+lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M8.5 20h7"/>',
+tape:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M10.5 8v4M14 8v3M17.5 8v4"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+drop:'<path d="M12 3.5s6 6 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3.5 12 3.5z"/>',
+chevR:'<path d="M9 5l7 7-7 7"/>',
+chevL:'<path d="M15 5l-7 7 7 7"/>',
+bolt:'<path d="M13 3L5.5 13H11l-1 8 8-10.5h-5.5L13 3z"/>',
+calendar:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+leaf:'<path d="M12 20c-5-1-8-5-8-11 5 0 8 3 8 7 0-4 3-7 8-7 0 6-3 10-8 11z"/><path d="M12 20v-7"/>',
+sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/>',
+butterfly:'<path d="M12 8c-1.5-3-5-4.5-7-3-2 1.5-1 5 1 6.5-1.5 1.5-1.5 5 1 6 2.5 1 4-1 5-3.5 1 2.5 2.5 4.5 5 3.5 2.5-1 2.5-4.5 1-6 2-1.5 3-5 1-6.5-2-1.5-5.5 0-7 3z"/><path d="M12 8v9"/>',
+hand:'<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.5-3L4 13.8a1.5 1.5 0 0 1 2.3-1.9L8 13.5"/>',
+bow:'<path d="M12 12L5 7.5v9L12 12zM12 12l7-4.5v9L12 12z"/><circle cx="12" cy="12" r="1.5"/><path d="M12 13.5l-2.5 6M12 13.5l2.5 6"/>',
+bag:'<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+petal:'<path d="M12 3c3.5 3 5 6 5 9a5 5 0 0 1-10 0c0-3 1.5-6 5-9z"/><path d="M12 20v-8"/>',
+gem:'<path d="M7 4h10l4 5-9 11L3 9l4-5z"/><path d="M3 9h18M9 4L7.5 9 12 20l4.5-11L15 4"/>',
+moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+watering:'<path d="M5 10h9l-.6 7.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L5 10z"/><path d="M14 12.5l5.5-3.5M5 11.5H3M8 10V8.5h3V10"/>',
+bench:'<path d="M3.5 11h17M5 11v8M19 11v8M6 15.5h12M4.5 8.5h15"/>',
+lantern:'<path d="M9.5 3.5h5M12 3.5V5M8.5 5h7l1.5 4v7.5l-1.5 3h-7L7 16.5V9l1.5-4zM12 9v7"/>',
+fountain:'<path d="M12 5v5M9.5 8c.7-2.2 4.3-2.2 5 0M4 13h16l-1.5 6.5h-13L4 13zM8 13v-1.5M16 13v-1.5"/>',
+greenhouse:'<path d="M4 20V10.5l8-6.5 8 6.5V20H4zM4 10.5h16M12 4v16M9 20v-6M15 20v-6"/>',
+blanket:'<path d="M4 7.5c2.7-2 5 1.5 8 0s5.3 2 8 0V17c-2.7 2-5-1.5-8 0s-5.3-2-8 0V7.5z"/><path d="M9 8.5v8.5M15 8v8.5"/>',
+candle:'<path d="M12 3.5c1.6 2 1.6 3.2 0 4.2-1.6-1-1.6-2.2 0-4.2zM8.5 10h7v9a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-9zM12 8.5v1.5"/>',
+plant:'<path d="M12 20v-8M12 12.5c-4 0-6-2.8-6-6 4 0 6 2.2 6 6zM12 14.5c3.8 0 6-2.5 6-5.5-3.8 0-6 2-6 5.5zM8 20h8l-1-3.2H9L8 20z"/>',
+rug:'<rect x="3" y="8.5" width="18" height="7" rx="2"/><path d="M6.5 12h11M3 18v1.5M7 18v1.5M11 18v1.5M15 18v1.5M19 18v1.5"/>',
+lamp:'<path d="M8.5 4h7l2.5 7.5H6L8.5 4zM12 11.5V19M8.5 20h7"/>',
+armchair:'<path d="M7 11V8a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3M4.5 12.5a2 2 0 0 1 4 0V15h7v-2.5a2 2 0 0 1 4 0v6h-15v-6zM7 18.5v2M17 18.5v2"/>',
+ring:'<circle cx="12" cy="15" r="5"/><path d="M9.2 7.2L12 3.5l2.8 3.7L12 10 9.2 7.2z"/>',
+pearls:'<path d="M4.5 6c.5 7 3.5 10.5 7.5 10.5S19 13 19.5 6"/><circle cx="12" cy="18.8" r="1.9"/><circle cx="6" cy="10.5" r=".9"/><circle cx="8.5" cy="14" r=".9"/><circle cx="15.5" cy="14" r=".9"/><circle cx="18" cy="10.5" r=".9"/>',
+earrings:'<circle cx="7.5" cy="5.5" r="1.2"/><path d="M7.5 6.7v3.3l-2.2 3 2.2 4 2.2-4-2.2-3"/><circle cx="16.5" cy="5.5" r="1.2"/><path d="M16.5 6.7v3.3l-2.2 3 2.2 4 2.2-4-2.2-3"/>',
+bracelet:'<path d="M4 12c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5M4 12c0-2.5 3.6-4.5 8-4.5s8 2 8 4.5"/><circle cx="12" cy="16.5" r="1.4"/>',
+brooch:'<ellipse cx="12" cy="12" rx="6" ry="7.5"/><ellipse cx="12" cy="12" rx="3.2" ry="4.5"/><path d="M12 4.5V3M12 21v-1.5"/>',
+crown:'<path d="M4 17.5l-1-9 5 4 4-7 4 7 5-4-1 9H4z"/><path d="M4.5 20.5h15"/>',
+smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.6 2.2 2.2 3.5 2.2s2.5-.6 3.5-2.2M9 9.5v.3M15 9.5v.3"/>',
+}
+const icLine=(n,s=22,c='')=>`<svg class="ic ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+// ───────── Illustrations « papier découpé kawaii » (48×48) ─────────
+const K={B:'#9CCBEE',B2:'#5FA8DC',G:'#B5E3BE',G2:'#6CBF8B',Y:'#FFE594',Y2:'#F7CB52',P:'#FFD2BC',W:'#FFFFFF',I:'#2E4054',S:'#D3E0E6'};
+const face=(x,y,k=1)=>`<g stroke="none"><circle cx="${x-4.2*k}" cy="${y}" r="${1.45*k}" fill="#2E4054"/><circle cx="${x+4.2*k}" cy="${y}" r="${1.45*k}" fill="#2E4054"/><ellipse cx="${x-7.2*k}" cy="${y+2.6*k}" rx="${2*k}" ry="${1.3*k}" fill="#FFAF9C" opacity=".8"/><ellipse cx="${x+7.2*k}" cy="${y+2.6*k}" rx="${2*k}" ry="${1.3*k}" fill="#FFAF9C" opacity=".8"/></g><path d="M${x-1.8*k} ${y+2.4*k}q${1.8*k} ${1.9*k} ${3.6*k} 0" fill="none" stroke="#2E4054" stroke-width="${1.2*k}" stroke-linecap="round"/>`;
+const PC={
+home:`<path d="M9 24h30v16a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="${K.Y}"/><path d="M4 26 24 8l20 18z" fill="${K.B2}"/><rect x="32" y="9" width="5" height="9" rx="1.5" fill="${K.B}"/>${face(24,33,.95)}`,
+dumbbell:`<rect x="13" y="21" width="22" height="6" rx="3" fill="${K.S}"/><rect x="5" y="14" width="9" height="20" rx="4" fill="${K.B2}"/><rect x="11" y="17" width="6" height="14" rx="3" fill="${K.B}"/><rect x="34" y="14" width="9" height="20" rx="4" fill="${K.B2}"/><rect x="31" y="17" width="6" height="14" rx="3" fill="${K.B}"/><path d="M22.5 24.2q1.5 1.6 3 0" fill="none" stroke="#2E4054" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".7"/>`,
+user:`<circle cx="24" cy="8.5" r="5.2" fill="#8A6E5A"/><path d="M7 44c1-10 8-14 17-14s16 4 17 14z" fill="${K.G2}"/><circle cx="24" cy="21" r="12" fill="#FFE2CC"/><path d="M12.5 19c1-8 6-10 11.5-10s10.5 2 11.5 10c-4-1-7-4-9-6-2 3-8 5-14 6z" fill="#8A6E5A"/>${face(24,23.5,1)}`,
+star:`<path d="m24 4 5.4 12.2 13.3 1.3-10 8.9 2.9 13-11.6-6.8-11.6 6.8 2.9-13-10-8.9 13.3-1.300z" fill="${K.Y2}"/><path d="m24 9 3.7 8.6 9.2.9-6.9 6.2 2 9L24 28.900z" fill="${K.Y}" stroke="none"/>${face(24,25,.8)}`,
+pot:`<path d="M24 27c-1-8-8-10-12-9 0 7 5 10 12 9zm0 0c1-10 8-14 14-12-1 8-6 13-14 12z" fill="${K.G2}"/><path d="M24 28V14" stroke="${K.G2}" stroke-width="2.5" stroke-linecap="round"/><path d="M12 29h24l-3 14H15z" fill="${K.P}"/><rect x="10" y="26" width="28" height="6" rx="3" fill="${K.Y2}"/>${face(24,38,.8)}`,
+butterfly:`<path d="M24 24C14 8 3 12 6 24c1 5 8 6 14 3z" fill="${K.B2}"/><path d="M24 24C34 8 45 12 42 24c-1 5-8 6-14 3z" fill="${K.B2}"/><path d="M22 28c-9 2-13 8-8 13 5 3 9-3 10-9zm4 0c9 2 13 8 8 13-5 3-9-3-10-9z" fill="${K.G}"/><circle cx="13" cy="19" r="3.2" fill="${K.B}" stroke="none"/><circle cx="35" cy="19" r="3.2" fill="${K.B}" stroke="none"/><rect x="21.5" y="14" width="5" height="22" rx="2.5" fill="${K.I}"/><path d="M22.5 14c-1-4-3-5-4-5m7 5c1-4 3-5 4-5" fill="none" stroke="#2E4054" stroke-width="1.5" stroke-linecap="round"/>`,
+sun:`<g fill="${K.Y2}">${[0,45,90,135,180,225,270,315].map(a=>`<rect x="21.5" y="2.5" width="5" height="8" rx="2.5" transform="rotate(${a} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="12.5" fill="${K.Y}"/>${face(24,25,1.05)}`,
+hand:`<rect x="12" y="17" width="23" height="25" rx="11" fill="${K.P}"/><rect x="6" y="19" width="12" height="9" rx="4.5" transform="rotate(-25 12 23)" fill="${K.P}"/><rect x="15" y="9" width="5" height="14" rx="2.5" fill="${K.P}"/><rect x="21" y="7" width="5" height="16" rx="2.5" fill="${K.P}"/><rect x="27" y="9" width="5" height="14" rx="2.5" fill="${K.P}"/>${face(24,32,.9)}`,
+bow:`<path d="M24 22C16 10 5 10 5 20s9 12 19 4zm0 0c8-12 19-12 19-2s-9 12-19 6z" fill="${K.B2}"/><path d="M22 27 14 42h8zm4 0 8 15h-8z" fill="${K.B}"/><rect x="19" y="18" width="10" height="11" rx="4" fill="${K.Y2}"/>${face(24,24.5,.6)}`,
+bag:`<path d="M16 17v-3a8 8 0 0 1 16 0v3" fill="none" stroke="${K.Y2}" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="16" width="32" height="26" rx="6" fill="${K.Y}"/><rect x="8" y="16" width="32" height="8" rx="4" fill="${K.Y2}"/>${face(24,32,1)}`,
+heart:`<path d="M24 42C8 31 4 22 6 15c2-7 12-8 18-1 6-7 16-6 18 1 2 7-2 16-18 27z" fill="${K.G2}"/><path d="M12 15c1.5-3 5-3.5 7-2" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/>${face(24,25,.95)}`,
+leaf:`<path d="M8 38C4 18 18 6 42 6c0 24-12 36-32 34z" fill="${K.G2}"/><path d="M8 40C16 28 26 20 36 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(2 4)">${face(25,26,.85)}</g>`,
+drop:`<path d="M24 4C14 18 8 25 8 32a16 16 0 0 0 32 0c0-7-6-14-16-28z" fill="${K.B}"/><path d="M15 33c0 5 3 8 6 9" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" fill="none" stroke-linecap="round"/>${face(25,31,.95)}`,
+book:`<rect x="9" y="6" width="28" height="36" rx="4" fill="${K.B2}"/><rect x="11" y="39" width="28" height="4" rx="2" fill="${K.Y}"/><rect x="14" y="6" width="3" height="36" fill="${K.B}" stroke="none"/><path d="M33 6v12l-3.5-3L26 18V6" fill="${K.Y2}" stroke="none"/>${face(26,28,.9)}`,
+palette:`<path d="M24 6C12 6 4 14 4 24c0 10 8 18 18 18 4 0 5-3 3-6-2-4 1-7 5-7h6c6 0 8-4 8-8C44 12 36 6 24 6z" fill="${K.Y}"/><circle cx="15" cy="20" r="3.5" fill="${K.B2}" stroke="none"/><circle cx="24" cy="14" r="3.5" fill="${K.G2}" stroke="none"/><circle cx="34" cy="18" r="3.5" fill="#FF9F8A" stroke="none"/><circle cx="14" cy="31" r="3.5" fill="${K.B}" stroke="none"/>${face(31,31,.55)}`,
+calendar:`<rect x="6" y="9" width="36" height="33" rx="7" fill="${K.W}"/><path d="M6 16a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v4H6z" fill="${K.B2}"/><rect x="14" y="4" width="4.5" height="9" rx="2.2" fill="${K.I}"/><rect x="29.5" y="4" width="4.5" height="9" rx="2.2" fill="${K.I}"/>${face(24,31,.95)}`,
+bolt:`<path d="M27 3 10 27h11l-3 18 20-26H26z" fill="${K.Y2}"/>${face(24,28,.6)}`,
+trophy:`<path d="M13 8h22v13a11 11 0 0 1-22 0z" fill="${K.Y2}"/><path d="M13 12H6c0 8 3 12 8 12M35 12h7c0 8-3 12-8 12" fill="none" stroke="${K.Y2}" stroke-width="3.5" stroke-linecap="round"/><rect x="21" y="30" width="6" height="8" fill="${K.Y}"/><rect x="14" y="38" width="20" height="6" rx="3" fill="${K.B2}"/>${face(24,19,.8)}`,
+coin:`<circle cx="24" cy="24" r="19" fill="${K.Y2}"/><circle cx="24" cy="24" r="13.5" fill="${K.Y}" stroke="none"/><path d="m24 14 3 7 7 .6-5.3 4.7 1.7 7L24 29.5 17.6 33.300l1.7-7L14 21.600l7-.6z" fill="${K.Y2}" stroke="none"/>`
+};
+PC.sparkle=PC.star;PC.fist=PC.hand;
+const ic=(n,s=22,c='')=>PC[n]?`<svg class="ic pc ${c}" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#ps)" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${PC[n]}</g></svg>`:`<svg class="ic ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+const BASE=[{"id": "rowing", "name": "Rowing haltère (un bras)", "zone": "dos", "eq": ["Haltères", "Banc"], "summary": "Tirer l'haltère vers la hanche, comme pour démarrer une tondeuse.", "why": "Le dos est ton moteur quand tu portes 30 kg : il garde les épaules et le dos en place. Ce mouvement renforce les muscles qui tirent et soulage tes lombaires.", "breathing": "Souffle en tirant, inspire en redescendant.", "feel": "Le milieu du dos et le dessous de l'omoplate. Pas la nuque, pas le bas du dos.", "easier": "Prends une bouteille d'eau de 1,5 L au début.", "harder": "Ajoute 1 à 2 kg, ou monte en 1 s et descends en 3 s.", "setup": ["Pose une main (et un genou si tu veux) sur une chaise solide ou un banc.", "Dos plat comme une table, regard vers le sol.", "L'haltère pend au bout du bras, épaule détendue."], "move": ["Tire le coude vers le plafond, le long du corps, comme pour mettre la main dans ta poche arrière.", "Marque 1 seconde en haut en rapprochant l'omoplate de la colonne.", "Redescends doucement en 2 secondes. Change de bras après les répétitions."], "mistakes": ["Tourner le buste pour lancer l'haltère : baisse la charge.", "Monter l'épaule vers l'oreille : garde le cou long.", "Dos arrondi : regarde le sol, pas devant toi."], "sets": 3, "reps": 10, "rest": 60, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.4, 0.55], "torso": -20.0, "ua": 90.0, "fa": 90.0, "th": 80.0, "sh": 95.0, "head": -35.0, "arm2": [75.0, 100.0]}, "e": {"hip": [0.4, 0.55], "torso": -20.0, "ua": 160.0, "fa": 100.0, "th": 80.0, "sh": 95.0, "head": -35.0, "arm2": [75.0, 100.0]}, "cs": "Départ : bras tendu, dos plat", "ce": "Arrivée : coude au plafond, omoplate serrée", "held": "dumbbell", "props": [{"l": 0.55, "t": 0.752, "w": 0.3, "label": "banc / chaise"}], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "tirage_face", "name": "Tirage visage (élastique)", "zone": "dos", "eq": ["Élastique"], "summary": "Tirer l'élastique vers le visage, coudes hauts.", "why": "Renforce le haut du dos et l'arrière des épaules : les muscles qui contrent la posture voûtée et gardent tes épaules saines quand tu portes et que tu travailles bras devant.", "breathing": "Souffle en tirant, inspire au retour.", "feel": "L'arrière des épaules et le haut du dos. Pas la nuque.", "easier": "Avance d'un pas pour avoir moins de tension.", "harder": "Marque une pause de 3 secondes mains près des oreilles.", "setup": ["Fixe l'élastique à hauteur de visage (poignée de porte, poteau).", "Recule jusqu'à ce que l'élastique soit tendu, bras tendus devant toi.", "Pieds largeur de bassin, ventre légèrement serré."], "move": ["Tire les mains vers ton front en écartant les coudes sur les côtés.", "Les mains finissent près des oreilles. Rapproche les omoplates 1 seconde.", "Reviens lentement, bras tendus."], "mistakes": ["Cambrer le dos pour tirer : garde les côtes rentrées.", "Monter les épaules vers les oreilles.", "Élastique trop tendu : tu perds le contrôle, recule d'un pas."], "sets": 3, "reps": 12, "rest": 45, "sore": 1, "timed": false, "side": false, "s": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 0.0, "fa": 0.0, "th": 90.0, "sh": 90.0}, "e": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 165.0, "fa": -70.0, "th": 90.0, "sh": 90.0}, "cs": "Départ : bras tendus devant, élastique tendu", "ce": "Arrivée : mains près des oreilles, coudes hauts", "held": "none", "props": [], "band": [1.05, 0.27], "arrow": "wrist", "showArrow": true, "note": null}, {"id": "superman", "name": "Superman (extension du dos)", "zone": "dos", "eq": [], "summary": "À plat ventre, soulève doucement bras et jambes de quelques cm.", "why": "Renforce les muscles le long de la colonne et les fessiers : ils tiennent ton dos droit quand tu te penches et que tu relèves une charge.", "breathing": "Respire normalement, ne bloque pas ton souffle.", "feel": "Le bas et le milieu du dos, les fessiers. Un effort doux, jamais de pincement dans les lombaires.", "easier": "Soulève un bras et la jambe opposée, en alternant.", "harder": "Tiens 5 secondes en haut.", "setup": ["À plat ventre sur un tapis, bras tendus devant toi.", "Front vers le sol, regard entre les mains (nuque dans le prolongement)."], "move": ["Soulève bras et jambes de 3 à 5 cm seulement. Inutile de monter haut.", "Tiens 2 secondes en serrant les fessiers.", "Repose en douceur."], "mistakes": ["Monter trop haut en creusant le dos.", "Relever la tête vers le plafond (nuque écrasée).", "Retenir sa respiration."], "sets": 2, "reps": 10, "rest": 30, "sore": 1, "timed": false, "side": false, "s": {"hip": [0.3, 0.88], "torso": 0.0, "ua": 0.0, "fa": 0.0, "th": 180.0, "sh": 180.0}, "e": {"hip": [0.3, 0.88], "torso": -12.0, "ua": -10.0, "fa": -10.0, "th": 190.0, "sh": 190.0}, "cs": "Départ : à plat, bras tendus devant", "ce": "Arrivée : bras et jambes à peine décollés", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": "Vue de profil, tête à droite."}, {"id": "developpe", "name": "Développé épaules (haltères)", "zone": "epaules", "eq": ["Haltères"], "summary": "Pousser les haltères au-dessus de la tête.", "why": "La force pour lever au-dessus de toi (ranger, charger) et des épaules solides qui encaissent le travail de bras.", "breathing": "Souffle en poussant, inspire en redescendant.", "feel": "Le haut des épaules et l'arrière des bras. Le ventre tient.", "easier": "Fais-le assis, dos contre un dossier, avec des bouteilles d'eau.", "harder": "Pousse en 1 s, descends en 3 s.", "setup": ["Debout (ou assis dos droit), un haltère dans chaque main à hauteur d'épaules.", "Ventre serré, fessiers serrés : ton corps est un poteau.", "Avant-bras verticaux."], "move": ["Pousse les haltères vers le plafond, bras presque tendus (sans les verrouiller).", "Redescends en 2 secondes jusqu'aux épaules."], "mistakes": ["Creuser le bas du dos : serre les fessiers et le ventre.", "Monter les épaules aux oreilles.", "Coudes trop écartés derrière : garde-les légèrement devant."], "sets": 3, "reps": 8, "rest": 75, "sore": 2, "timed": false, "side": false, "s": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 80.0, "fa": -80.0, "th": 90.0, "sh": 90.0}, "e": {"hip": [0.5, 0.55], "torso": -90.0, "ua": -85.0, "fa": -92.0, "th": 90.0, "sh": 90.0}, "cs": "Départ : haltères à hauteur d'épaules", "ce": "Arrivée : bras presque tendus au-dessus de la tête", "held": "dumbbell", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "pompe_inclinee", "name": "Pompe inclinée (mains en hauteur)", "zone": "epaules", "eq": ["Banc"], "summary": "Pompes mains sur une table ou un banc : plus haut = plus facile.", "why": "Pousser, c'est poitrine, épaules et triceps, avec le ventre qui gaine. Mains en hauteur, l'effort est réduit : très peu de courbatures.", "breathing": "Inspire en descendant, souffle en poussant.", "feel": "La poitrine, l'avant des épaules, l'arrière des bras.", "easier": "Monte les mains plus haut (plan de travail, puis mur).", "harder": "Descends les mains (marche, puis sol, puis genoux au sol si trop dur).", "setup": ["Mains sur un banc, une table ou un plan de travail solide, à largeur d'épaules.", "Corps en ligne droite de la tête aux talons : une planche inclinée.", "Fessiers et ventre serrés."], "move": ["Plie les coudes (à 45° du corps, pas écartés) jusqu'à presque toucher la surface.", "Pousse pour remonter. Le corps reste une planche."], "mistakes": ["Le ventre qui s'affaisse : serre fessiers et ventre.", "Coudes écartés en croix (mal aux épaules).", "Nuque qui tombe : regarde un point au sol devant tes mains."], "sets": 3, "reps": 8, "rest": 60, "sore": 2, "timed": false, "side": false, "s": {"hip": [0.472, 0.713], "torso": -35.0, "ua": 90.0, "fa": 90.0, "th": 145.0, "sh": 145.0}, "e": {"hip": [0.51, 0.778], "torso": -25.0, "ua": 156.0, "fa": 60.0, "th": 155.0, "sh": 155.0}, "cs": "Départ : bras tendus, corps en ligne", "ce": "Arrivée : poitrine proche du banc, coudes à 45°", "held": "none", "props": [{"l": 0.62, "t": 0.852, "w": 0.2, "label": "banc / table"}], "band": null, "arrow": "shoulder", "showArrow": true, "note": "Vue de profil, tête à droite."}, {"id": "curl", "name": "Curl biceps (haltères)", "zone": "bras", "eq": ["Haltères"], "summary": "Plier le coude pour monter l'haltère vers l'épaule.", "why": "Le biceps plie le bras : il sert à tirer et à porter contre toi, par exemple quand tu tiens une pièce lourde.", "breathing": "Souffle en montant, inspire en descendant.", "feel": "Le devant du bras. Le coude reste immobile.", "easier": "Une bouteille d'eau, ou un bras à la fois.", "harder": "Alterne un bras après l'autre, avec une pause de 1 s en haut.", "setup": ["Debout, un haltère dans chaque main, bras le long du corps, paumes vers l'avant.", "Coudes collés au corps, épaules basses."], "move": ["Plie le coude et monte l'haltère vers l'épaule en 2 secondes.", "Redescends en 2 secondes, bras presque tendus."], "mistakes": ["Balancer le dos pour monter : baisse la charge.", "Coudes qui partent vers l'avant.", "Lâcher la descente d'un coup : contrôle-la."], "sets": 2, "reps": 12, "rest": 45, "sore": 1, "timed": false, "side": false, "s": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 90.0, "fa": 90.0, "th": 90.0, "sh": 90.0}, "e": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 90.0, "fa": -70.0, "th": 90.0, "sh": 90.0}, "cs": "Départ : bras presque tendu", "ce": "Arrivée : haltère près de l'épaule, coude fixe", "held": "dumbbell", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "kickback", "name": "Extension triceps (penché)", "zone": "bras", "eq": ["Haltères", "Banc"], "summary": "Penché, coude haut, tends l'avant-bras vers l'arrière.", "why": "Le triceps (arrière du bras) verrouille le bras : essentiel pour pousser, ouvrir, visser fort. Il dessine aussi l'arrière du bras.", "breathing": "Souffle en tendant, inspire au retour.", "feel": "L'arrière du bras uniquement.", "easier": "Une bouteille d'eau.", "harder": "Ajoute 1 kg ou tiens la position tendue 2 secondes.", "setup": ["Une main sur un banc ou une chaise, dos plat, genoux un peu pliés.", "Coude du bras de travail collé au corps, l'avant-bras pend vers le sol."], "move": ["Tends l'avant-bras vers l'arrière jusqu'à ce que le bras soit droit.", "Serre l'arrière du bras 1 seconde.", "Reviens doucement. Le coude ne bouge pas."], "mistakes": ["Le coude qui descend : il doit rester haut.", "Dos arrondi.", "Charge trop lourde : un petit poids suffit ici."], "sets": 2, "reps": 12, "rest": 45, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.4, 0.57], "torso": -25.0, "ua": 165.0, "fa": 100.0, "th": 80.0, "sh": 95.0, "head": -35.0, "arm2": [75.0, 100.0]}, "e": {"hip": [0.4, 0.57], "torso": -25.0, "ua": 165.0, "fa": 165.0, "th": 80.0, "sh": 95.0, "head": -35.0, "arm2": [75.0, 100.0]}, "cs": "Départ : coude haut, avant-bras plié", "ce": "Arrivée : bras tendu vers l'arrière", "held": "dumbbell", "props": [{"l": 0.55, "t": 0.75, "w": 0.3, "label": "banc / chaise"}], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "farmer", "name": "Marche du fermier (portage)", "zone": "grip", "eq": ["Haltères"], "summary": "Marcher en portant une charge dans chaque main.", "why": "Le grip, les avant-bras, le dos et le ventre travaillent ensemble : c'est exactement « porter + tenir fort » comme au travail.", "breathing": "Respire calmement, sans bloquer.", "feel": "Les avant-bras brûlent, le haut du dos et le ventre tiennent.", "easier": "Des bidons d'eau ou des sacs de courses (5 kg par main).", "harder": "Alourdis un peu ou ajoute 10 secondes.", "setup": ["Prends un poids dans chaque main, bras le long du corps.", "Épaules basses et en arrière, poitrine ouverte, ventre serré."], "move": ["Marche à petits pas réguliers pendant la durée indiquée, buste droit.", "Ne te penche pas d'un côté, regarde loin devant toi.", "Pose les poids en pliant les genoux (pas le dos)."], "mistakes": ["Épaules qui montent vers les oreilles.", "Se pencher du côté chargé.", "Pas trop longs : petits pas stables."], "sets": 3, "reps": 30, "rest": 60, "sore": 1, "timed": true, "side": false, "s": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 90.0, "fa": 90.0, "th": 70.0, "sh": 88.0, "arm2": [90.0, 90.0], "leg2": [105.0, 135.0]}, "e": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 90.0, "fa": 90.0, "th": 105.0, "sh": 135.0, "arm2": [90.0, 90.0], "leg2": [68.0, 88.0]}, "cs": "Pas de marche, charge au bout des bras", "ce": "Pas suivant : le buste reste droit", "held": "dumbbell", "props": [], "band": null, "arrow": "wrist", "showArrow": false, "note": null}, {"id": "curl_poignet", "name": "Curl de poignet (avant-bras)", "zone": "grip", "eq": ["Haltères"], "summary": "Avant-bras posé sur la cuisse, plie le poignet vers le haut.", "why": "L'avant-bras, c'est ce qui fatigue quand tu visses toute la journée. Plus fort, tu tiens plus longtemps et tu limites le risque de tendinite.", "breathing": "Respire normalement.", "feel": "L'intérieur de l'avant-bras. Si ça tire au coude, baisse le poids.", "easier": "Une bouteille d'eau de 0,5 L.", "harder": "Ajoute 1 kg ou tiens 2 secondes en haut.", "setup": ["Assis, avant-bras posé sur la cuisse, paume vers le haut.", "Le poignet dépasse du genou, haltère léger dans la main."], "move": ["Laisse l'haltère descendre doucement en pliant le poignet vers le bas.", "Remonte en pliant le poignet vers le haut, sans soulever l'avant-bras.", "Variante : en fin de série, paume vers le bas pour faire l'autre sens."], "mistakes": ["Charge trop lourde : un petit haltère suffit.", "Soulever l'avant-bras de la cuisse.", "Aller trop vite : le mouvement doit être lent."], "sets": 2, "reps": 15, "rest": 30, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.35, 0.62], "torso": -45.0, "ua": 80.0, "fa": 30.0, "th": 0.0, "sh": 90.0, "head": -45.0}, "e": {"hip": [0.35, 0.62], "torso": -45.0, "ua": 80.0, "fa": -35.0, "th": 0.0, "sh": 90.0, "head": -45.0}, "cs": "Départ : poignet plié vers le bas", "ce": "Arrivée : poignet plié vers le haut", "held": "dumbbell", "props": [{"l": 0.22, "t": 0.65, "w": 0.2, "label": "chaise"}], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "soulever_sol", "name": "Soulever une charge du sol", "zone": "levage", "eq": [], "summary": "Ramasser une charge sans se faire mal au dos.", "why": "C'est exactement le geste de ton travail : lever jusqu'à 30 kg. Bien exécuté, ce sont les jambes et les fessiers qui lèvent, pas ton dos.", "breathing": "Inspire en bas et gonfle le ventre (ceinture abdominale), souffle en montant.", "feel": "Fessiers, arrière des cuisses, dos qui tient. Aucun tirage dans les lombaires.", "easier": "Surélève la charge (sur une chaise, des livres) et prends 5 à 8 kg.", "harder": "Ajoute du poids par paliers de 2 kg, jamais plus vite.", "setup": ["Charge devant toi ou entre les pieds : caisse, sac lesté, kettlebell, haltère.", "Pieds largeur de bassin, prise à deux mains.", "Dos plat, poitrine ouverte, fesses en arrière, genoux pliés."], "move": ["Pousse le sol avec les pieds, comme si tu voulais le repousser.", "La charge reste collée à ton corps. Hanches et épaules remontent ensemble.", "Debout, serre les fessiers sans te pencher en arrière.", "Redescends en reculant les fesses, dos toujours plat."], "mistakes": ["Dos arrondi : arrête et baisse la charge.", "Charge loin du corps : garde-la collée.", "Lever avec le dos en gardant les jambes presque tendues."], "sets": 3, "reps": 8, "rest": 75, "sore": 2, "timed": false, "side": false, "s": {"hip": [0.4, 0.636], "torso": -30.0, "ua": 90.0, "fa": 90.0, "th": 40.0, "sh": 105.0, "head": -40.0}, "e": {"hip": [0.52, 0.55], "torso": -92.0, "ua": 90.0, "fa": -8.0, "th": 92.0, "sh": 90.0}, "cs": "Départ : fesses en arrière, dos plat, charge au bout des bras", "ce": "Arrivée : debout, charge collée au ventre", "held": "crate", "props": [{"l": 0.56, "t": 0.851, "w": 0.19, "label": null}], "band": null, "arrow": "wrist", "showArrow": true, "note": null}, {"id": "charniere", "name": "Charnière de hanche (haltères)", "zone": "levage", "eq": ["Haltères"], "summary": "Pencher le buste en reculant les fesses, dos plat.", "why": "Apprend le bon geste pour te pencher et te redresser avec une charge. Travaille fessiers et arrière des cuisses, et un dos qui reste gainé.", "breathing": "Inspire en descendant, souffle en remontant.", "feel": "L'arrière des cuisses qui s'étire, les fessiers qui poussent.", "easier": "Sans poids, mains sur les cuisses.", "harder": "Descends en 3 secondes ou ajoute du poids par petits paliers.", "setup": ["Debout, un haltère dans chaque main devant les cuisses.", "Genoux légèrement pliés, pieds largeur de bassin."], "move": ["Recule les fesses comme pour fermer une porte avec le derrière.", "Les haltères glissent le long des cuisses jusqu'aux genoux, dos plat.", "Remonte en poussant les hanches vers l'avant."], "mistakes": ["Arrondir le dos : regarde le sol à 2 m devant toi.", "Plier les genoux comme pour un squat : ici, ce sont les hanches qui reculent.", "Descendre trop bas : arrête-toi aux genoux."], "sets": 3, "reps": 10, "rest": 60, "sore": 2, "timed": false, "side": false, "s": {"hip": [0.45, 0.55], "torso": -90.0, "ua": 90.0, "fa": 90.0, "th": 82.0, "sh": 96.0}, "e": {"hip": [0.435, 0.562], "torso": -20.0, "ua": 90.0, "fa": 90.0, "th": 76.0, "sh": 98.0, "head": -30.0}, "cs": "Départ : debout, haltères devant les cuisses", "ce": "Arrivée : buste penché, dos plat, haltères aux genoux", "held": "dumbbell", "props": [], "band": null, "arrow": "shoulder", "showArrow": true, "note": null}, {"id": "planche", "name": "Planche sur les avant-bras", "zone": "taille", "eq": [], "summary": "Tenir le corps droit sur les avant-bras.", "why": "Le gainage muscle la ceinture abdominale profonde : elle tient la taille et protège le dos. Presque aucune courbature.", "breathing": "Respire calmement et régulièrement. Ne bloque jamais.", "feel": "Le ventre en profondeur, les fessiers, les épaules.", "easier": "Genoux au sol, ou avant-bras sur un banc.", "harder": "Ajoute 5 secondes par semaine.", "setup": ["Avant-bras au sol, coudes sous les épaules.", "Jambes tendues, appui sur les orteils."], "move": ["Serre les fessiers, rentre le nombril comme pour fermer un pantalon serré.", "Corps droit de la tête aux talons. Tiens la durée indiquée en respirant."], "mistakes": ["Bassin trop haut ou qui s'affaisse (creux dans le dos).", "Retenir sa respiration.", "Regarder devant toi (nuque cassée) : regarde entre tes mains."], "sets": 3, "reps": 20, "rest": 45, "sore": 1, "timed": true, "side": false, "s": {"hip": [0.343, 0.819], "torso": -8.0, "ua": 90.0, "fa": 0.0, "th": 168.0, "sh": 168.0}, "e": {"hip": [0.343, 0.819], "torso": -8.0, "ua": 90.0, "fa": 0.0, "th": 168.0, "sh": 168.0}, "cs": "Corps droit, tête aux talons", "ce": "Tu ne bouges pas : tu respires", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": false, "note": "Vue de profil, tête à droite."}, {"id": "dead_bug", "name": "Insecte mort (dead bug)", "zone": "taille", "eq": [], "summary": "Sur le dos, tends un bras et la jambe opposée sans creuser le dos.", "why": "Un des meilleurs exercices pour le ventre profond, sans forcer sur les lombaires. Il apprend à garder le tronc stable pendant que bras et jambes bougent, comme quand tu portes.", "breathing": "Souffle en tendant, inspire en revenant.", "feel": "Le ventre en profondeur. Jamais dans le bas du dos.", "easier": "Ne bouge que les jambes, ou que les bras.", "harder": "Ralentis à 4 secondes par côté.", "setup": ["Sur le dos, bras tendus vers le plafond.", "Hanches et genoux pliés à 90° (cuisses verticales, tibias parallèles au sol).", "Bas du dos plaqué contre le sol."], "move": ["Tends lentement un bras derrière la tête et la jambe opposée vers l'avant, sans décoller le bas du dos du sol.", "Reviens à la position de départ, puis change de côté."], "mistakes": ["Le bas du dos qui se creuse : raccourcis le mouvement.", "Aller trop vite.", "Laisser la jambe trop basse."], "sets": 3, "reps": 8, "rest": 30, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.55, 0.88], "torso": 0.0, "ua": -90.0, "fa": -90.0, "th": -90.0, "sh": 180.0, "arm2": [-90.0, -90.0], "leg2": [-90.0, 180.0]}, "e": {"hip": [0.55, 0.88], "torso": 0.0, "ua": 0.0, "fa": 0.0, "th": -90.0, "sh": 180.0, "arm2": [-90.0, -90.0], "leg2": [190.0, 190.0]}, "cs": "Départ : bras en l'air, jambes à 90°", "ce": "Arrivée : un bras et la jambe opposée s'allongent", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": "Vue de profil, tête à droite. Bras clair et jambe claire = ceux qui ne bougent pas."}, {"id": "pallof", "name": "Pallof press (élastique)", "zone": "taille", "eq": ["Élastique"], "summary": "Pousser l'élastique devant toi sans te laisser tourner.", "why": "Exercice anti-rotation : les muscles de la taille (obliques) apprennent à stabiliser. Ils dessinent la taille sans l'élargir.", "breathing": "Souffle en poussant, inspire au retour.", "feel": "Les côtés du ventre qui résistent à la rotation.", "easier": "Rapproche-toi de l'ancrage pour moins de tension.", "harder": "Tiens 5 secondes bras tendus.", "setup": ["Fixe l'élastique à hauteur de poitrine (poignée de porte, poteau).", "Place-toi de côté par rapport à l'ancrage, élastique tendu, pieds largeur de bassin.", "Mains jointes devant le sternum."], "move": ["Pousse les mains droit devant toi, bras tendus, sans que le buste tourne.", "Tiens 2 secondes, puis reviens lentement. Fais l'autre côté ensuite."], "mistakes": ["Le buste qui tourne vers l'ancrage.", "Les épaules qui montent.", "Les pieds qui bougent : garde-les plantés."], "sets": 3, "reps": 10, "rest": 45, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 70.0, "fa": -100.0, "th": 90.0, "sh": 90.0, "arm2": [70.0, -100.0]}, "e": {"hip": [0.5, 0.55], "torso": -90.0, "ua": 5.0, "fa": 5.0, "th": 90.0, "sh": 90.0, "arm2": [5.0, 5.0]}, "cs": "Départ : mains devant le sternum", "ce": "Arrivée : bras tendus, buste qui ne tourne pas", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": "Vue de profil. En vrai, l'élastique est fixé sur le côté : il essaie de te faire tourner, tu l'en empêches."}, {"id": "bird_dog", "name": "Bird-dog (quatre pattes)", "zone": "taille", "eq": [], "summary": "À quatre pattes, tends un bras et la jambe opposée.", "why": "Stabilise la taille et le dos. Base de tout portage : il apprend à garder le tronc immobile quand les membres bougent.", "breathing": "Souffle en tendant, inspire en revenant.", "feel": "Le ventre, les fessiers et le dos qui travaillent pour garder l'équilibre.", "easier": "Lève seulement un bras, puis seulement une jambe.", "harder": "Tiens 5 secondes ou rapproche coude et genou sous le ventre.", "setup": ["À quatre pattes, mains sous les épaules, genoux sous les hanches.", "Dos plat (imagine un verre d'eau posé sur ton dos)."], "move": ["Tends lentement un bras vers l'avant et la jambe opposée vers l'arrière, jusqu'à être alignés avec le dos.", "Tiens 2 secondes sans que le bassin ne tourne.", "Reviens, puis change de côté."], "mistakes": ["Lever la jambe trop haut (dos creusé).", "Le bassin qui tourne sur le côté.", "Aller trop vite."], "sets": 2, "reps": 8, "rest": 30, "sore": 1, "timed": false, "side": true, "s": {"hip": [0.3, 0.72], "torso": -12.0, "ua": 90.0, "fa": 90.0, "th": 90.0, "sh": 180.0, "arm2": [90.0, 90.0], "leg2": [90.0, 180.0]}, "e": {"hip": [0.3, 0.72], "torso": -12.0, "ua": -12.0, "fa": -12.0, "th": 168.0, "sh": 168.0, "arm2": [90.0, 90.0], "leg2": [90.0, 180.0]}, "cs": "Départ : à quatre pattes, dos plat", "ce": "Arrivée : bras et jambe opposée alignés avec le dos", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": true, "note": "Vue de profil, tête à droite. Bras clair et jambe claire = ceux qui te soutiennent."}, {"id": "marche", "name": "Marche rapide", "zone": "cardio", "eq": [], "summary": "Marcher d'un pas soutenu : tu peux parler, mais pas chanter.", "why": "Le meilleur allié du ventre : elle brûle des calories sans courbatures et sans te fatiguer pour tes séances de force.", "breathing": "Respire par le nez et la bouche, régulièrement.", "feel": "Un léger essoufflement, les jambes qui chauffent, aucune douleur.", "easier": "Marche normale, ajoute 5 minutes par semaine.", "harder": "Ajoute une côte ou une allure plus rapide sur 1 minute sur 5.", "setup": ["Chaussures confortables, buste droit, regard loin devant.", "Bras pliés à 90°, épaules relâchées."], "move": ["Marche à pas soutenus (allure où tu peux parler mais plus chanter).", "Roule le pied du talon vers les orteils, bras qui balancent naturellement."], "mistakes": ["Partir trop vite : tu dois pouvoir tenir toute la durée.", "Buste penché en avant ou épaules crispées.", "Pas trop longs, ça fatigue les genoux."], "sets": 1, "reps": 600, "rest": 0, "sore": 1, "timed": true, "side": false, "s": {"hip": [0.5, 0.55], "torso": -88.0, "ua": 125.0, "fa": 100.0, "th": 68.0, "sh": 88.0, "arm2": [55.0, -30.0], "leg2": [105.0, 135.0]}, "e": {"hip": [0.5, 0.55], "torso": -88.0, "ua": 55.0, "fa": -30.0, "th": 105.0, "sh": 135.0, "arm2": [125.0, 100.0], "leg2": [68.0, 88.0]}, "cs": "Un pas, le bras opposé balance", "ce": "Pas suivant, on alterne", "held": "none", "props": [], "band": null, "arrow": "wrist", "showArrow": false, "note": null}];
+// ───────── Exercices supplémentaires (format compact) ─────────
+// X(id, nom, zone, matériel, lieu, niveau, courbatures, objectifs, à ménager, résumé, étapes, erreur, séries, reps, repos, options)
+const X=(id,name,zone,eq,lieu,niv,sore,goals,care,tip,steps,err,sets,reps,rest,o={})=>({id,name,zone,eq,lieu,niv,sore,goals,care,tip,steps,mistakes:[err],sets,reps,rest,timed:!!o.timed,side:!!o.side,easier:o.easier||null,harder:o.harder||null});
+const EXTRA=[
+// DOS
+X('tirage_vertical','Tirage vertical (poulie)','dos',['Machine'],'salle',1,1,['force','posture'],[],"Tirer la barre vers la poitrine : le geste des tractions, en version guidée.",["Assieds-toi, cuisses calées sous les coussins, prise un peu plus large que les épaules.","Penche-toi à peine en arrière, poitrine ouverte, et tire la barre vers le haut de la poitrine en descendant les coudes.","Remonte lentement en gardant les épaules basses."],"Balancer le dos pour tirer : baisse la charge.",3,10,60),
+X('tirage_horizontal','Tirage horizontal (poulie basse)','dos',['Machine'],'salle',1,1,['force','posture'],[],"Tirer la poignée vers le nombril, omoplates serrées.",["Assieds-toi, pieds calés, dos droit, bras tendus.","Tire la poignée vers le nombril en rapprochant les omoplates.","Reviens bras tendus, sans arrondir le dos."],"Se pencher en avant et en arrière à chaque répétition.",3,10,60),
+X('rowing_deux_bras','Rowing deux haltères (penché)','dos',['Haltères'],'both',2,2,['force'],['dos'],"Tirer deux haltères vers les hanches, buste penché.",["Penche le buste en reculant les fesses, dos plat, un haltère dans chaque main.","Tire les coudes vers les hanches, omoplates serrées.","Redescends en 2 secondes."],"Dos arrondi ou élan avec le buste.",3,10,60,{easier:"Fais le rowing un bras avec appui sur une chaise."}),
+X('rowing_inverse','Rowing inversé (sous une table)','dos',[],'maison',2,2,['force','posture'],['poignets'],"Se tirer vers une table solide, corps gainé.",["Allonge-toi sous une table très stable, agrippe le bord, talons au sol, corps droit.","Tire la poitrine vers la table en serrant les omoplates.","Redescends lentement."],"Bassin qui s'affaisse. Vérifie que la table ne bouge pas.",3,8,60,{easier:"Plie les genoux, pieds à plat."}),
+X('ytw','Y-T-W au sol','dos',[],'maison',1,1,['posture'],[],"Ouvrir le haut du dos, pour des épaules bien placées.",["À plat ventre, front au sol, bras en Y devant toi.","Soulève les bras de quelques cm, pouces vers le plafond, tiens 2 s.","Enchaîne en T (bras en croix) puis en W (coudes pliés)."],"Hausser les épaules ou creuser le bas du dos.",2,6,30),
+// ÉPAULES & POUSSÉE
+X('elev_laterales','Élévations latérales','epaules',['Haltères'],'both',1,1,['force'],['epaules'],"Monter les bras sur les côtés, jusqu'à l'horizontale.",["Debout, haltères légers le long du corps, coudes à peine pliés.","Monte les bras sur les côtés jusqu'à hauteur d'épaules, pas plus haut.","Redescends en 2 secondes."],"Charge trop lourde : tu balances le buste ou montes les épaules.",2,12,45),
+X('oiseau','Oiseau (arrière d\'épaule)','epaules',['Haltères'],'both',1,1,['posture'],[],"Ouvrir les bras comme des ailes, buste penché.",["Penché en avant (charnière de hanche), dos plat, haltères légers pendants.","Ouvre les bras sur les côtés, coudes souples, en serrant les omoplates.","Reviens lentement."],"Prendre trop lourd : tu tires avec les trapèzes.",2,12,45),
+X('developpe_couche','Développé couché (haltères)','epaules',['Haltères','Banc'],'both',2,2,['force'],['epaules'],"Pousser deux haltères au-dessus de la poitrine.",["Allongée sur un banc, haltères au-dessus de la poitrine, bras presque tendus.","Descends en pliant les coudes à 45°, jusqu'au niveau de la poitrine.","Pousse pour remonter."],"Coudes écartés en croix, dos trop cambré.",3,8,75),
+X('pompes_sol','Pompes (au sol)','epaules',[],'both',3,2,['force'],['poignets','epaules'],"La pompe classique : tout le haut du corps et le ventre.",["Mains sous les épaules, corps en planche, fessiers serrés.","Descends la poitrine près du sol, coudes à 45°.","Pousse pour remonter sans creuser le dos."],"Le ventre qui tombe. Si c'est le cas, passe aux pompes inclinées.",3,6,60,{easier:"Pompes inclinées ou sur les genoux."}),
+X('pompes_genoux','Pompes sur les genoux','epaules',[],'maison',2,2,['force'],['poignets'],"Une pompe plus accessible, genoux au sol.",["À quatre pattes, mains sous les épaules, corps droit des genoux à la tête.","Descends la poitrine vers le sol, coudes à 45°.","Remonte en poussant le sol."],"Fesses en l'air ou ventre qui tombe.",3,8,60),
+X('dips_chaise','Dips sur chaise','epaules',['Banc'],'maison',2,3,['force'],['epaules','poignets'],"Triceps et épaules, en poussant sur une chaise.",["Mains sur le bord d'une chaise solide, fesses devant, jambes pliées.","Plie les coudes vers l'arrière jusqu'à 90° maximum.","Pousse pour remonter."],"Descendre trop bas (épaules) ou monter les épaules aux oreilles.",2,8,60,{easier:"Garde les pieds près de la chaise, jambes bien pliées."}),
+// BRAS
+X('curl_marteau','Curl marteau','bras',['Haltères'],'both',1,1,['force','grip'],[],"Curl paumes face à face : biceps et avant-bras.",["Debout, haltères, paumes face à face.","Plie les coudes pour monter vers les épaules.","Redescends doucement."],"Balancer le buste pour monter la charge.",2,12,45),
+X('curl_elastique','Curl élastique','bras',['Élastique'],'maison',1,1,['force'],[],"Un curl sans haltère, avec un simple élastique.",["Marche sur l'élastique, poignées en main, coudes au corps.","Plie les coudes pour monter les mains vers les épaules.","Redescends en gardant l'élastique tendu."],"Coudes qui avancent.",2,15,45),
+X('triceps_poulie','Extension triceps (poulie)','bras',['Machine'],'salle',1,1,['force'],[],"Tendre les bras vers le bas, coudes fixes.",["Face à la poulie haute, coudes collés au corps.","Tends les bras vers le bas, serre l'arrière du bras.","Remonte jusqu'à 90°."],"Coudes qui s'écartent, buste qui pousse.",2,12,45),
+X('triceps_tete','Extension triceps au-dessus de la tête','bras',['Haltères'],'both',2,1,['force'],['epaules'],"L'arrière du bras, avec un haltère tenu à deux mains.",["Debout ou assise, un haltère à deux mains au-dessus de la tête, coudes près des oreilles.","Plie les coudes pour descendre l'haltère derrière la tête.","Tends les bras."],"Coudes qui s'ouvrent, dos cambré.",2,10,45),
+X('curl_barre','Curl barre EZ','bras',['Barre'],'salle',1,1,['force'],[],"Curl avec une barre, pour charger un peu plus.",["Debout, barre EZ en prise basse, coudes au corps.","Plie les coudes pour monter la barre vers la poitrine.","Redescends en 2 secondes."],"Cambrer le dos pour aider.",3,10,60),
+// GRIP
+X('suspension','Suspension à la barre','grip',['Barre'],'both',2,2,['grip','posture'],['epaules','poignets'],"Se suspendre : l'exercice n°1 pour le grip.",["Saisis une barre fixe, mains à largeur d'épaules, pieds posés sur un banc au début.","Tiens en gardant les épaules légèrement vers le bas.","Relâche en reposant les pieds."],"Épaules relâchées jusqu'aux oreilles. Arrête avant de lâcher d'un coup.",3,20,60,{timed:true,easier:"Garde les pieds au sol et ne porte qu'une partie de ton poids."}),
+X('rotation_poignet','Rotation de poignet (marteau)','grip',['Haltères'],'maison',1,1,['grip'],[],"Le geste du tournevis, avec une charge : idéal pour visser.",["Assise, avant-bras sur la cuisse, tiens un marteau ou un haltère par l'extrémité.","Tourne lentement la paume vers le haut puis vers le bas.","Garde le coude immobile."],"Charge trop lourde : un petit marteau suffit.",2,12,30,{side:true}),
+X('pinch','Pincer un poids (pinch)','grip',['Haltères'],'both',1,1,['grip'],[],"Tenir un poids entre le pouce et les doigts.",["Pince un petit disque ou un haltère par la tranche, bras le long du corps.","Tiens le temps indiqué.","Change de main."],"Lâcher trop tôt : prends plus léger et tiens plus longtemps.",3,20,45,{timed:true,side:true}),
+X('serrage_balle','Serrage de balle','grip',[],'maison',1,1,['grip'],[],"Serrer une balle souple : facile, partout.",["Prends une balle souple ou un grip.","Serre fort 2 secondes.","Relâche complètement 2 secondes."],"Serrer sans relâcher entre deux répétitions.",2,15,30,{side:true}),
+// TAILLE
+X('planche_laterale','Planche latérale','taille',[],'both',2,1,['ventre','posture'],['epaules'],"Les obliques en gainage : la taille se tient sans s'épaissir.",["Sur le côté, coude sous l'épaule, jambes empilées.","Soulève le bassin pour aligner tête, hanche et pieds.","Tiens en respirant, puis change de côté."],"Bassin qui descend ou épaule qui s'effondre.",3,20,45,{timed:true,side:true,easier:"Genoux fléchis au sol."}),
+X('crunch_inverse','Relevé de bassin (reverse crunch)','taille',[],'maison',2,1,['ventre'],[],"Le bas du ventre, sans tirer sur la nuque.",["Sur le dos, genoux pliés levés, mains au sol.","Enroule le bassin pour monter les genoux vers la poitrine, sans élan.","Redescends lentement."],"Balancer les jambes.",3,10,45),
+X('hollow','Hollow hold (corps en banane)','taille',[],'both',3,2,['ventre'],[],"Un gainage exigeant pour la ceinture abdominale.",["Sur le dos, bas du dos plaqué au sol.","Décolle épaules et jambes tendues de quelques cm.","Tiens sans cambrer, en respirant."],"Le bas du dos qui se creuse : plie les genoux.",3,15,45,{timed:true,easier:"Genoux pliés."}),
+X('bicycle','Crunch vélo (lent)','taille',[],'maison',2,1,['ventre'],[],"Obliques et ventre, en mouvement lent et contrôlé.",["Sur le dos, mains légères derrière la tête, jambes à 90°.","Amène un coude vers le genou opposé en tendant l'autre jambe.","Alterne lentement, sans tirer sur la nuque."],"Aller trop vite et tirer sur la nuque.",3,12,45),
+X('vacuum','Vacuum abdominal','taille',[],'maison',1,1,['ventre','posture'],[],"Rentrer le ventre en profondeur : le muscle « corset ».",["Debout ou à quatre pattes, expire tout l'air.","Rentre le ventre vers la colonne, sans air, 10 à 15 secondes.","Relâche et respire normalement."],"Forcer si tu as des vertiges : stoppe et respire.",3,15,30,{timed:true}),
+// LEVAGE & JAMBES
+X('squat','Squat poids du corps','levage',[],'both',1,1,['force'],['genoux'],"S'asseoir et se relever : le mouvement de base du quotidien.",["Pieds largeur d'épaules, pointes légèrement ouvertes.","Assieds-toi vers l'arrière comme sur une chaise, poitrine haute, talons au sol.","Pousse le sol pour remonter."],"Genoux qui rentrent, talons qui décollent.",3,12,60),
+X('squat_gobelet','Squat gobelet','levage',['Haltères'],'both',1,2,['force'],['genoux'],"Squat avec un haltère contre la poitrine.",["Tiens un haltère contre la poitrine, coudes dessous.","Descends en gardant le buste droit.","Remonte en poussant dans les talons."],"Buste qui s'affaisse vers l'avant.",3,10,60),
+X('fente_arriere','Fente arrière','levage',[],'both',2,2,['force'],['genoux'],"Une jambe après l'autre, plus doux pour les genoux que la fente avant.",["Debout, fais un grand pas en arrière.","Descends le genou arrière vers le sol, buste droit.","Pousse sur la jambe avant pour revenir."],"Genou avant qui part vers l'intérieur.",2,8,60,{side:true}),
+X('pont_fessier','Pont fessier','levage',[],'maison',1,1,['force','posture'],[],"Les fessiers, qui protègent aussi ton dos quand tu soulèves.",["Sur le dos, genoux pliés, pieds à plat.","Monte le bassin en serrant les fessiers jusqu'à l'alignement épaules-genoux.","Redescends lentement."],"Creuser le bas du dos en haut du mouvement.",3,12,45),
+X('hip_thrust','Hip thrust (banc)','levage',['Banc'],'both',2,2,['force'],[],"Le pont fessier en version plus puissante.",["Haut du dos contre un banc, pieds à plat, haltère sur le bassin si tu veux.","Pousse les hanches vers le plafond.","Marque 1 seconde en haut."],"Pousser avec le bas du dos au lieu des fessiers.",3,10,60),
+X('step_up','Montée sur banc','levage',['Banc'],'both',1,1,['force'],['genoux'],"Monter sur un banc : la force des jambes pour les escaliers et les charges.",["Face à un banc stable, pose un pied dessus.","Monte en poussant sur la jambe d'appui, sans élan.","Redescends lentement."],"Pousser avec la jambe du sol.",2,10,45,{side:true}),
+X('mollets','Montée sur pointes','levage',[],'both',1,1,['force'],[],"Les mollets, utiles pour rester debout toute la journée.",["Debout, mains sur un mur pour l'équilibre.","Monte sur la pointe des pieds.","Redescends lentement."],"Aller trop vite, sans pause en haut.",3,15,30),
+X('kettlebell_swing','Swing kettlebell','levage',['Kettlebell'],'both',3,3,['force'],['dos'],"Un mouvement explosif : à apprendre avec un coach d'abord.",["Pieds écartés, kettlebell devant toi, charnière de hanche, dos plat.","Pousse les hanches vers l'avant pour projeter la kettlebell à hauteur de poitrine.","Laisse-la revenir et recule les hanches."],"Soulever avec les bras : ce sont les hanches qui travaillent.",3,12,60),
+// CARDIO
+X('marche_inclinee','Marche inclinée (tapis)','cardio',['Machine'],'salle',1,1,['cardio','ventre'],[],"La marche qui fait le plus pour le ventre, sans impact.",["Règle une pente de 5 à 8 %.","Marche d'un pas soutenu sans te tenir aux barres.","Garde une allure où tu peux parler."],"Tenir les barres : tu perds une partie de l'effort.",1,1200,0,{timed:true}),
+X('velo','Vélo d\'appartement','cardio',['Machine'],'both',1,1,['cardio','ventre'],[],"Du cardio sans impact pour les genoux.",["Règle la selle à hauteur de hanche.","Pédale à une allure où tu peux parler.","Augmente légèrement la résistance toutes les 5 minutes."],"Selle trop basse : les genoux fatiguent.",1,1200,0,{timed:true}),
+X('rameur','Rameur (allure douce)','cardio',['Machine'],'salle',2,1,['cardio'],['dos'],"Tout le corps, à allure tranquille.",["Pousse avec les jambes, puis tire avec le dos, enfin les bras.","Reviens dans l'ordre inverse : bras, buste, jambes.","Garde un rythme régulier et doux."],"Tirer avec les bras avant d'avoir poussé avec les jambes.",1,600,0,{timed:true}),
+X('escaliers','Escaliers (marche active)','cardio',[],'both',1,2,['cardio','ventre'],['genoux'],"Gratuit, partout : monte plutôt que de prendre l'ascenseur.",["Monte à bon rythme en posant tout le pied.","Redescends tranquillement, rampe à portée.","Alterne montée rapide et marche."],"Descendre trop vite : ça fatigue les genoux.",1,300,0,{timed:true}),
+// MOBILITÉ
+X('chat_vache','Chat-vache','mobilite',[],'both',1,1,['souplesse','posture'],[],"Assouplir le dos en douceur : parfait pour l'échauffement.",["À quatre pattes, mains sous les épaules.","Creuse doucement le dos en inspirant.","Arrondis le dos en expirant."],"Aller trop vite ou forcer en bout de course.",2,10,0),
+X('etirement_avant_bras','Étirement des avant-bras','mobilite',[],'both',1,1,['grip','souplesse'],[],"Le geste à faire plusieurs fois par jour quand on visse.",["Bras tendu devant toi, paume vers le haut.","Avec l'autre main, tire doucement les doigts vers le sol.","Tiens 30 secondes, puis paume vers le bas."],"Forcer : l'étirement doit rester confortable.",2,30,0,{timed:true,side:true}),
+X('etirement_pecs','Étirement des pectoraux (mur)','mobilite',[],'both',1,1,['posture','souplesse'],[],"Ouvrir la poitrine après une journée bras devant.",["Avant-bras contre un montant de porte, coude à hauteur d'épaule.","Avance doucement le buste jusqu'à sentir l'avant de l'épaule.","Tiens 30 secondes sans cambrer."],"Cambrer le dos pour aller plus loin.",2,30,0,{timed:true,side:true}),
+X('rotation_thoracique','Rotation thoracique','mobilite',[],'both',1,1,['posture','souplesse'],[],"Redonner de la mobilité au haut du dos.",["À quatre pattes, une main derrière la tête.","Ouvre le coude vers le plafond en tournant le haut du dos.","Reviens et répète."],"Tourner avec le bas du dos au lieu du haut.",2,8,0,{side:true}),
+X('posture_enfant','Posture de l\'enfant','mobilite',[],'both',1,1,['souplesse','posture'],[],"Détendre le dos après l'effort.",["À genoux, fesses sur les talons.","Allonge les bras devant toi, front vers le sol.","Respire dans le dos, 30 secondes."],"Forcer sur les genoux : mets un coussin si besoin.",1,30,0,{timed:true}),
+X('etirement_hanche','Étirement fléchisseur de hanche','mobilite',[],'both',1,1,['posture','souplesse'],[],"Pour ceux qui restent debout ou assis longtemps.",["En fente basse, genou arrière au sol (sur un coussin).","Rentre le bassin, buste droit, sans cambrer.","Tiens 30 secondes par côté."],"Cambrer le bas du dos au lieu de rentrer le bassin.",2,30,0,{timed:true,side:true})
+];
+
+// ───────── Exercices ajoutés : basiques, machines de salle, élastiques ─────────
+// intensité (4e champ numérique) : 1 douce · 2 tonique · 3 intense
+const EXTRA2=[
+X("squat_chaise","Squat à la chaise","levage",[],"both",1,1,["force"],["genoux"],"Le geste de base : s'asseoir et se relever, sans matériel.",["Place une chaise derrière toi, pieds écartés comme tes épaules.","Pousse les fesses en arrière comme pour t'asseoir, bras tendus devant toi.","Effleure la chaise, puis remonte en poussant dans les talons."],"Les genoux qui rentrent vers l'intérieur : garde-les au-dessus des pieds.",3,10,60,{easier:"Reste assise un instant sur la chaise avant de te relever.",harder:"Ne touche plus la chaise, ou tiens un haltère contre la poitrine."}),
+X("pompes_mur","Pompes contre le mur","epaules",[],"both",1,1,["force","posture"],["poignets"],"La version la plus douce pour apprendre la pompe.",["Face au mur, pose les mains à hauteur d'épaules, un grand pas en arrière.","Corps droit des talons à la tête, ventre rentré.","Plie les coudes pour approcher la poitrine du mur, puis repousse."],"Le bassin qui part en arrière : le corps reste une planche.",3,12,45,{harder:"Recule les pieds, ou passe aux pompes inclinées sur un banc."}),
+X("fente_avant","Fente","levage",[],"both",2,2,["force"],["genoux"],"Un pas, deux genoux à 90° : jambes et fessiers.",["Debout, un grand pas en avant, le haut du corps bien droit.","Descends tout droit jusqu'à ce que les deux genoux soient à 90°.","Pousse dans le talon avant pour revenir."],"Le genou avant qui dépasse largement les orteils.",3,8,60,{side:true,easier:"Fais une petite fente, moins profonde.",harder:"Ajoute un haltère dans chaque main."}),
+X("fentes_marchees","Fentes marchées","levage",["Haltères"],"both",2,2,["force","cardio"],["genoux"],"Les fentes en avançant : jambes, fessiers et équilibre.",["Un haltère dans chaque main, bras le long du corps.","Fais un grand pas, descends en fente.","Pousse et ramène la jambe arrière devant, puis enchaîne de l'autre côté."],"Le buste qui penche en avant : reste haute.",3,10,60,{harder:"Alourdis les haltères petit à petit."}),
+X("pompes_declinees","Pompes pieds surélevés","epaules",["Banc"],"both",3,3,["force"],["poignets","epaules"],"Une pompe plus exigeante pour le haut des épaules.",["Pieds sur un banc, mains au sol sous les épaules.","Corps bien gainé, ventre serré.","Descends la poitrine vers le sol, puis repousse."],"Le dos qui se creuse : serre les abdos.",3,8,75,{easier:"Pieds au sol : pompes classiques."}),
+X("tractions","Tractions","dos",["Barre de traction"],"both",3,3,["force","posture"],["epaules"],"Le roi des exercices de dos : tirer son propre poids.",["Mains sur la barre, un peu plus larges que les épaules.","Descends les épaules loin des oreilles, serre les omoplates.","Tire jusqu'à ce que le menton passe la barre, redescends lentement."],"Se balancer pour prendre de l'élan.",3,5,90,{easier:"Utilise un élastique d'assistance ou la machine assistée.",harder:"Ajoute du lest ou ralentis la descente."}),
+X("tractions_elastique","Tractions assistées (élastique)","dos",["Barre de traction","Élastique"],"both",2,2,["force","posture"],["epaules"],"Les tractions avec un élastique qui t'aide en bas du mouvement.",["Accroche un élastique à la barre et passe un pied ou le genou dedans.","Mains sur la barre, épaules basses.","Tire jusqu'au menton, redescends en 3 secondes."],"Relâcher complètement les épaules en bas.",3,6,90,{easier:"Prends un élastique plus épais."}),
+X("squat_saute","Squat sauté","cardio",[],"both",3,3,["cardio","force"],["genoux"],"Un squat explosif : cardio et jambes d'un coup.",["Pieds écartés comme tes épaules, descends en squat.","Saute en poussant fort vers le haut, bras vers le ciel.","Réceptionne-toi en douceur, genoux souples, et enchaîne."],"Atterrir jambes tendues : amortis avec les genoux.",3,8,75,{easier:"Remplace le saut par une montée sur la pointe des pieds."}),
+X("burpees","Burpees","cardio",[],"both",3,3,["cardio"],["poignets","genoux"],"Le grand classique du cardio intense.",["Debout, pose les mains au sol et jette les pieds en arrière en planche.","Fais une pompe (ou touche le sol avec la poitrine).","Ramène les pieds, saute en l'air bras vers le haut."],"Le dos qui s'affaisse en planche.",3,8,90,{easier:"Sans la pompe ni le saut."}),
+X("mountain_climbers","Mountain climbers","taille",[],"both",2,3,["ventre","cardio"],["poignets"],"En planche, les genoux viennent vers la poitrine : gainage et cardio.",["Mains sous les épaules, corps en planche haute.","Ramène un genou vers la poitrine, puis l'autre, en rythme.","Garde le bassin bas et le ventre serré."],"Le bassin qui monte vers le plafond.",3,30,60,{timed:true,easier:"Fais-le lentement, en posant les mains sur un banc."}),
+X("souleve_roumain","Soulevé de terre jambes tendues","levage",["Haltères"],"both",2,2,["force"],["dos"],"Le dos plat, on se penche en reculant les hanches : cuisses arrière et dos.",["Un haltère dans chaque main devant les cuisses, genoux souples.","Pousse les fesses en arrière en glissant les haltères le long des jambes.","Remonte en serrant les fesses."],"Arrondir le dos : le dos reste plat.",3,10,75,{}),
+X("developpe_incline","Développé incliné haltères","epaules",["Haltères","Banc"],"both",2,2,["force"],["epaules"],"Pousser vers le haut, sur un banc incliné : haut de la poitrine et épaules.",["Banc incliné, un haltère par main à hauteur de poitrine.","Pousse en direction du plafond, bras presque tendus.","Redescends lentement jusqu'à ce que les coudes soient à hauteur du banc."],"Coudes trop écartés : garde-les à 45°.",3,10,75,{}),
+X("rowing_barre","Rowing à la barre","dos",["Barre"],"salle",3,3,["force","posture"],["dos"],"Tirer une barre vers le ventre, le dos penché : dos épais.",["Penche le buste, dos plat, la barre pend sous les épaules.","Tire la barre vers le bas du ventre.","Redescends sans lâcher la tension."],"Se redresser pour tricher.",4,8,90,{}),
+X("squat_barre","Squat à la barre","levage",["Barre"],"salle",3,3,["force"],["genoux","dos"],"Le roi des exercices de jambes, avec de la charge.",["La barre repose sur le haut du dos, pas sur la nuque.","Descends en poussant les hanches en arrière.","Remonte en poussant dans les talons."],"Le dos qui s'arrondit au fond.",4,6,120,{}),
+X("souleve_de_terre","Soulevé de terre","levage",["Barre"],"salle",3,3,["force"],["dos"],"Soulever une charge du sol : exactement ce que fait ton travail.",["La barre contre les tibias, dos plat, regard devant.","Pousse le sol avec les jambes en gardant le dos plat.","Redescends en contrôlant, la barre frôle les jambes."],"Tirer avec le dos : c'est les jambes qui poussent.",3,5,120,{}),
+X("presse_cuisses","Presse à cuisses","levage",["Machine"],"salle",1,2,["force"],["genoux"],"Pousser une plateforme avec les jambes : cuisses et fessiers, sans équilibre.",["Assise, dos bien calé, pieds largeur d'épaules sur la plateforme.","Pousse sans verrouiller les genoux.","Reviens lentement jusqu'à 90°."],"Verrouiller les genoux en haut.",3,12,75,{}),
+X("leg_extension","Leg extension","levage",["Machine"],"salle",1,2,["force"],["genoux"],"Tendre la jambe assise : l'avant des cuisses.",["Règle le dossier, le rouleau juste au-dessus de la cheville.","Tends les jambes sans à-coup.","Redescends en 2 secondes."],"Lancer les jambes avec élan.",3,12,60,{}),
+X("leg_curl","Leg curl","levage",["Machine"],"salle",1,2,["force"],[],"Ramener les talons vers les fesses : l'arrière des cuisses.",["Règle la machine, le rouleau au-dessus des talons.","Plie les genoux pour ramener les talons vers toi.","Redescends doucement."],"Soulever les hanches du siège.",3,12,60,{}),
+X("chest_press_machine","Développé pectoraux (machine)","epaules",["Machine"],"salle",1,2,["force"],["epaules"],"Pousser deux poignées devant soi : la version guidée, idéale pour débuter.",["Règle le siège : les poignées à hauteur du milieu de la poitrine.","Pousse devant toi jusqu'à presque tendre les bras.","Reviens lentement, coudes derrière le corps."],"Décoller les épaules du dossier.",3,10,75,{}),
+X("pec_deck","Pec deck (papillon)","epaules",["Machine"],"salle",1,2,["force"],["epaules"],"Rapprocher les bras devant la poitrine.",["Dos au dossier, avant-bras sur les coussins.","Rapproche les bras devant toi.","Reviens sans trop ouvrir derrière."],"Aller trop loin derrière : arrête à la ligne des épaules.",3,12,60,{}),
+X("shoulder_press_machine","Développé épaules (machine)","epaules",["Machine"],"salle",1,2,["force"],["epaules"],"Pousser vers le haut, guidée par la machine.",["Siège réglé : les poignées à hauteur d'épaules.","Pousse vers le haut sans verrouiller les coudes.","Redescends en 3 secondes."],"Creuser le dos en poussant.",3,10,75,{}),
+X("rowing_machine","Rowing assis (machine)","dos",["Machine"],"salle",1,2,["force","posture"],[],"Tirer vers soi, poitrine calée : le dos sans effort pour les lombaires.",["Poitrine contre le coussin, poignées en main.","Tire les coudes en arrière en serrant les omoplates.","Reviens en gardant la tension."],"Hausser les épaules vers les oreilles.",3,12,60,{}),
+X("extension_lombaire","Extension lombaire","dos",["Machine"],"salle",1,1,["posture","force"],["dos"],"Se redresser sur le banc à lombaires : le bas du dos.",["Bassin calé, chevilles sous les rouleaux.","Descends le buste, dos plat.","Remonte jusqu'à l'alignement, sans te cambrer."],"Se cambrer en haut : on s'arrête à l'alignement.",3,12,60,{}),
+X("abdos_machine","Crunch à la machine","taille",["Machine"],"salle",1,2,["ventre"],["dos"],"Enrouler le buste contre une résistance : abdominaux.",["Poignées en main, dos calé.","Enroule le buste en expirant, menton vers la poitrine.","Reviens lentement."],"Tirer avec les bras au lieu des abdos.",3,12,60,{}),
+X("curl_poulie","Curl à la poulie basse","bras",["Machine"],"salle",1,1,["force"],[],"Plier les bras contre une résistance constante : biceps.",["Face à la poulie basse, poignée en main, coudes collés.","Plie les bras jusqu'aux épaules.","Redescends lentement."],"Balancer le dos pour monter.",3,12,60,{}),
+X("abducteurs","Abducteurs (machine)","levage",["Machine"],"salle",1,1,["force"],[],"Écarter les jambes contre résistance : côtés des fessiers.",["Assise, genoux contre les coussins.","Écarte les jambes sans à-coup.","Reviens doucement."],"Pousser avec le dos.",3,15,45,{}),
+X("elliptique","Vélo elliptique","cardio",["Machine"],"salle",1,2,["cardio","ventre"],[],"Du cardio sans impact sur les articulations.",["Monte, mains sur les poignées, regard droit.","Pédale à un rythme où tu peux encore parler.","Fais 15 à 25 minutes."],"S'appuyer de tout son poids sur les poignées.",1,1200,0,{timed:true}),
+X("course_tapis","Course sur tapis","cardio",["Machine"],"salle",2,3,["cardio","ventre"],["genoux"],"Alterner trot et marche rapide pour faire fondre le ventre.",["Échauffe-toi 5 min en marchant vite.","Alterne 1 min de trot, 2 min de marche.","Termine par 3 min de marche lente."],"Partir trop vite : tu dois pouvoir parler.",1,1500,0,{timed:true}),
+X("band_pull_apart","Écarter l'élastique","dos",["Élastique"],"both",1,1,["posture"],[],"Ouvrir les bras avec un élastique : le haut du dos et la posture.",["Élastique tendu devant toi à hauteur de poitrine, bras tendus.","Écarte les mains en serrant les omoplates.","Reviens lentement."],"Hausser les épaules.",3,15,45,{}),
+X("band_row","Rowing élastique (assis)","dos",["Élastique"],"both",1,1,["posture","force"],[],"Tirer l'élastique vers le ventre, assise au sol.",["Assise, jambes tendues, élastique autour des pieds.","Tire les coudes vers l'arrière.","Reviens bras tendus, dos droit."],"Se pencher en arrière.",3,12,60,{}),
+X("band_press","Développé debout élastique","epaules",["Élastique"],"both",1,1,["force"],["epaules"],"Pousser au-dessus de la tête avec un élastique sous les pieds.",["Élastique sous les pieds, poignées à hauteur d'épaules.","Pousse vers le haut.","Redescends lentement."],"Cambrer le dos.",3,10,60,{}),
+X("band_squat","Squat élastique","levage",["Élastique"],"both",1,2,["force"],["genoux"],"Squat avec un élastique qui résiste à la montée.",["Pieds sur l'élastique, poignées aux épaules.","Descends comme dans un squat.","Remonte contre la résistance."],"Les genoux qui rentrent.",3,12,60,{}),
+X("band_marche_laterale","Marche latérale élastique","levage",["Élastique"],"both",1,2,["force"],[],"Pas de côté avec un élastique autour des cuisses : côtés des fessiers.",["Élastique autour des cuisses, genoux légèrement fléchis.","Fais un pas de côté sans te redresser.","Rejoins l'autre pied, 10 pas par côté."],"Laisser l'élastique rapprocher les genoux.",3,10,60,{side:true}),
+X("band_triceps","Extension triceps élastique","bras",["Élastique"],"both",1,1,["force"],[],"Pousser l'élastique vers le bas : arrière des bras.",["Élastique accroché en hauteur, coudes collés au corps.","Tends les bras vers le bas.","Remonte lentement."],"Écarter les coudes.",3,12,45,{}),
+X("band_tirage_vertical","Tirage vertical élastique","dos",["Élastique"],"both",1,1,["force","posture"],[],"Tirer l'élastique vers la poitrine : grand dorsal.",["Élastique accroché en haut, bras tendus.","Tire vers le haut de la poitrine, coudes vers le bas.","Remonte lentement."],"Tirer avec les épaules.",3,12,60,{}),
+X("band_good_morning","Good morning élastique","levage",["Élastique"],"both",1,1,["force"],["dos"],"Se pencher en reculant les hanches : arrière des cuisses et dos.",["Élastique sous les pieds, tenu aux épaules.","Recule les hanches, dos plat.","Remonte en serrant les fesses."],"Arrondir le dos.",3,10,60,{}),
+X("band_elev_laterales","Élévations latérales élastique","epaules",["Élastique"],"both",1,1,["force"],["epaules"],"Lever les bras sur les côtés : épaules rondes.",["Élastique sous les pieds, poignées le long du corps.","Lève les bras sur le côté à hauteur d'épaules.","Redescends doucement."],"Monter plus haut que l'épaule.",3,12,45,{}),
+X("planche_epaules","Planche touche-épaule","taille",[],"both",2,2,["ventre","posture"],["poignets"],"En planche, toucher l'épaule : un gainage qui apprend à ne pas bouger.",["Planche haute, pieds écartés.","Lève une main et touche l'épaule opposée.","Le bassin ne bouge pas, change de côté."],"Le bassin qui bascule.",3,16,60,{}),
+X("jumping_jacks","Jumping jacks","cardio",[],"both",1,2,["cardio"],[],"Sauts écartés : on réveille le corps.",["Debout, pieds joints, bras le long du corps.","Saute en écartant jambes et bras.","Reviens en rythme, 30 secondes."],"Atterrir sur les talons.",3,30,45,{timed:true})
+];
+
+// ───────── Normalisation des exercices ─────────
+const ZONES={
+ dos:{n:'Dos',s:'Dos',ic:'butterfly',c:'#4B90C8',d:'Tirer, tenir le dos droit.'},
+ epaules:{n:'Épaules & poussée',s:'Épaules',ic:'sun',c:'#3FA58D',d:'Pousser et lever au-dessus de la tête.'},
+ bras:{n:'Bras',s:'Bras',ic:'dumbbell',c:'#C99A1E',d:'Biceps et triceps.'},
+ grip:{n:'Grip & avant-bras',s:'Grip',ic:'hand',c:'#6FAE4E',d:'Serrer fort, visser sans fatiguer.'},
+ taille:{n:'Taille & gainage',s:'Taille',ic:'bow',c:'#4DA3D6',d:'Gainage profond, taille tenue.'},
+ levage:{n:'Levage & jambes',s:'Levage',ic:'bag',c:'#2F9C8C',d:'Ramasser, porter, se relever.'},
+ cardio:{n:'Cardio',s:'Cardio',ic:'heart',c:'#85B93F',d:'Marche, vélo, rameur, HIIT.'},
+ mobilite:{n:'Mobilité & étirements',s:'Mobilité',ic:'leaf',c:'#58B3C4',d:'Assouplir, détendre, prévenir.'}
+};
+const GOALS={force:'Force',ventre:'Ventre & taille',posture:'Posture',grip:'Grip & poignets',souplesse:'Souplesse',cardio:'Cardio doux'};
+const EQUIP=['Haltères','Élastique','Banc','Barre','Kettlebell','Barre de traction','Machine'];
+const EQLAB={'Haltères':'Haltères','Élastique':'Élastiques','Banc':'Banc de musculation','Barre':'Barre et disques','Kettlebell':'Kettlebell','Barre de traction':'Barre de traction','Machine':'Machines de salle'};
+const CARES={dos:'Dos',poignets:'Poignets',epaules:'Épaules',genoux:'Genoux'};
+const B16G={dos:['force','posture'],epaules:['force'],bras:['force'],grip:['grip','force'],taille:['ventre','posture'],levage:['force'],cardio:['cardio','ventre']};
+const B16C={rowing:['dos'],soulever_sol:['dos'],charniere:['dos'],pompe_inclinee:['poignets','epaules'],developpe:['epaules'],superman:['dos'],bird_dog:['poignets'],planche:['epaules'],farmer:[]};
+const B16N={developpe:2,soulever_sol:2,charniere:2,pompe_inclinee:2};
+const ALL=[...BASE.map(b=>({id:b.id,name:b.name,zone:b.zone,eq:b.eq,lieu:b.eq.includes('Machine')?'salle':'both',niv:B16N[b.id]||1,sore:b.sore,goals:B16G[b.zone],care:B16C[b.id]||[],tip:b.summary,why:b.why,setup:b.setup,move:b.move,breathing:b.breathing,feel:b.feel,mistakes:b.mistakes,easier:b.easier,harder:b.harder,sets:b.sets,reps:b.reps,rest:b.rest,timed:b.timed,side:b.side,pose:b})),...EXTRA,...EXTRA2];
+const EX=Object.fromEntries(ALL.map(e=>[e.id,e]));
+const repsLabel=(e,r)=>(e.timed?(r>=120?Math.round(r/60)+' min':r+' s'):r+' rép.')+(e.side?' / côté':'');
+const INT={1:'Douce',2:'Tonique',3:'Intense'};
+const sorLabel=n=>INT[n]||'Tonique';
+const intCls=n=>n===1?'mint':n===2?'butter':'peach';
+const normS=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+
+// ───────── Programmes (par intensité) ─────────
+const CATS={doux:'Doux',tonique:'Tonique',intense:'Intense'};
+const BASICS=['squat','squat_chaise','pompes_sol','pompes_genoux','pompes_mur','planche','pont_fessier','fente_avant','dead_bug','bird_dog','superman','rowing_deux_bras','curl','developpe','mollets'];
+const PROGS=[
+{id:'debut',n:'Les basiques pour débuter',t:'Corps entier, gestes de base, sans matériel',cat:'doux',lieu:'maison',ic:'home',c:'#58B3C4',w:'2 à 3 séances / semaine',desc:"Les mouvements que tout le monde devrait connaître : s'asseoir, pousser, tirer, gainer. Parfait pour apprendre les gestes avant d'ajouter de la charge.",prog:["Semaines 1-2 : 2 séries de chaque, repos complet entre les séries.","Semaines 3-4 : passe à 3 séries.","Ensuite : passe à un programme tonique."],s:[
+ {n:'Corps entier A',i:[['squat_chaise',3,10],['pompes_mur',3,10],['pont_fessier',3,12],['planche',2,20]]},
+ {n:'Corps entier B',i:[['fente_avant',2,8],['pompes_genoux',2,8],['dead_bug',2,8],['bird_dog',2,8]]}]},
+{id:'reprise',n:'Reprise en douceur',t:'Redémarrer le corps tranquillement',cat:'doux',lieu:'both',ic:'leaf',c:'#58B3C4',w:'2 séances / semaine',desc:"Peu de séries, charges légères, un geste nouveau à la fois. Pendant 2 semaines, le but est de reprendre l'habitude et d'apprendre les gestes.",prog:["Semaines 1-2 : 2 séances, 2 séries, charges très légères, 3 répétitions en réserve.","Semaine 3 : une série de plus si tout est facile.","Semaine 4 : ajoute 1 à 2 kg là où tu finis facilement.","Ensuite : programme « Force fonctionnelle »."],s:[
+ {n:'Séance A · Tirer & gainage',i:[['charniere',2,10],['rowing',2,10],['planche',2,20],['dead_bug',2,8]]},
+ {n:'Séance B · Pousser & porter',i:[['soulever_sol',2,8],['pompe_inclinee',2,8],['tirage_face',2,12],['bird_dog',2,8]]}]},
+{id:'express',n:'Express 10 minutes',t:"Les jours sans énergie",cat:'doux',lieu:'both',ic:'bolt',c:'#85B93F',w:'À volonté',desc:"Quatre exercices, tout le corps : mieux vaut 10 minutes que rien. Idéal pour garder la régularité en 2×8.",prog:["Fais-la quand tu as peu de temps ou d'énergie.","Sers-t'en aussi comme séance de secours."],s:[
+ {n:'Express',i:[['charniere',2,10],['pompe_inclinee',2,8],['rowing',2,10],['planche',2,20]]}]},
+{id:'taille',n:'Taille & ventre en 15 min',t:'Gainage profond et marche',cat:'doux',lieu:'both',ic:'bow',c:'#4DA3D6',w:'3 séances / semaine',desc:"Du gainage pour la ceinture abdominale profonde, sans écraser le dos. À combiner avec de la marche : c'est elle, avec l'alimentation, qui fait fondre le ventre.",prog:["Semaines 1-2 : un seul tour des 4 exercices.","Semaines 3-4 : 2 tours, 30 s de pause entre les tours.","Ensuite : 5 secondes de plus sur la planche chaque semaine.","Vise 8 000 à 10 000 pas par jour : c'est le vrai levier du ventre."],s:[
+ {n:'Gainage 15 min',i:[['dead_bug',3,8],['planche',3,20],['pallof',3,10],['bird_dog',3,8]]},
+ {n:'Marche active',i:[['marche',1,1200]]}]},
+{id:'elastiques',n:'Tout à l\'élastique',t:'Maison, un élastique suffit',cat:'doux',lieu:'maison',ic:'butterfly',c:'#6FAE4E',w:'2 à 3 séances / semaine',desc:"Un élastique, c'est léger, ça se range partout et ça travaille tout le corps. Deux séances à alterner.",prog:["Choisis un élastique avec lequel tu finis la série sans trembler.","Dès que c'est facile, passe à un élastique plus dur.","Vise 12 répétitions propres."],s:[
+ {n:'Haut du corps élastique',i:[['band_row',3,12],['band_tirage_vertical',3,12],['band_press',3,10],['curl_elastique',3,12],['band_pull_apart',3,15]]},
+ {n:'Bas du corps & gainage',i:[['band_squat',3,12],['band_good_morning',3,10],['band_marche_laterale',3,10],['band_triceps',3,12],['pallof',2,10]]}]},
+{id:'force',n:'Force fonctionnelle haut du corps',t:'Dos, bras, grip : soulever 30 kg et visser',cat:'tonique',lieu:'both',ic:'dumbbell',c:'#4B90C8',w:'2 à 3 séances / semaine',desc:"Deux séances complémentaires : une pour tirer (dos, bras, avant-bras), une pour pousser et porter. Elles couvrent ce que ton travail demande.",prog:["Chaque semaine, vise une répétition de plus par série.","Quand tu atteins le haut de la fourchette partout, ajoute 1 à 2 kg.","Courbatures fortes : garde la même charge la semaine suivante.","Toutes les 4 semaines : une semaine plus légère (moitié de séries)."],s:[
+ {n:'Séance A · Tirer',i:[['rowing',3,8],['tirage_face',3,12],['superman',2,10],['curl',2,10],['curl_poignet',2,12]]},
+ {n:'Séance B · Pousser & porter',i:[['developpe',3,8],['pompe_inclinee',3,8],['farmer',3,30],['kickback',2,10],['planche',3,30]]}]},
+{id:'boulot',n:'Spécial boulot : porter & visser',t:'Levage, grip, avant-bras, dos gainé',cat:'tonique',lieu:'both',ic:'bag',c:'#2F9C8C',w:'2 séances / semaine',desc:"Construit pour ton poste : lever du sol, porter, tenir fort, visser sans que l'avant-bras lâche.",prog:["Commence avec 8 à 10 kg sur « soulever une charge ».","Ajoute 2 kg par semaine tant que le dos reste plat.","Ne dépasse jamais la charge où ton dos s'arrondit.","Au travail : charge collée au corps, pivote avec les pieds, demande de l'aide au-delà."],s:[
+ {n:'Séance A · Lever & porter',i:[['soulever_sol',3,8],['farmer',3,30],['rowing',3,8],['pallof',2,10]]},
+ {n:'Séance B · Tenir & visser',i:[['charniere',3,10],['curl_poignet',3,15],['rotation_poignet',2,12],['tirage_face',3,12],['planche',2,30]]}]},
+{id:'machines',n:'Salle : machines guidées',t:'Idéal pour apprendre sans risque',cat:'tonique',lieu:'salle',ic:'dumbbell',c:'#4B90C8',w:'2 à 3 séances / semaine',desc:"Les machines guident le mouvement : tu te concentres sur l'effort, pas sur l'équilibre. Deux séances à alterner.",prog:["Règle le siège avec le personnel de la salle la première fois.","Choisis une charge où tu finis la série sans forcer à fond.","Ajoute 1 à 2 kg quand les 12 répétitions sont faciles."],s:[
+ {n:'Haut du corps · machines',i:[['chest_press_machine',3,10],['rowing_machine',3,12],['tirage_vertical',3,10],['shoulder_press_machine',2,10],['curl_poulie',2,12],['triceps_poulie',2,12]]},
+ {n:'Bas du corps · machines',i:[['presse_cuisses',3,12],['leg_curl',3,12],['leg_extension',3,12],['abducteurs',2,15],['abdos_machine',3,12],['extension_lombaire',2,12]]}]},
+{id:'jambes',n:'Jambes & fessiers',t:'Squat, fentes, pont : la base du bas du corps',cat:'tonique',lieu:'maison',ic:'heart',c:'#85B93F',w:'2 séances / semaine',desc:"Les grosses chaînes musculaires : elles brûlent beaucoup d'énergie, donc elles aident aussi à perdre du ventre.",prog:["Vise 12 répétitions propres avant de rajouter de la charge.","Ajoute un haltère quand le squat à vide est facile."],s:[
+ {n:'Jambes A',i:[['squat',4,12],['fente_avant',3,10],['pont_fessier',4,12],['mollets',3,15]]},
+ {n:'Jambes B',i:[['squat_gobelet',3,10],['souleve_roumain',3,10],['hip_thrust',3,12],['band_marche_laterale',3,10]]}]},
+{id:'intense_haut',n:'Haut du corps intense',t:'Tractions, rowing, développé : on monte en charge',cat:'intense',lieu:'salle',ic:'dumbbell',c:'#4B90C8',w:'2 à 3 séances / semaine',desc:"Pour quand tu as de l'expérience : charges lourdes, peu de répétitions, vraies pauses. Attends-toi à des courbatures, et à de vrais progrès.",prog:["Passe sur ce programme quand « Force fonctionnelle » est facile.","Garde 1 à 2 répétitions en réserve sur les séries lourdes.","Semaine plus légère toutes les 4 semaines."],s:[
+ {n:'Tirer lourd',i:[['tractions',4,5],['rowing_barre',4,8],['rowing_deux_bras',3,10],['curl_barre',3,10],['curl_marteau',3,10]]},
+ {n:'Pousser lourd',i:[['developpe_incline',4,8],['developpe_couche',4,8],['pompes_declinees',3,8],['triceps_tete',3,10],['elev_laterales',3,12]]}]},
+{id:'hiit',n:'Cardio intense 15 minutes',t:'Brûler un maximum, vite',cat:'intense',lieu:'both',ic:'bolt',c:'#85B93F',w:'2 séances / semaine',desc:"Des efforts courts, des pauses courtes : très efficace pour le ventre, mais fatigant. Pas les jours où tu as mal dormi.",prog:["Fais 2 tours.","Pause 1 minute entre les tours.","Dès que ça devient facile, fais 3 tours."],s:[
+ {n:'HIIT corps entier',i:[['jumping_jacks',3,30],['squat_saute',3,10],['mountain_climbers',3,30],['burpees',3,8]]}]},
+{id:'force_bas',n:'Force du bas du corps',t:'Squat, soulevé de terre : le gros travail',cat:'intense',lieu:'salle',ic:'bag',c:'#2F9C8C',w:'2 séances / semaine',desc:"Les grands mouvements à la barre : ils donnent la force dont tu as besoin pour porter 30 kg sans te faire mal.",prog:["Commence à vide, puis ajoute 2,5 kg par semaine.","Dos plat sur chaque répétition : sinon tu allèges.","Demande à quelqu'un de te regarder les premières fois."],s:[
+ {n:'Squat & tirage',i:[['squat_barre',4,6],['souleve_roumain',3,8],['fentes_marchees',3,10],['rowing_barre',3,8]]},
+ {n:'Soulevé & gainage',i:[['souleve_de_terre',4,5],['hip_thrust',3,10],['mountain_climbers',3,30],['planche',3,45]]}]}
+];
+const docIds=(p)=>p.s.flatMap(s=>s.i.map(x=>x[0]));
+
+// ───────── Jeu : niveaux, quêtes, boss, familier ─────────
+const LV=['Débutante','Motivée','Régulière','Tonique','Solide','Déterminée','Athlète','Reine de la salle','Légende'];
+const DOM={sport:{n:'Sport',ic:'dumbbell',stat:'force',lbl:'Force',c:'#4B90C8'},orga:{n:'Organisation',ic:'book',stat:'sagesse',lbl:'Sagesse',c:'#6FAE4E'},projets:{n:'Projets',ic:'palette',stat:'creativite',lbl:'Créativité',c:'#C99A1E'}};
+const QUESTS=[
+ {id:'s1',dom:'sport',t:"Échauffement de 3 minutes",xp:15,c:5},{id:'s2',dom:'sport',t:'Marcher 20 minutes',xp:20,c:8},{id:'s3',dom:'sport',t:'Étirer les avant-bras 1 minute',xp:10,c:4},{id:'s4',dom:'sport',t:"Boire 1,5 L d'eau",xp:10,c:4},
+ {id:'o1',dom:'orga',t:'Ranger un coin pendant 10 minutes',xp:15,c:5},{id:'o2',dom:'orga',t:'Préparer mon sac et ma tenue de demain',xp:15,c:5},{id:'o3',dom:'orga',t:'Planifier ma semaine (5 minutes)',xp:20,c:8},
+ {id:'p1',dom:'projets',t:'30 minutes sur un de mes projets',xp:25,c:10},{id:'p2',dom:'projets',t:'Noter une idée qui me traverse la tête',xp:10,c:4}];
+const TIPS=["L'intensité, c'est toi qui la choisis : douce pour reprendre, intense quand tu es prête. Les courbatures ne prouvent pas qu'une séance était bonne.","Le ventre part avec la perte de gras globale : marche, sommeil et régularité comptent plus que les abdos.","Avant de soulever 30 kg : charge collée au corps, dos plat, pivote avec les pieds.","Étire tes avant-bras quelques fois par jour : c'est la meilleure prévention de la tendinite quand on visse.","Garde 2 à 3 répétitions en réserve : c'est suffisant pour progresser."];
+const BOSSES=['Le Colosse des 30 kilos','Le Dragon de la flemme','Le Mur de la routine','La Reine du canapé'];
+const BOSS_HP=150;
+const KEY='force_proto_v3';
+const iso=d=>d.toISOString();
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const todayK=()=>new Date().toISOString().slice(0,10);
+const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const weekKey=()=>weekStart().toISOString().slice(0,10);
+function defaults(){return{name:'Noemi',height:163,weight:'',goalsel:['force','ventre','posture'],lieu:'both',eq:['Haltères','Élastique','Banc'],care:['poignets'],perWeek:2,shift:'matin',inten:'tonique',onboarded:false,pet:{sp:'renard',name:'Mochi'},
+ xp:140,coins:85,owned:['coussin','tapis','lampe'],stats:{force:6,sagesse:2,creativite:1},quests:{d:todayK(),done:[]},rest:'',week:{k:weekKey(),xp:35,claimed:false},
+ measures:[{d:daysAgo(92),poitrine:92,taille:82,hanches:99,bras:28,cuisse:57},{d:daysAgo(62),poitrine:92,taille:80.5,hanches:99,bras:28.5,cuisse:57},{d:daysAgo(33),poitrine:91.5,taille:79.2,hanches:98.5,bras:29,cuisse:56.5},{d:daysAgo(3),poitrine:91.5,taille:78.4,hanches:98,bras:29,cuisse:56.5}],
+ history:[{d:daysAgo(3),n:'Spécial boulot · A',min:34,ex:4,xp:60},{d:daysAgo(8),n:'Force · Tirer',min:41,ex:5,xp:60},{d:daysAgo(11),n:'Taille & ventre',min:16,ex:4,xp:55}],
+ weights:{},draft:{name:'Ma séance',items:[]},saved:[],tab:'home',seg:'prog',pcat:'all',corner:'sport',f:{q:'',zone:'all',coll:'all',lieu:'any',eqSel:[],noEq:false,mine:false,goal:'any',niv:0,sore:0,hideCare:false}}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+S=Object.assign(defaults(),S||{});
+if(S.quests.d!==todayK())S.quests={d:todayK(),done:[]};
+if(S.week.k!==weekKey())S.week={k:weekKey(),xp:0,claimed:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let UI={sheet:null,run:null,modal:null};
+const need=l=>100+60*(l-1);
+function lvl(xp){let l=1;while(xp>=need(l)){xp-=need(l);l++}return{l,cur:xp,max:need(l)}}
+const title=l=>LV[Math.min(l,LV.length)-1];
+const petStage=()=>{const l=lvl(S.xp).l;return l<4?1:l<8?2:3};
+function petMood(){const h=new Date().getHours();if(S.rest===todayK()||h>=22||h<6)return'dort';if(S.quests.done.length>=2||S.history.some(x=>x.d.slice(0,10)===todayK()))return'content';return'attend'}
+function gain(xp,coins,msg,stat){const before=lvl(S.xp).l;S.xp+=xp;S.coins+=coins;S.week.xp+=xp;if(stat)S.stats[stat]=(S.stats[stat]||0)+Math.max(1,Math.round(xp/10));const after=lvl(S.xp).l;save();toast(`+${xp} XP · +${coins} étoiles`+(msg?` · ${msg}`:''));return after>before?after:0}
+const bossName=()=>BOSSES[Math.abs(Math.floor((weekStart()-new Date('2026-01-05'))/6048e5))%BOSSES.length];
+// ───────── Utilitaires ─────────
+const $=s=>document.querySelector(s);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),2400)}
+const weekCount=()=>S.history.filter(h=>new Date(h.d)>=weekStart()).length;
+const fmtD=s=>new Date(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const minutes=items=>{let s=180;for(const[id,sets,reps]of items.map(i=>Array.isArray(i)?i:[i.id,i.sets,i.reps])){const e=EX[id];if(!e)continue;const w=e.timed?reps:reps*3+10;s+=sets*(w*(e.side&&!e.timed?2:1)+e.rest)}return Math.ceil(s/60)};
+const avgSore=items=>{const a=items.map(i=>EX[Array.isArray(i)?i[0]:i.id]).filter(Boolean);if(!a.length)return 1;const m=a.reduce((x,e)=>x+e.sore,0)/a.length;return m<1.5?1:m<2.4?2:3};
+const zChip=z=>`<span class="zic" style="--c:${ZONES[z].c}">${ic(ZONES[z].ic,26)}</span>`;
+const doable=e=>e.eq.every(x=>S.eq.includes(x))&&(e.lieu==='both'||S.lieu==='both'||e.lieu===(S.lieu==='salle'?'salle':'maison'));
+const progDoable=p=>p.s.every(se=>se.i.every(([id])=>EX[id]&&doable(EX[id])));
+const progItems=p=>p.s.flatMap(s=>s.i);
+
+// ───────── Ma pièce : décor, objets, familier ─────────
+const rc=(x,y,w,h,r,f,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
+const cc=(x,y,r,f,x2='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${x2}/>`;
+const el=(x,y,a,b,f,x2='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${x2}/>`;
+const pp=(d,f,x2='')=>`<path d="${d}" fill="${f}" ${x2}/>`;
+const ln2=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const db=(x,y,c)=>rc(x,y+3,18,4,2,'#6D8CA0')+rc(x,y,5,10,2,c)+rc(x+13,y,5,10,2,c);
+const CORNERS={
+ sport:{n:'Coin sport',d:'Ta salle à toi : tapis, haltères, banc.',dom:'sport',ic:'dumbbell',hit:[0,200,236,120]},
+ bureau:{n:'Bureau',d:"Ton coin organisation : agenda, lampe, livres.",dom:'orga',ic:'book',hit:[0,24,142,176]},
+ atelier:{n:'Atelier',d:"Ton coin créatif : chevalet, palette, étagère.",dom:'projets',ic:'palette',hit:[236,0,124,262]},
+ balcon:{n:'Balcon-jardin',d:"Ta progression globale : il s'étend avec ton niveau.",dom:null,ic:'sun',hit:[142,20,100,150]},
+ pet:{n:'Coin du familier',d:'Il vit ici et réagit à ta journée.',dom:null,ic:'heart',hit:[236,262,124,58]}
+};
+const ITEMS=[
+ {id:'tapis',co:'sport',n:'Tapis de yoga',p:40,l:1,box:[4,256,112,34],f:()=>rc(8,262,104,22,8,'#9CCBEE')+rc(8,262,104,8,4,'#BCE0F6')+cc(20,273,8,'#7DB8E3')},
+ {id:'elastiques',co:'sport',n:'Élastiques suspendus',p:50,l:2,box:[118,84,26,76],f:()=>cc(131,90,3,'#8FA6B5')+ln2('M131 93v6','#8FA6B5',2)+`<ellipse cx="130" cy="120" rx="7" ry="22" fill="none" stroke="#9ADBB9" stroke-width="4"/><ellipse cx="134" cy="124" rx="6" ry="18" fill="none" stroke="#FFD25F" stroke-width="4"/>`},
+ {id:'halteres',co:'sport',n:"Rack d'haltères",p:80,l:3,box:[4,206,64,60],f:()=>rc(8,226,56,6,3,'#C4D3DB')+rc(8,246,56,6,3,'#C4D3DB')+rc(12,232,5,30,2,'#AEBFC9')+rc(55,232,5,30,2,'#AEBFC9')+db(14,214,'#5FA8DC')+db(38,214,'#F7CB52')+db(18,234,'#6CBF8B')+db(40,234,'#5FA8DC')},
+ {id:'kettle',co:'sport',n:'Kettlebell',p:100,l:4,box:[114,262,38,38],f:()=>ln2('M122 276a11 10 0 0 1 22 0','#4F6B7C',5)+cc(133,286,13,'#6D8CA0')+cc(129,282,4,'#9DB5C6')},
+ {id:'banc',co:'sport',n:'Banc de musculation',p:150,l:5,box:[150,262,86,40],f:()=>rc(152,270,80,12,6,'#FFE594')+rc(160,282,6,16,2,'#AEBFC9')+rc(218,282,6,16,2,'#AEBFC9')+rc(152,262,24,8,4,'#F7CB52')},
+ {id:'lampe',co:'bureau',n:'Lampe de bureau',p:0,l:1,box:[12,108,44,50],f:()=>cc(46,130,18,'#FFF3BE','opacity=".5" stroke="none"')+rc(18,150,22,5,2,'#5FA8DC')+ln2('M29 150V128L42 118','#5FA8DC',3)+pp('M36 114l18-4 4 14-20 3z','#FFE594')},
+ {id:'livres',co:'bureau',n:'Pile de livres',p:60,l:2,box:[54,124,42,34],f:()=>rc(58,142,34,8,2,'#5FA8DC')+rc(61,134,28,8,2,'#B5E3BE')+rc(60,127,30,7,2,'#FFE594')},
+ {id:'plante',co:'bureau',n:'Plante verte',p:90,l:3,box:[92,104,36,54],f:()=>pp('M100 138h20l-3 14h-14z','#FFD2BC')+pp('M110 138C98 130 98 116 106 108c8 6 10 18 4 30z','#6CBF8B')+pp('M110 138c10-6 16-16 12-26-10 4-14 16-12 26z','#9ADBB9')},
+ {id:'agenda',co:'bureau',n:'Planning mural',p:120,l:4,box:[10,30,58,72],f:()=>rc(14,34,50,62,6,'#fff')+rc(14,34,50,14,6,'#5FA8DC')+[0,1,2,3].flatMap(r=>[0,1,2].map(c=>cc(26+c*13,58+r*9,2.2,'#D3E0E6'))).join('')+cc(39,76,4.5,'#B5E3BE')},
+ {id:'chevalet',co:'atelier',n:'Chevalet',p:60,l:1,box:[260,60,76,152],f:()=>ln2('M296 70L270 206M296 70L322 206M296 70V192','#C9965A',4)+rc(274,176,44,5,2,'#C9965A')+rc(272,84,48,58,3,'#fff')+pp('M272 130q12-14 24-4t24-2v18h-48z','#B5E3BE')+cc(306,98,6,'#FFE594')},
+ {id:'palette',co:'atelier',n:'Palette de peinture',p:80,l:2,box:[248,236,52,34],f:()=>pp('M254 252q-8-14 10-18 22-6 30 6 4 14-14 14-8 0-8 6-8 4-18-8z','#FFE594')+cc(262,244,3.5,'#5FA8DC')+cc(274,240,3.5,'#6CBF8B')+cc(286,246,3.5,'#FF9F8A')},
+ {id:'etagere',co:'atelier',n:'Étagère murale',p:110,l:3,box:[240,32,108,42],f:()=>rc(246,58,98,5,2,'#F2C98A')+rc(256,63,4,8,1,'#C9965A')+rc(330,63,4,8,1,'#C9965A')+rc(254,40,14,18,4,'#9CCBEE')+rc(274,44,12,14,4,'#B5E3BE')+rc(300,44,8,14,1,'#5FA8DC')+rc(310,42,8,16,1,'#FFE594')+rc(320,46,8,12,1,'#B5E3BE')},
+ {id:'guirlande',co:'atelier',n:'Guirlande lumineuse',p:150,l:4,box:[230,4,130,40],f:()=>{let s=ln2('M232 10Q296 40 356 10','#AEBFC9',1.5);for(let i=1;i<8;i++){const t=i/8,x=(1-t)**2*232+2*(1-t)*t*296+t*t*356,y=(1-t)**2*10+2*(1-t)*t*40+t*t*10;s+=cc(x.toFixed(1),(y+5).toFixed(1),4.5,['#FFE594','#B5E3BE','#9CCBEE','#FFD2BC'][i%4])}return s}},
+ {id:'pots',co:'balcon',n:'Pots de fleurs',p:40,l:1,box:[148,118,56,40],f:()=>[152,174].map((x,i)=>pp(`M${x} 142h16l-2 14h-12z`,'#FFD2BC')+ln2(`M${x+8} 142v-14`,'#6CBF8B',2.5)+cc(x+8,126,6,['#FF9F8A','#FFE594'][i])+cc(x+8,126,2.2,'#fff')).join('')},
+ {id:'lanternes',co:'balcon',n:'Lanternes',p:90,l:2,box:[150,40,84,40],f:()=>[162,214].map(x=>ln2(`M${x} 42v10`,'#8FA6B5',1.5)+cc(x,64,14,'#FFF3BE','opacity=".6" stroke="none"')+rc(x-7,52,14,18,5,'#FFE594')).join('')},
+ {id:'banc_j',co:'balcon',n:'Banc de jardin',p:120,l:3,box:[202,114,38,40],f:()=>rc(204,126,34,5,2,'#F2C98A')+rc(204,118,34,4,2,'#F2C98A')+rc(208,131,4,14,1,'#C9965A')+rc(230,131,4,14,1,'#C9965A')},
+ {id:'fontaine',co:'balcon',n:'Fontaine de pierre',p:200,l:5,box:[168,92,40,60],f:()=>rc(178,140,24,8,2,'#C4D3DB')+rc(188,118,5,22,2,'#C4D3DB')+el(190,118,17,5,'#9CCBEE')+ln2('M190 112q-8-8-14 2M190 112q8-8 14 2','#9CCBEE',2)},
+ {id:'coussin',co:'pet',n:'Coussin douillet',p:0,l:1,box:[240,270,116,40],f:()=>el(298,296,54,14,'#FFD2BC')+el(298,290,48,11,'#FFE6D6')},
+ {id:'balle',co:'pet',n:'Balle à clochette',p:50,l:2,box:[232,286,30,30],f:()=>cc(246,300,8,'#FFE08A')+ln2('M239 298q7 5 14 0','#F7CB52',1.8)},
+ {id:'couverture',co:'pet',n:'Plaid en laine',p:100,l:4,box:[256,276,86,34],f:()=>pp('M262 292q36-12 72 0l-4 14q-32 8-64 0z','#9CCBEE')+ln2('M270 294q30-8 56 0','#fff',1.6)}
+];
+const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const itemIcon=(id,s=56)=>{const i=IT[id],b=i.box;return`<svg class="ic pc" width="${s}" height="${s}" viewBox="${b[0]} ${b[1]} ${b[2]} ${b[3]}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g filter="url(#ps)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${i.f()}</g></svg>`};
+// ── familier ──
+function petFace(x,y,mood,k=1){const e='#2E4054';
+ if(mood==='dort')return`<path d="M${x-8*k} ${y}q3.5 3 7 0M${x+1*k} ${y}q3.5 3 7 0" fill="none" stroke="${e}" stroke-width="1.6" stroke-linecap="round"/><path d="M${x-2*k} ${y+4*k}q2 1.5 4 0" fill="none" stroke="${e}" stroke-width="1.3" stroke-linecap="round"/>`;
+ return`<circle cx="${x-5*k}" cy="${y}" r="${1.9*k}" fill="${e}"/><circle cx="${x+5*k}" cy="${y}" r="${1.9*k}" fill="${e}"/><circle cx="${x-4.3*k}" cy="${y-.7*k}" r=".7" fill="#fff"/><circle cx="${x+5.7*k}" cy="${y-.7*k}" r=".7" fill="#fff"/><ellipse cx="${x-9*k}" cy="${y+3.5*k}" rx="${2.6*k}" ry="${1.6*k}" fill="#FFAF9C" opacity=".8"/><ellipse cx="${x+9*k}" cy="${y+3.5*k}" rx="${2.6*k}" ry="${1.6*k}" fill="#FFAF9C" opacity=".8"/>`+(mood==='content'?`<path d="M${x-3*k} ${y+3*k}q3 4 6 0z" fill="#E87A6A" stroke="${e}" stroke-width="1" stroke-linejoin="round"/>`:`<path d="M${x-2.5*k} ${y+3*k}q2.5 2.2 5 0" fill="none" stroke="${e}" stroke-width="1.3" stroke-linecap="round"/>`)}
+function petSVG(sp,st,mood,x,y,s=1){let g='';const wob=mood==='content'?' class="bob"':'';
+ if(sp==='blob'){g+=pp('M-24 0q-6-38 24-38t24 38z','#B5E3BE')+el(0,-8,14,9,'#DDF5E3','stroke="none"')+petFace(0,-20,mood);
+  if(st>=2)g+=pp('M0-38q-14-14-8-24 10 2 8 24zM0-38q14-14 8-24-10 2-8 24z','#6CBF8B');
+  if(st>=3)g+=[0,72,144,216,288].map(a=>`<circle cx="0" cy="-66" r="5" fill="#FFE08A" transform="rotate(${a} 0 -62) translate(0 -5)"/>`).join('')+cc(0,-62,4,'#FFAF9C','stroke="none"')}
+ else if(sp==='dragon'){if(st>=1){const W=26+st*6,H=34+st*4;g+=pp(`M-14 -26L${-W} ${-H}L${-W+4} -12L-14 -14z`,'#9CCBEE')+pp(`M14 -26L${W} ${-H}L${W-4} -12L14 -14z`,'#9CCBEE')};
+  g+=pp('M16-6q30 2 28-16-6 2-14 6z','#8EDACB')+cc(43,-22,4,'#FFE594')+el(0,-14,21,15,'#8EDACB')+el(0,-11,12,10,'#E4F7F1','stroke="none"')+cc(0,-36,17,'#8EDACB')+pp('M-9-50l-4-10 8 4zM9-50l4-10-8 4z','#FFE594')+petFace(0,-37,mood);
+  if(st>=3)g+=pp('M-10-52l3-8 4 5 3-6 3 6 4-5 3 8z','#FFE594')}
+ else{g+=pp('M18-4q32-2 28-28-14 4-24 16z','#FFC48A')+pp('M40-26q6 6 6 0-2-6-6 0z','#fff')+el(0,-12,20,14,'#FFC48A')+el(0,-9,12,9,'#FFF3DD','stroke="none"')+pp('M-17-46l-4-14 14 8zM17-46l4-14-14 8z','#F5A25D')+el(0,-34,19,16,'#FFC48A')+el(0,-29,9,6,'#FFF3DD','stroke="none"')+petFace(0,-37,mood,.95)+cc(0,-31,2,'#2E4054','stroke="none"');
+  if(st>=2)g+=rc(-15,-22,30,6,3,'#5FA8DC')+rc(8,-19,6,12,2,'#5FA8DC');
+  if(st>=3)g+=pp('M-9-50l3-8 4 5 3-6 3 6 4-5 3 8z','#FFE594')}
+ if(mood==='dort')g+=`<text x="${s>0?24:0}" y="-48" font-size="13" font-weight="700" fill="#5FA8DC" stroke="none" font-family="Quicksand,sans-serif">z</text><text x="32" y="-60" font-size="10" font-weight="700" fill="#5FA8DC" stroke="none" font-family="Quicksand,sans-serif">z</text>`;
+ if(mood==='content')g+=pp('M26-58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z','#FFE594','stroke="none"');
+ return`<g transform="translate(${x} ${y}) scale(${s})" stroke="#fff" stroke-width="2" stroke-linejoin="round"${wob}>${g}</g>`}
+const petIcon=(sp,size=52)=>`<svg class="ic pc" width="${size}" height="${size}" viewBox="-34 -72 86 82" aria-hidden="true"><g filter="url(#ps)">${petSVG(sp,1,'content',0,0,1)}</g></svg>`;
+const PETS={renard:'Renard',dragon:'Dragonnet',blob:'Blob feuille'};
+// ── scène ──
+function sceneSVG(sel){const L=lvl(S.xp).l,own=S.owned,mood=petMood();let s=`<svg viewBox="0 0 360 320" class="scene" role="img" aria-label="Vue d'ensemble de ta pièce">`;
+ s+=`<defs><clipPath id="win"><rect x="150" y="42" width="82" height="104" rx="4"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE1F7"/><stop offset="1" stop-color="#E6F5EC"/></linearGradient></defs>`;
+ s+=rc(0,0,360,216,0,'#EAF6EC')+rc(0,216,360,104,0,'#FFF1C9')+[0,1,2,3,4].map(i=>`<path d="M0 ${226+i*22}H360" stroke="#F6E2A9" stroke-width="1.4"/>`).join('')+rc(0,210,360,8,0,'#D3E8DA');
+ // fenêtre / balcon
+ s+=rc(144,36,94,116,8,'#fff')+`<g clip-path="url(#win)">`+rc(150,42,82,104,0,'url(#sky)')+cc(212,62,9,'#FFE594')+el(176,70,14,5,'#fff')+el(186,66,10,5,'#fff')+pp('M150 120q24-20 44-6t38-8v40h-82z','#B5E3BE')+pp('M150 134q30-14 82 0v12h-82z','#9ADBB9');
+ const n=Math.min(12,L+2);for(let i=0;i<n;i++){const x=156+((i*37)%72),y=126+((i*13)%14);s+=ln2(`M${x} ${y+8}V${y}`,'#6CBF8B',1.6)+cc(x,y-1,3.2,['#FF9F8A','#FFE594','#fff','#9CCBEE'][i%4])}
+ if(L>=3)s+=pp('M206 118h4v-10h-4z','#C9965A')+cc(208,102,10,'#6CBF8B')+cc(203,106,6,'#9ADBB9');
+ s+=`</g>`+ln2('M191 42V146M150 94H232','#fff',3)+rc(138,148,106,9,4,'#F2C98A');
+ // décor de base
+ s+=el(196,292,92,15,'#D4E9F8','opacity=".75" stroke="none"')+el(196,292,70,10,'#E4F4D8','opacity=".9" stroke="none"')+rc(78,24,40,34,4,'#fff')+pp('M82 52l10-12 8 8 6-6 8 10z','#B5E3BE')+cc(106,34,4,'#FFE594','stroke="none"')+rc(78,24,40,34,4,'none','stroke="#F2C98A" stroke-width="3"');
+ // bureau
+ s+=rc(8,150,112,8,3,'#F2C98A')+rc(14,158,6,40,2,'#C9965A')+rc(108,158,6,40,2,'#C9965A');
+ // objets
+ for(const it of ITEMS){if(own.includes(it.id))s+=`<g filter="url(#ps)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${it.f()}</g>`;else if(it.p>0)s+=rc(it.box[0]+2,it.box[1]+2,it.box[2]-4,it.box[3]-4,8,'none',`stroke="#AEBFC9" stroke-width="1.4" stroke-dasharray="4 4" opacity="${it.l<=L?.7:.28}"`)}
+ s+=`<g filter="url(#ps)">${petSVG(S.pet.sp,petStage(),mood,298,284,1.05)}</g>`;
+ for(const[k,c]of Object.entries(CORNERS)){const h=c.hit;s+=`<rect x="${h[0]}" y="${h[1]}" width="${h[2]}" height="${h[3]}" rx="14" fill="${sel===k?'rgba(95,168,220,.05)':'transparent'}" stroke="${sel===k?'#5FA8DC':'none'}" stroke-width="2.5" stroke-dasharray="7 5" data-act="corner" data-v="${k}" style="cursor:pointer"/>`}
+ return s+'</svg>'}
+
+// ───────── Personnage papier découpé animé ─────────
+const LEN={t:.28,h:.12,u:.15,f:.15,th:.22,sh:.21};
+const stp=(p,d,l)=>{const r=d*Math.PI/180;return[p[0]+l*Math.cos(r),p[1]+l*Math.sin(r)]};
+function bp(a){const hip=a.hip,sho=stp(hip,a.torso,LEN.t),head=stp(sho,a.head??a.torso,LEN.h),el=stp(sho,a.ua,LEN.u),wr=stp(el,a.fa,LEN.f),kn=stp(hip,a.th,LEN.th),an=stp(kn,a.sh,LEN.sh);let arm2=null,leg2=null;if(a.arm2){const e=stp(sho,a.arm2[0],LEN.u);arm2=[e,stp(e,a.arm2[1],LEN.f)]}if(a.leg2){const k=stp(hip,a.leg2[0],LEN.th);leg2=[k,stp(k,a.leg2[1],LEN.sh)]}return{head,sho,el,wr,hip,kn,an,arm2,leg2}}
+const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function lerpPose(a,b,t){const o={};for(const k of['head','sho','el','wr','hip','kn','an'])o[k]=lp(a[k],b[k],t);o.arm2=a.arm2&&b.arm2?a.arm2.map((p,i)=>lp(p,b.arm2[i],t)):(t<.5?a.arm2:b.arm2);o.leg2=a.leg2&&b.leg2?a.leg2.map((p,i)=>lp(p,b.leg2[i],t)):(t<.5?a.leg2:b.leg2);return o}
+const FL=.9,SK='#F9D5BC',HAIR='#8A6E5A';
+const TOP={dos:'#8FC4EA',epaules:'#9ADBB9',bras:'#FFE08A',grip:'#B9E39A',taille:'#8FD0F0',levage:'#8EDACB',cardio:'#CBE88F',mobilite:'#9BDCE6'};
+const seg=(a,b,c,w)=>`<path d="M${a[0].toFixed(3)} ${a[1].toFixed(3)}L${b[0].toFixed(3)} ${b[1].toFixed(3)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+const stk=(a,b,c,w)=>seg(a,b,'#fff',w+.018)+seg(a,b,c,w);
+const f3=n=>n.toFixed(3);
+function figure(P,z,ghost){
+ const top=ghost?'#C9D6DE':(TOP[z]||'#9CCBEE'),sk=ghost?'#DCE5EA':SK,lg=ghost?'#B7C6D1':'#4F7CA8',lg2=ghost?'#B7C6D1':'#3E6590';let s='';
+ if(P.leg2)s+=stk(P.hip,P.leg2[0],lg2,.064)+stk(P.leg2[0],P.leg2[1],lg2,.05);
+ if(P.arm2)s+=stk(P.sho,P.arm2[0],sk,.04)+stk(P.arm2[0],P.arm2[1],sk,.034);
+ s+=stk(P.hip,P.kn,lg,.068)+stk(P.kn,P.an,lg,.052)+stk(P.an,[P.an[0]+.045,P.an[1]+.008],ghost?'#DCE5EA':'#FFFFFF',.034);
+ s+=seg(P.sho,P.head,'#fff',.054)+seg(P.sho,P.head,sk,.036);
+ s+=stk(P.hip,P.sho,top,.09);
+ s+=stk(P.sho,P.el,sk,.042)+stk(P.el,P.wr,sk,.036);
+ const[hx,hy]=P.head,r=.056,ux0=P.head[0]-P.sho[0],uy0=P.head[1]-P.sho[1],n=Math.hypot(ux0,uy0)||1,ux=ux0/n,uy=uy0/n,vx=-uy,vy=ux;
+ s+=`<circle cx="${f3(hx)}" cy="${f3(hy)}" r="${r+.01}" fill="#fff"/>`;
+ if(ghost)return s+`<circle cx="${f3(hx)}" cy="${f3(hy)}" r="${r}" fill="${sk}"/>`;
+ s+=`<circle cx="${f3(hx+ux*.058-vx*.052)}" cy="${f3(hy+uy*.058-vy*.052)}" r=".03" fill="${HAIR}" stroke="#fff" stroke-width=".008"/>`;
+ s+=`<circle cx="${f3(hx-vx*.01)}" cy="${f3(hy-vy*.01)}" r="${r+.004}" fill="${HAIR}"/><circle cx="${f3(hx+vx*.008)}" cy="${f3(hy+vy*.008)}" r="${r-.004}" fill="${sk}"/>`;
+ s+=`<path d="M${f3(hx-vx*.045+ux*.02)} ${f3(hy-vy*.045+uy*.02)}Q${f3(hx+ux*.075)} ${f3(hy+uy*.075)} ${f3(hx+vx*.05+ux*.02)} ${f3(hy+vy*.05+uy*.02)}" stroke="${HAIR}" stroke-width=".022" fill="none" stroke-linecap="round"/>`;
+ s+=`<circle cx="${f3(hx+vx*.03+ux*.004)}" cy="${f3(hy+vy*.03+uy*.004)}" r=".0072" fill="#2E4054"/><ellipse cx="${f3(hx+vx*.034-ux*.016)}" cy="${f3(hy+vy*.034-uy*.016)}" rx=".011" ry=".007" fill="#FFAF9C" opacity=".9" transform="rotate(${(Math.atan2(vy,vx)*180/Math.PI).toFixed(0)} ${f3(hx+vx*.034-ux*.016)} ${f3(hy+vy*.034-uy*.016)})"/>`;
+ return s}
+
+// ── construction normalisée d'une pose : ancrage x=0, sol à FL, bras guidés (iw) ──
+function ik(sho,T,bend){const u=.15,f=.15;let dx=T[0]-sho[0],dy=T[1]-sho[1],d=Math.min(Math.hypot(dx,dy),.298),th=Math.atan2(dy,dx),a=Math.acos(Math.min(1,d/(2*u))),ua=th+bend*a,el=[sho[0]+u*Math.cos(ua),sho[1]+u*Math.sin(ua)];return[el,[el[0]+f*Math.cos(Math.atan2(T[1]-el[1],T[0]-el[0])),el[1]+f*Math.sin(Math.atan2(T[1]-el[1],T[0]-el[0]))]]}
+function buildPose(e){const d=e.pose;if(d._pb)return d._pb;
+ const mk=o=>Object.assign({hip:[0,0],torso:-90,head:null,ua:90,fa:90,th:90,sh:90},o);
+ const ra=bp(mk(d.s)),re=bp(mk(d.e||d.s)),an=d.an||'an',dx=-ra[an][0];
+ const low=(R,noArm)=>Math.max(...Object.entries(R).filter(([k])=>!(noArm&&(k==='el'||k==='wr'||k==='arm2'))).flatMap(([k,v])=>v?(typeof v[0]==='number'?[v[1]]:v.map(p=>p[1])):[]));
+ const mv=(R,dy)=>{const o={},sh=p=>[p[0]+dx,p[1]+dy];for(const k in R){const v=R[k];o[k]=v?(typeof v[0]==='number'?sh(v):v.map(sh)):v}return o};
+ const lf=d.lifts||[d.lift||0,d.lift||0],sd=d.s,ed=d.e||d.s;
+ const A=mv(ra,FL-lf[0]-low(ra,!!sd.iw)),E=mv(re,FL-lf[1]-low(re,!!ed.iw));
+ for(const[R,q]of[[A,sd],[E,ed]])if(q.iw){const[el,wr]=ik(R.sho,[q.iw[0],FL-q.iw[1]],q.ib||1);R.el=el;R.wr=wr;R.arm2=null}
+ const base=FL-low(ra,!!sd.iw)-lf[0];
+ const props=(d.props||[]).map(p=>p.k?{k:p.k,x:p.x,w:p.w,y:FL-p.h,h:p.h,label:p.label}:{k:'box',x:p.l+dx,w:p.w,y:p.t+base,h:FL-(p.t+base),label:p.label});
+ let band=d.band?(d.bandNew?[d.band[0],FL-d.band[1]]:[d.band[0]+dx,d.band[1]+base]):null;
+ const pts=[];for(const P of[A,E])for(const k in P){const v=P[k];if(v)typeof v[0]==='number'?pts.push(v):v.forEach(x=>pts.push(x))}
+ if(band){const top=Math.min(...pts.map(p=>p[1]));if(band[1]<top-.22)band=[band[0],top-.22]}
+ let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1]));
+ for(const p of props){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x+p.w);y0=Math.min(y0,p.y)}if(band){x0=Math.min(x0,band[0]);x1=Math.max(x1,band[0]);y0=Math.min(y0,band[1])}
+ let w=x1-x0+.34,h=FL+.07-y0+.16;const asp=1.35;if(w/h<asp){const nw=h*asp;x0-=(nw-w)/2;w=nw}
+ return d._pb={A,E,props,band,x:x0-.17,y:y0-.16,w,h}}
+
+function propSVG(p){const x=p.x,y=p.y,w=p.w,h=p.h,fl='#EAF3F6',st='#BFD2DC',tx=p.label?`<text x="${f3(x+.012)}" y="${f3(y+.04)}" font-size=".032" fill="#6F8798" font-family="Quicksand,sans-serif" font-weight="700">${p.label}</text>`:'';
+ const rr=(a,b,c,d,r,f,s)=>`<rect x="${f3(a)}" y="${f3(b)}" width="${f3(c)}" height="${f3(d)}" rx="${r}" fill="${f}" stroke="${s}" stroke-width=".008"/>`;
+ switch(p.k){
+  case'bench':return rr(x,y,w,.05,.022,'#FFE594','#F0C54E')+`<path d="M${f3(x+.06)} ${f3(y+.05)}V${FL}M${f3(x+w-.06)} ${f3(y+.05)}V${FL}" stroke="${st}" stroke-width=".022" stroke-linecap="round"/>`+tx;
+  case'mat':return rr(x,FL-.02,w,.02,.01,'#BDE5C8','#8FCBA2');
+  case'bar':return `<path d="M${f3(x)} ${f3(y)}V${FL}M${f3(x+w)} ${f3(y)}V${FL}" stroke="${st}" stroke-width=".02" stroke-linecap="round"/><path d="M${f3(x-.02)} ${f3(y)}H${f3(x+w+.02)}" stroke="#8FA6B5" stroke-width=".026" stroke-linecap="round"/>`+tx;
+  case'post':return rr(x,y,w,h,.014,'#D8E8EF',st)+tx;
+  case'ball':return `<circle cx="${f3(x+w/2)}" cy="${f3(FL-w/2)}" r="${f3(w/2)}" fill="#BFE3F6" stroke="#8FC4EA" stroke-width=".01"/>`+tx;
+  case'chair':return rr(x,y,w,.045,.02,'#D8EEFA','#9CCBEE')+`<rect x="${f3(x)}" y="${f3(y-.2)}" width=".045" height=".245" rx=".02" fill="#D8EEFA" stroke="#9CCBEE" stroke-width=".008"/><path d="M${f3(x+w-.05)} ${f3(y+.045)}V${FL}" stroke="${st}" stroke-width=".022" stroke-linecap="round"/>`;
+  case'incline':return `<rect x="${f3(x)}" y="${f3(y-.03)}" width="${f3(w)}" height=".045" rx=".02" fill="#D8EEFA" stroke="#9CCBEE" stroke-width=".008" transform="rotate(-45 ${f3(x+.02)} ${f3(y-.005)})" opacity=".0"/>`;
+  case'wall':return `<rect x="${f3(x)}" y="${f3(y)}" width="${f3(w)}" height="${f3(h)}" fill="#EAF3F6"/><path d="M${f3(x)} ${f3(y)}V${FL}" stroke="#BFD2DC" stroke-width=".014"/>`;
+  case'seat':return rr(x,y,w,.045,.02,'#D8EEFA','#9CCBEE')+`<rect x="${f3(x+w-.045)}" y="${f3(y-.2)}" width=".045" height=".245" rx=".02" fill="#D8EEFA" stroke="#9CCBEE" stroke-width=".008"/><path d="M${f3(x+.05)} ${f3(y+.045)}V${FL}" stroke="${st}" stroke-width=".022" stroke-linecap="round"/>`+tx;
+  default:return rr(x,y,w,h,.02,fl,st)+tx}}
+
+const AR='#F5A25D';
+function poseSVG(e,t,opts={}){const d=e.pose,b=buildPose(e),z=e.zone;let s=`<svg viewBox="${f3(b.x)} ${f3(b.y)} ${f3(b.w)} ${f3(b.h)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schéma de l'exercice ${e.name}">`;
+ s+=`<ellipse cx="${f3(b.x+b.w/2)}" cy="${FL+.012}" rx="${f3(b.w*.42)}" ry=".016" fill="#2E4054" opacity=".08"/><path d="M${f3(b.x+.04)} ${FL}H${f3(b.x+b.w-.04)}" stroke="#C9DBE3" stroke-width=".012" stroke-linecap="round"/>`;
+ for(const p of b.props)s+=propSVG(p);
+ const P=opts.only==='s'?b.A:opts.only==='e'?b.E:lerpPose(b.A,b.E,t);
+ if(!opts.only&&opts.ghost!==false)s+=`<g opacity=".38">${figure(b.E,z,true)}</g>`;
+ if(d.showArrow&&!opts.only){const J={wrist:'wr',ankle:'an',hip:'hip',shoulder:'sho',knee:'kn',head:'head'},k=J[d.arrow||'wrist'],a=b.A[k],q=b.E[k],dd=Math.hypot(a[0]-q[0],a[1]-q[1]);if(dd>.04){const g=Math.atan2(q[1]-a[1],q[0]-a[0]),h=.045,p1=[q[0]-h*Math.cos(g-.5),q[1]-h*Math.sin(g-.5)],p2=[q[0]-h*Math.cos(g+.5),q[1]-h*Math.sin(g+.5)];const aw=(x,y,c,w)=>`<path d="M${f3(x[0])} ${f3(x[1])}L${f3(y[0])} ${f3(y[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray=".02 .022"/>`;s+=`<g opacity=".95"><path d="M${f3(a[0])} ${f3(a[1])}L${f3(q[0])} ${f3(q[1])}" stroke="${AR}" stroke-width=".016" stroke-linecap="round" stroke-dasharray=".02 .024"/>${seg(q,p1,AR,.016)}${seg(q,p2,AR,.016)}</g>`}}
+ if(b.band){s+=`<path d="M${f3(b.band[0])} ${f3(b.band[1])}L${f3(P.wr[0])} ${f3(P.wr[1])}" stroke="${AR}" stroke-width=".014" stroke-linecap="round"/><circle cx="${f3(b.band[0])}" cy="${f3(b.band[1])}" r=".022" fill="${AR}" stroke="#fff" stroke-width=".008"/>`}
+ s+=figure(P,z,false);
+ const hw=d.held,W=P.wr;if(hw==='dumbbell')s+=`<circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".04" fill="#FFB98A" stroke="#fff" stroke-width=".012"/><circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".016" fill="#F59A63"/>`;
+ else if(hw==='kettlebell')s+=`<path d="M${f3(W[0]-.025)} ${f3(W[1]+.01)}a.025 .03 0 0 1 .05 0" stroke="#4F6B7C" stroke-width=".014" fill="none"/><circle cx="${f3(W[0])}" cy="${f3(W[1]+.05)}" r=".045" fill="#6D8CA0" stroke="#fff" stroke-width=".012"/>`;
+ else if(hw==='barbell')s+=`<circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".062" fill="#6D8CA0" stroke="#fff" stroke-width=".012"/><circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".022" fill="#C9D6DE"/>`;
+ else if(hw==='crate')s+=`<rect x="${f3(W[0]-.06)}" y="${f3(W[1]-.06)}" width=".12" height=".12" rx=".016" fill="#F2C98A" stroke="#fff" stroke-width=".012"/><path d="M${f3(W[0]-.035)} ${f3(W[1]-.02)}h.07" stroke="#C9965A" stroke-width=".014" stroke-linecap="round"/>`;
+ else if(hw==='ball')s+=`<circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".05" fill="#B5E3BE" stroke="#fff" stroke-width=".012"/>`;
+ else if(hw==='handle')s+=`<circle cx="${f3(W[0])}" cy="${f3(W[1])}" r=".022" fill="${AR}" stroke="#fff" stroke-width=".008"/>`;
+ return s+'</svg>'}
+function diagram(e,big){const c=ZONES[e.zone].c;if(!e.pose)return`<div class="diag ${big?'big':''}" style="--c:${c}"><div style="height:${big?250:150}px;display:grid;place-items:center;text-align:center;color:var(--c)"><div>${ic(ZONES[e.zone].ic,72)}<div class="small muted" style="margin-top:8px;max-width:240px">Pas encore de schéma animé pour celui-ci.<br>Les étapes ci-dessous te guident.</div></div></div></div>`;
+ return`<div class="diag ${big?'big':''}" style="--c:${c}"><div class="anim" data-ex="${e.id}">${poseSVG(e,0)}</div><div class="cap" data-cap>${e.pose.cs||''}</div></div>`}
+let animT=null;
+function startAnims(){clearInterval(animT);const els=[...document.querySelectorAll('.anim')];if(!els.length)return;const t0=performance.now();
+ animT=setInterval(()=>{els.forEach(el=>{if(!el.isConnected)return;const e=EX[el.dataset.ex],ph=((performance.now()-t0)/2100)%2,v=ph<1?ph:2-ph,t=v<.5?2*v*v:1-2*(1-v)*(1-v);el.innerHTML=poseSVG(e,t);const cap=el.parentNode.querySelector('[data-cap]');if(cap)cap.textContent=v<.5?(e.pose.cs||''):(e.pose.ce||e.pose.cs||'')})},50)}
+function frames(e){if(!e.pose)return'';return`<div class="pair" style="--c:${ZONES[e.zone].c}"><div>${poseSVG(e,0,{only:'s'})}<b>DÉPART</b></div><div>${poseSVG(e,1,{only:'e'})}<b>ARRIVÉE</b></div></div>`}
+
+// ───────── Poses (vue de profil, tournée vers la droite) ─────────
+const SD=o=>({torso:-90,th:90,sh:90,ua:90,fa:90,...o});
+const SQB=o=>({torso:-55,th:20,sh:100,head:-70,ua:10,fa:5,...o});
+const HG=o=>({torso:-25,th:75,sh:95,head:-40,ua:90,fa:90,...o});
+const SEAT=o=>({torso:-90,th:0,sh:90,ua:90,fa:90,...o});
+const BL=o=>({torso:180,th:0,sh:90,ua:-90,fa:-90,...o});
+const CHAIR={k:'chair',x:-.42,w:.42,h:.165},BENCHS={k:'bench',x:-.38,w:.4,h:.165},BENCHL={k:'bench',x:-.76,w:.62,h:.165};
+const PUP={torso:-22,th:158,sh:158,iw:[.66,0]},PDN={torso:-6,th:174,sh:174,iw:[.7,0]};
+const BAR1=1.22;
+const HANG=(o)=>SD({iw:[.02,BAR1],...o});
+const POSES={
+ tirage_vertical:{s:SEAT({torso:-92,iw:[-.1,.78]}),e:SEAT({torso:-100,iw:[-.04,.47]}),props:[CHAIR],band:[-.1,.98],bandNew:1,held:'handle',showArrow:1,arrow:'wrist',cs:"Bras tendus vers le haut",ce:"Barre à hauteur de poitrine"},
+ tirage_horizontal:{s:{torso:-80,th:0,sh:0,iw:[-.08,.26]},e:{torso:-100,th:0,sh:0,iw:[-.3,.2]},lifts:[.03,.03],props:[{k:'post',x:.46,w:.07,h:.5}],band:[.5,.24],bandNew:1,held:'handle',cs:"Bras tendus devant toi",ce:"Coudes en arrière, omoplates serrées"},
+ rowing_deux_bras:{s:HG({ua:95,fa:92}),e:HG({ua:165,fa:100}),held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Bras tendus, dos plat",ce:"Coude vers la hanche"},
+ rowing_inverse:{s:{torso:-160,th:20,sh:20,iw:[-.69,.53]},e:{torso:-152,th:28,sh:28,iw:[-.69,.53]},props:[{k:'bar',x:-.84,w:.3,h:.55}],cs:"Corps gainé, bras tendus",ce:"Poitrine vers la barre"},
+ ytw:{s:{torso:-5,th:175,sh:175,ua:0,fa:0},e:{torso:-5,th:175,sh:175,ua:-38,fa:-38},cs:"Allongée sur le ventre, bras devant",ce:"Soulève les bras, pouces vers le haut",showArrow:1,arrow:'wrist'},
+ elev_laterales:{s:SD({ua:90,fa:88}),e:SD({ua:18,fa:10}),held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Bras le long du corps",ce:"Bras à hauteur d'épaules (vu de profil)"},
+ oiseau:{s:HG({ua:90,fa:90}),e:HG({ua:128,fa:118}),held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Penchée, bras pendants",ce:"Ouvre les bras, omoplates serrées"},
+ developpe_couche:{s:BL({ua:90,fa:-90}),e:BL(),props:[BENCHL],held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Haltères à hauteur de poitrine",ce:"Bras tendus vers le plafond"},
+ pompes_sol:{s:PUP,e:PDN,showArrow:1,arrow:'sho',cs:"Planche, bras tendus",ce:"Poitrine vers le sol, corps droit"},
+ pompes_genoux:{an:'kn',s:{torso:-40,th:140,sh:-150,iw:[.43,0]},e:{torso:-10,th:170,sh:-160,iw:[.45,0]},showArrow:1,arrow:'sho',cs:"Sur les genoux, bras tendus",ce:"Poitrine vers le sol"},
+ dips_chaise:{an:'sho',s:{torso:-90,th:35,sh:35,iw:[-.07,.24]},e:{torso:-90,th:12,sh:12,iw:[-.07,.24]},props:[{k:'box',x:-.25,w:.24,h:.24}],showArrow:1,arrow:'sho',cs:"Mains sur la chaise, bras tendus",ce:"Plie les coudes, fesses près de la chaise"},
+ curl_marteau:{s:SD({ua:90,fa:88}),e:SD({ua:80,fa:-75}),held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Bras le long du corps",ce:"Poings aux épaules, coudes collés"},
+ curl_elastique:{s:SD({ua:90,fa:88}),e:SD({ua:80,fa:-75}),band:[0,.02],bandNew:1,held:'handle',cs:"Élastique sous les pieds",ce:"Plie les bras, coudes collés"},
+ curl_barre:{s:SD({ua:90,fa:88}),e:SD({ua:80,fa:-75}),held:'barbell',showArrow:1,arrow:'wrist',cs:"Barre devant les cuisses",ce:"Barre vers les épaules"},
+ curl_poulie:{s:SD({ua:90,fa:88}),e:SD({ua:80,fa:-75}),band:[.38,.05],bandNew:1,held:'handle',cs:"Poignée en bas, coudes collés",ce:"Plie les bras"},
+ triceps_poulie:{s:SD({ua:80,fa:-70}),e:SD({ua:92,fa:92}),band:[.14,.98],bandNew:1,held:'handle',cs:"Mains à hauteur de poitrine",ce:"Bras tendus vers le bas"},
+ band_triceps:{s:SD({ua:80,fa:-70}),e:SD({ua:92,fa:92}),band:[.14,.98],bandNew:1,held:'handle',cs:"Mains à hauteur de poitrine",ce:"Bras tendus vers le bas"},
+ triceps_tete:{s:SD({ua:-72,fa:150}),e:SD({ua:-88,fa:-88}),held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Haltère derrière la tête",ce:"Bras tendus vers le haut"},
+ suspension:{s:HANG(),e:HANG({th:80,sh:100}),lifts:[.24,.24],props:[{k:'bar',x:-.2,w:.45,h:BAR1}],cs:"Suspendue, épaules actives",ce:"On tient, respiration calme"},
+ tractions:{s:HANG(),e:{...HANG({th:80,sh:100}),iw:[.02,BAR1]},lifts:[.24,.46],props:[{k:'bar',x:-.2,w:.45,h:BAR1}],showArrow:1,arrow:'head',cs:"Suspendue, bras tendus",ce:"Menton au-dessus de la barre"},
+ tractions_elastique:{s:HANG(),e:{...HANG({th:80,sh:100}),iw:[.02,BAR1]},lifts:[.24,.46],props:[{k:'bar',x:-.2,w:.45,h:BAR1}],showArrow:1,arrow:'head',cs:"Suspendue, élastique sous le pied",ce:"Menton au-dessus de la barre"},
+ planche_laterale:{s:{torso:-8,ua:90,fa:0,th:168,sh:168},e:{torso:-12,ua:90,fa:0,th:164,sh:164},cs:"Sur l'avant-bras, corps aligné",ce:"Hanche haute (vue de profil)"},
+ crunch_inverse:{s:{torso:180,th:-90,sh:0,ua:0,fa:0},e:{torso:178,th:-118,sh:-28,ua:0,fa:0},showArrow:1,arrow:'kn',cs:"Genoux au-dessus des hanches",ce:"Ramène les genoux vers la poitrine"},
+ hollow:{s:{torso:180,th:0,sh:0,ua:0,fa:0},e:{torso:-168,th:-14,sh:-14,ua:-170,fa:-170},cs:"Allongée, jambes tendues",ce:"Épaules et jambes décollées"},
+ squat:{s:SD({ua:0,fa:0}),e:SQB(),showArrow:1,arrow:'hip',cs:"Debout, pieds largeur d'épaules",ce:"Hanches en arrière, dos droit"},
+ squat_gobelet:{s:SD({ua:70,fa:-100}),e:SQB({ua:70,fa:-100}),held:'dumbbell',cs:"Haltère contre la poitrine",ce:"Descends, buste droit"},
+ band_squat:{s:SD({ua:75,fa:-80}),e:SQB({ua:75,fa:-80}),band:[0,.01],bandNew:1,held:'handle',cs:"Élastique sous les pieds",ce:"Descends contre la résistance"},
+ squat_chaise:{s:SEAT({ua:10,fa:5}),e:SD({ua:10,fa:5}),props:[CHAIR],cs:"Assise, pieds sous les genoux",ce:"Debout, fesses serrées"},
+ squat_saute:{s:SQB(),e:SD({ua:-80,fa:-80}),lifts:[0,.16],showArrow:1,arrow:'hip',cs:"Descends en squat",ce:"Saute, bras vers le ciel"},
+ squat_barre:{s:SD({ua:60,fa:-150}),e:SQB({ua:60,fa:-150}),held:'barbell',cs:"Barre sur le haut du dos",ce:"Descends, dos droit"},
+ fente_avant:{s:SD({leg2:[90,90]}),e:SD({th:0,sh:90,leg2:[100,190]}),showArrow:1,arrow:'hip',cs:"Debout",ce:"Genoux à 90°, buste droit"},
+ fentes_marchees:{s:SD({leg2:[90,90]}),e:SD({th:0,sh:90,leg2:[100,190]}),held:'dumbbell',cs:"Debout, haltères le long du corps",ce:"Fente, buste droit"},
+ pont_fessier:{s:{torso:180,th:-62,sh:62,ua:0,fa:0},e:{torso:158,th:-22,sh:72,ua:0,fa:0},showArrow:1,arrow:'hip',cs:"Allongée, genoux pliés",ce:"Bassin haut, fesses serrées"},
+ hip_thrust:{s:{torso:-140,th:-60,sh:60,ua:0,fa:0},e:{torso:180,th:0,sh:90,ua:0,fa:0},props:[{k:'bench',x:-.9,w:.5,h:.165}],showArrow:1,arrow:'hip',cs:"Dos contre le banc, bassin bas",ce:"Bassin monté, fesses serrées"},
+ mollets:{s:SD(),e:SD(),lifts:[0,.05],held:null,cs:"Debout, pieds à plat",ce:"Monte sur la pointe des pieds"},
+ kettlebell_swing:{s:HG({ua:75,fa:90,th:62,sh:105,torso:-35}),e:SD({ua:0,fa:0}),held:'kettlebell',showArrow:1,arrow:'wrist',cs:"Hanches en arrière, kettlebell entre les jambes",ce:"Hanches poussées, bras à l'horizontale"},
+ chat_vache:{an:'kn',s:{torso:-8,th:90,sh:178,head:-35,ua:90,fa:90},e:{torso:-22,th:90,sh:178,head:62,ua:90,fa:90},cs:"Dos creusé, regard devant",ce:"Dos rond, menton vers la poitrine"},
+ souleve_roumain:{s:SD({ua:90,fa:90}),e:HG({th:80,sh:95,torso:-22,ua:95,fa:92}),held:'dumbbell',cs:"Debout, haltères devant les cuisses",ce:"Hanches en arrière, dos plat"},
+ developpe_incline:{s:{torso:-135,th:0,sh:90,ua:80,fa:-95},e:{torso:-135,th:0,sh:90,ua:-70,fa:-80},props:[{k:'bench',x:-.42,w:.42,h:.165},{k:'incline',x:-.42,w:.44,h:.165}],held:'dumbbell',showArrow:1,arrow:'wrist',cs:"Haltères à hauteur de poitrine",ce:"Bras tendus vers le haut"},
+ rowing_barre:{s:HG({ua:95,fa:92}),e:HG({ua:165,fa:100}),held:'barbell',showArrow:1,arrow:'wrist',cs:"Dos plat, bras tendus",ce:"Barre vers le bas du ventre"},
+ souleve_de_terre:{s:HG({torso:-38,th:58,sh:108,ua:90,fa:90}),e:SD(),held:'barbell',showArrow:1,arrow:'wrist',cs:"Dos plat, barre aux tibias",ce:"Debout, hanches et genoux tendus"},
+ band_row:{s:{torso:-80,th:0,sh:0,iw:[-.08,.26]},e:{torso:-98,th:0,sh:0,iw:[-.3,.2]},lifts:[.03,.03],band:[0,.05],bandNew:1,held:'handle',cs:"Bras tendus, élastique aux pieds",ce:"Coudes en arrière"},
+ band_press:{s:SD({ua:75,fa:-80}),e:SD({ua:-88,fa:-90}),band:[0,.01],bandNew:1,held:'handle',cs:"Mains aux épaules",ce:"Bras tendus vers le haut"},
+ band_good_morning:{s:SD({ua:75,fa:-80}),e:HG({torso:-35,th:80,sh:95,ua:75,fa:-80}),band:[0,.01],bandNew:1,held:'handle',cs:"Debout, élastique aux épaules",ce:"Hanches en arrière, dos plat"},
+ band_elev_laterales:{s:SD({ua:90,fa:88}),e:SD({ua:18,fa:10}),band:[0,.01],bandNew:1,held:'handle',cs:"Bras le long du corps",ce:"Bras à hauteur d'épaules"},
+ band_tirage_vertical:{s:SEAT({torso:-92,iw:[-.1,.78]}),e:SEAT({torso:-100,iw:[-.04,.47]}),props:[CHAIR],band:[-.1,.98],bandNew:1,held:'handle',cs:"Bras tendus vers le haut",ce:"Coudes vers le bas"},
+ pompes_mur:{s:{torso:-78,th:102,sh:102,iw:[.43,.68]},e:{torso:-60,th:120,sh:120,iw:[.43,.64]},props:[{k:'wall',x:.45,w:.08,h:1.15}],cs:"Face au mur, bras tendus",ce:"Poitrine vers le mur"},
+ pompes_declinees:{s:{torso:2,th:178,sh:178,iw:[.7,0]},e:{torso:14,th:-166,sh:-166,iw:[.7,0]},lifts:[.3,.3],props:[{k:'box',x:-.12,w:.3,h:.3}],cs:"Pieds sur le banc, bras tendus",ce:"Poitrine vers le sol"},
+ mountain_climbers:{s:{...PUP,leg2:[158,158]},e:{...PUP,leg2:[40,125]},cs:"Planche haute",ce:"Genou vers la poitrine, on alterne"},
+ leg_extension:{lifts:[0,.2],s:SEAT({sh:90}),e:SEAT({sh:0}),props:[CHAIR],showArrow:1,arrow:'ankle',cs:"Jambe pliée",ce:"Jambe tendue, quadriceps contractés"},
+ leg_curl:{lifts:[.2,0],s:SEAT({sh:5}),e:SEAT({sh:105}),props:[CHAIR],showArrow:1,arrow:'ankle',cs:"Jambes tendues",ce:"Talons vers les fesses"},
+ chest_press_machine:{s:SEAT({iw:[-.2,.46]}),e:SEAT({iw:[.07,.5]}),props:[CHAIR],held:'handle',cs:"Poignées à hauteur de poitrine",ce:"Bras presque tendus"},
+ shoulder_press_machine:{s:SEAT({iw:[-.1,.56]}),e:SEAT({iw:[-.1,.78]}),props:[CHAIR],held:'handle',showArrow:1,arrow:'wrist',cs:"Poignées à hauteur d'épaules",ce:"Bras tendus vers le haut"},
+ rowing_machine:{s:SEAT({torso:-86,iw:[.08,.46]}),e:SEAT({torso:-96,iw:[-.24,.42]}),props:[CHAIR],held:'handle',cs:"Bras tendus",ce:"Coudes en arrière"}
+};
+for(const e of ALL){const p=POSES[e.id];if(p&&!e.pose)e.pose=p}
+// incline: ajouter le dessin du dossier
+
+const nav=()=>`<nav>${[['home','Accueil','home'],['seances','Séances','dumbbell'],['exos','Exercices','search'],['piece','Ma pièce','pot'],['profil','Profil','user']].map(([k,l,i])=>`<button data-act="tab" data-v="${k}" class="${S.tab===k?'on':''}" aria-label="${l}">${ic(i,24)}<span>${l}</span></button>`).join('')}</nav>`;
+const sec=(t,r='')=>`<div class="sec"><h2>${t}</h2>${r}</div>`;
+const eqTxt=e=>e.eq.length?e.eq.map(x=>EQLAB[x]||x).join(' + '):'Sans matériel';
+const intTag=n=>`<span class="tag i${n}">${sorLabel(n)}</span>`;
+function suggest(){const pref=S.inten==='douce'?'doux':S.inten;const ok=PROGS.filter(progDoable);const c=ok.filter(p=>p.cat===pref&&p.id!=='express'&&p.id!=='taille')||[];const p=(c[0]||ok[0]||PROGS[0]);return{p,si:S.history.length%p.s.length}}
+const miniPet=(w=96)=>`<svg viewBox="-40 -76 100 86" width="${w}" height="${w*.86}" class="mpet" aria-hidden="true"><g filter="url(#ps)">${petSVG(S.pet.sp,petStage(),petMood(),0,0,1)}</g></svg>`;
+function home(){
+ const L=lvl(S.xp),wk=weekCount(),pc=Math.min(1,wk/S.perWeek),circ=2*Math.PI*34,mood=petMood(),{p,si}=suggest(),sess=p.s[si];
+ const dmg=Math.min(BOSS_HP,S.week.xp),won=dmg>=BOSS_HP,qd=UI.qdom||'sport',qs=QUESTS.filter(q=>q.dom===qd);
+ const say=mood==='dort'?'Zzz… chut, c\'est repos.':mood==='content'?'Bravo, je suis fier de toi !':'On bouge un peu aujourd\'hui ?';
+ const dn=QUESTS.filter(q=>S.quests.done.includes(q.id)).length;
+ return`<div class="row between"><div class="row"><div class="avatar">${(S.name||'?')[0]}</div><div><div class="muted small">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</div><h1 style="font-size:22px">Bonjour ${S.name||''}</h1></div></div><div class="coin" title="étoiles">${ic('coin',20)} ${S.coins}</div></div>
+ <div class="card petcard" style="margin-top:14px"><button class="petbtn" data-act="tab" data-v="piece" aria-label="Voir ma pièce">${miniPet()}</button><div class="grow"><div class="small muted">${S.pet.name} · ${PETS[S.pet.sp]}</div><div class="bubble">${say}</div><div class="row" style="margin-top:10px;gap:8px"><button class="chip" data-act="tab" data-v="piece">${ic('home',16)} Ma pièce</button><button class="chip ${S.rest===todayK()?'sel':''}" data-act="rest">${S.rest===todayK()?'Jour de repos activé':'Jour de repos'}</button></div></div></div>
+ <div class="hero" style="margin-top:14px"><div class="row between"><div><div class="lvl">Niveau ${L.l}</div><div class="serif" style="font-size:24px;margin-top:4px">${title(L.l)}</div></div><div class="spark">${ic('star',54)}</div></div><div class="bar" style="margin-top:14px"><i style="width:${L.cur/L.max*100}%"></i></div><div class="row between small" style="margin-top:6px;font-weight:700"><span>${L.cur} / ${L.max} XP</span><span>prochain : ${title(L.l+1)}</span></div></div>
+ ${sec('Boss de la semaine')}
+ <div class="card boss"><div class="row between"><div><h3>${bossName()}</h3><div class="muted small">Chaque séance et chaque défi lui enlèvent des points de vie.</div></div><span class="pill">${won?'Vaincu':(BOSS_HP-dmg)+' PV'}</span></div><div class="hp"><i style="width:${(BOSS_HP-dmg)/BOSS_HP*100}%"></i></div>${won?(S.week.claimed?'<div class="small" style="margin-top:8px;font-weight:700">Butin récupéré. À la semaine prochaine !</div>':`<button class="btn block" style="margin-top:12px" data-act="claimBoss">${ic('coin',18)} Récupérer le butin (+80)</button>`):`<div class="small muted" style="margin-top:8px">${dmg} / ${BOSS_HP} de dégâts cette semaine. Butin : 80 étoiles.</div>`}</div>
+ ${sec('Ta semaine')}
+ <div class="card"><div class="row" style="gap:16px"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="#DCEBF1" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="#3F86B8" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pc)}"/></svg><b>${wk}/${S.perWeek}</b></div><div class="grow"><h3>${wk>=S.perWeek?'Objectif atteint, bravo !':wk+' séance'+(wk>1?'s':'')+' sur '+S.perWeek}</h3><div class="muted small" style="margin-top:3px">${S.shift==='matin'?"Semaine du matin : séance en fin d'après-midi.":"Semaine d'après-midi : séance le matin, avant le poste."}</div></div></div>
+ <div class="seg" style="margin-top:14px"><button data-act="shift" data-v="matin" class="${S.shift==='matin'?'on':''}">Semaine du matin</button><button data-act="shift" data-v="aprem" class="${S.shift==='aprem'?'on':''}">Semaine d'après-midi</button></div></div>
+ ${sec('Séance du jour')}
+ <div class="card" style="background:linear-gradient(135deg,#fff,#EAF6EE)"><div class="seg" style="margin-bottom:12px">${[['douce','Douce'],['tonique','Tonique'],['intense','Intense']].map(([k,l])=>`<button data-act="inten" data-v="${k}" class="${S.inten===k?'on':''}">${l}</button>`).join('')}</div><div class="pill">${p.n}</div><h3 style="font-size:18px;margin-top:6px">${sess.n}</h3><div class="muted small">${sess.i.length} exercices · environ ${minutes(sess.i)} min · intensité ${sorLabel(avgSore(sess.i)).toLowerCase()}</div><div class="row" style="margin:12px 0;gap:8px">${[...new Set(sess.i.map(([id])=>EX[id].zone))].map(zChip).join('')}</div><button class="btn block" data-act="startProg" data-p="${p.id}" data-s="${si}">${ic('play',18)} Lancer la séance</button></div>
+ ${sec('Défis du jour',`<span class="pill">${dn}/${QUESTS.length}</span>`)}
+ <div class="seg" style="margin-bottom:10px">${Object.entries(DOM).map(([k,d])=>`<button data-act="qdom" data-v="${k}" class="${qd===k?'on':''}">${d.n}</button>`).join('')}</div>
+ <div class="stack" style="gap:8px">${qs.map(q=>{const d=S.quests.done.includes(q.id);return`<button class="q ${d?'done':''}" data-act="quest" data-v="${q.id}"><span class="box">${d?ic('check',16):''}</span><span class="grow t">${q.t}</span><span class="pill">+${q.xp} XP</span></button>`}).join('')}</div>
+ <div class="tip" style="--c2:var(--butter);margin-top:18px">${ic('info',22)}<div class="small"><b>Le conseil du jour</b><br>${TIPS[new Date().getDate()%TIPS.length]}</div></div>`}
+
+function filtered(){const f=S.f;return ALL.filter(e=>{if(f.zone!=='all'&&e.zone!==f.zone)return false;if(f.coll==='basics'&&!BASICS.includes(e.id))return false;if(f.coll==='machines'&&!e.eq.includes('Machine'))return false;if(f.coll==='bands'&&!e.eq.includes('Élastique'))return false;if(f.coll==='bw'&&e.eq.length)return false;if(f.mine&&!doable(e))return false;if(f.q&&!normS(e.name+' '+e.tip).includes(normS(f.q)))return false;if(f.lieu!=='any'&&!(e.lieu==='both'||e.lieu===f.lieu))return false;if(f.noEq&&e.eq.length)return false;if(f.eqSel.length&&!e.eq.every(x=>f.eqSel.includes(x)))return false;if(f.goal!=='any'&&!e.goals.includes(f.goal))return false;if(f.niv&&e.niv>f.niv)return false;if(f.sore&&e.sore!==f.sore)return false;if(f.hideCare&&e.care.some(c=>S.care.includes(c)))return false;return true})}
+const nFilters=()=>{const f=S.f;return(f.lieu!=='any')+f.noEq+(f.eqSel.length>0)+(f.goal!=='any')+(f.niv>0)+(f.sore>0)+f.hideCare};
+const COLLS=[['all','Tout'],['basics','Les basiques'],['machines','Machines'],['bands','Élastiques'],['bw','Sans matériel']];
+function exos(){const f=S.f,list=filtered(),n=nFilters(),anim=list.filter(e=>e.pose).length;
+ return`<h1 style="font-size:24px;margin-bottom:12px">Exercices</h1><div class="row"><label class="search grow" for="q">${ic('search',18)}<input id="q" type="search" placeholder="Chercher : squat, dos, élastique…" value="${f.q.replace(/"/g,'&quot;')}" data-bind="q"></label><button class="iconbtn" style="position:relative;width:46px;height:46px" data-act="filterSheet" aria-label="Filtres">${ic('sliders',20)}${n?`<span class="badgeN">${n}</span>`:''}</button></div>
+ <div class="hscroll" style="margin-top:12px">${COLLS.map(([k,l])=>`<button class="chip ${f.coll===k?'sel':''}" data-act="coll" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="hscroll" style="margin-top:2px"><button class="chip ${f.zone==='all'?'sel':''}" data-act="zone" data-v="all">Toutes zones</button>${Object.keys(ZONES).map(z=>`<button class="chip ${f.zone===z?'sel':''}" style="${f.zone===z?'':'background:color-mix(in srgb,'+ZONES[z].c+' 16%,#fff)'}" data-act="zone" data-v="${z}">${ic(ZONES[z].ic,18)} ${ZONES[z].s}</button>`).join('')}</div>
+ <div class="row between" style="margin:10px 2px 6px"><button class="chip ${f.mine?'sel':''}" data-act="mine">${f.mine?ic('check',14):ic('dumbbell',14)} Avec mon matériel</button><button class="link" data-act="onb">Modifier mon matériel</button></div>
+ <div class="row between" style="margin:4px 2px 10px"><span class="muted small"><b>${list.length}</b> exercice${list.length>1?'s':''} sur ${ALL.length} · ${anim} avec schéma animé</span>${n||f.q||f.zone!=='all'||f.coll!=='all'||f.mine?`<button class="link" data-act="resetF">Tout effacer</button>`:''}</div>
+ <div class="stack" style="gap:10px">${list.length?list.map(e=>exRow(e)).join(''):`<div class="note">Aucun exercice avec ces filtres. Essaie d'en retirer un.</div>`}</div>`}
+
+const exRow=(e,extra='')=>{const warn=e.care.filter(c=>S.care.includes(c));return`<button class="ex" data-act="openEx" data-v="${e.id}"><span class="zic" style="--c:${ZONES[e.zone].c}">${ic(ZONES[e.zone].ic,36)}</span><span class="grow"><h3>${e.name}${e.pose?'':''}</h3><div class="tags"><span class="tag">${eqTxt(e)}</span>${intTag(e.sore)}${warn.length?`<span class="tag warn">À adapter : ${warn.map(w=>CARES[w].toLowerCase()).join(', ')}</span>`:''}</div></span>${extra||ic('chevR',18)}</button>`};
+
+function seances(){
+ let h=`<h1 style="font-size:24px;margin-bottom:12px">Séances</h1><div class="seg"><button data-act="seg" data-v="prog" class="${S.seg==='prog'?'on':''}">Programmes</button><button data-act="seg" data-v="comp" class="${S.seg==='comp'?'on':''}">Composer</button></div>`;
+ if(S.seg==='prog'){const pc=S.pcat,list=PROGS.filter(p=>pc==='all'||p.cat===pc||(pc==='mine'&&progDoable(p)));h+=`<div class="hscroll" style="margin-top:14px">${[['all','Tous'],['doux','Doux'],['tonique','Tonique'],['intense','Intense'],['mine','Avec mon matériel']].map(([k,l])=>`<button class="chip ${pc===k?'sel':''}" data-act="pcat" data-v="${k}">${l}</button>`).join('')}</div><div class="stack" style="margin-top:10px">${list.map(p=>{const ok=progDoable(p);return`<button class="card" style="text-align:left;display:flex;gap:14px;align-items:center" data-act="openProg" data-v="${p.id}"><span class="zic" style="--c:${p.c};width:56px;height:56px;border-radius:18px">${ic(p.ic,30)}</span><span class="grow"><h3 style="font-size:16px">${p.n}</h3><div class="muted small" style="margin:2px 0 8px">${p.t}</div><div class="chips"><span class="chip ${intCls(p.cat==='doux'?1:p.cat==='tonique'?2:3)}">${CATS[p.cat]}</span><span class="chip">${p.w}</span>${ok?'':'<span class="chip peach">Matériel manquant</span>'}</div></span>${ic('chevR',18)}</button>`}).join('')||'<div class="note">Aucun programme ne correspond.</div>'}</div>`;return h}
+ const d=S.draft,P=UI.packs||[];
+ h+=`${sec('1 · Choisis tes paquets')}<div class="muted small" style="margin:-6px 0 10px">Touche les zones à travailler : je remplis la séance avec 2 exercices doux par paquet.</div><div class="chips">${Object.keys(ZONES).map(z=>`<button class="chip ${P.includes(z)?'sel':''}" style="${P.includes(z)?'':'background:color-mix(in srgb,'+ZONES[z].c+' 18%,#fff)'}" data-act="pack" data-v="${z}">${ic(ZONES[z].ic,16)} ${ZONES[z].s}</button>`).join('')}</div><button class="btn soft block" style="margin-top:12px" data-act="fill" ${P.length?'':'disabled'}>${ic('sparkle',18)} Remplir avec ces paquets</button>
+ ${sec('2 · Ta séance')}<div class="search" style="padding:9px 16px"><input id="dname" value="${d.name.replace(/"/g,'&quot;')}" aria-label="Nom de la séance" data-bind="dname"></div>`;
+ if(!d.items.length)h+=`<div class="note" style="margin-top:12px">Ta séance est vide. Choisis des paquets, ou ajoute un exercice à la main.</div>`;
+ else h+=`<div class="muted small" style="margin:10px 2px"><b>${d.items.length} exercices</b> · environ ${minutes(d.items)} min · intensité ${sorLabel(avgSore(d.items)).toLowerCase()}</div><div class="stack" style="gap:10px">${d.items.map((it,i)=>{const e=EX[it.id],stp=e.timed?(e.reps>=120?60:5):1;return`<div class="draft"><div class="row"><span class="zic" style="--c:${ZONES[e.zone].c};width:36px;height:36px;border-radius:12px">${ic(ZONES[e.zone].ic,19)}</span><button class="grow" style="text-align:left;font-weight:700" data-act="openEx" data-v="${e.id}">${e.name}</button><button data-act="mv" data-i="${i}" data-d="-1" aria-label="Monter" class="iconbtn" style="width:32px;height:32px">${ic('chevL',16).replace('class="ic "','class="ic" style="transform:rotate(90deg)"')}</button><button data-act="rm" data-i="${i}" aria-label="Retirer" class="iconbtn" style="width:32px;height:32px">${ic('close',16)}</button></div><div class="row between" style="margin-top:10px"><div class="stepper"><span class="small muted">Séries</span><button data-act="sets" data-i="${i}" data-d="-1">${ic('minus',14)}</button><b>${it.sets}</b><button data-act="sets" data-i="${i}" data-d="1">${ic('plus',14)}</button></div><div class="stepper"><button data-act="reps" data-i="${i}" data-d="${-stp}">${ic('minus',14)}</button><b>${repsLabel(e,it.reps).replace(' / côté','')}</b><button data-act="reps" data-i="${i}" data-d="${stp}">${ic('plus',14)}</button></div></div></div>`}).join('')}</div>`;
+ h+=`<button class="btn ghost block" style="margin-top:12px" data-act="addSheet">${ic('plus',18)} Ajouter un exercice</button><button class="btn block" style="margin-top:12px" data-act="startDraft" ${d.items.length?'':'disabled'}>${ic('play',18)} Lancer la séance</button><div class="row" style="margin-top:10px"><button class="btn soft grow" data-act="saveDraft" ${d.items.length?'':'disabled'}>Sauvegarder</button><button class="btn soft grow" data-act="savedSheet">Mes séances (${S.saved.length})</button></div>`;
+ return h}
+
+function sheetHTML(){const s=UI.sheet;let b='';
+ if(s.t==='ex'){const e=EX[s.id],z=ZONES[e.zone],warn=e.care.filter(c=>S.care.includes(c));
+  b=`<div class="row between"><div class="chip" style="background:color-mix(in srgb,${z.c} 18%,#fff)">${ic(z.ic,15)} ${z.n}</div><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div><h1 style="font-size:23px;margin:10px 0 8px">${e.name}</h1><div class="chips" style="margin-bottom:12px"><span class="chip">${ic('clock',14)} ${e.sets} × ${repsLabel(e,e.reps)}</span><span class="chip ${intCls(e.sore)}">Intensité ${sorLabel(e.sore).toLowerCase()}</span><span class="chip">${eqTxt(e)}</span><span class="chip">${['','Débutant','Intermédiaire','Avancé'][e.niv]}</span>${warn.length?`<span class="chip butter">À adapter : ${warn.map(w=>CARES[w].toLowerCase()).join(', ')}</span>`:''}</div>${diagram(e,true)}${e.pose&&e.pose.note?`<div class="small muted" style="text-align:center;margin-top:6px">${e.pose.note}</div>`:''}${frames(e)}<div class="small muted" style="margin-top:6px">Silhouette pleine = position actuelle · claire = l'autre position · flèche orange = trajet · rond orange = charge.</div>
+  <div class="sec"><h2>En bref</h2></div><p>${e.tip}</p>${e.why?`<div class="sec"><h2>Pourquoi cet exercice</h2></div><p>${e.why}</p>`:''}
+  <div class="sec"><h2>${e.setup?'1 · Position de départ':'Comment faire'}</h2></div><ol class="steps">${(e.setup||e.steps).map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join('')}</ol>${e.move?`<div class="sec"><h2>2 · Le mouvement</h2></div><ol class="steps">${e.move.map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join('')}</ol>`:''}
+  ${e.breathing?`<div class="tip" style="--c2:var(--sky)">${ic('drop',20)}<div class="small"><b>Respiration</b><br>${e.breathing}</div></div>`:''}${e.feel?`<div class="tip" style="--c2:var(--mint)">${ic('heart',20)}<div class="small"><b>Ce que tu dois sentir</b><br>${e.feel}</div></div>`:''}
+  <div class="sec"><h2>Les erreurs à éviter</h2></div><div class="stack" style="gap:6px">${e.mistakes.map(x=>`<div class="note">${x}</div>`).join('')}</div>
+  ${e.easier||e.harder?`<div class="sec"><h2>Ajuster la difficulté</h2></div>`:''}${e.easier?`<div class="tip" style="--c2:var(--mint)">${ic('minus',20)}<div class="small"><b>Trop dur ?</b><br>${e.easier}</div></div>`:''}${e.harder?`<div class="tip" style="--c2:var(--sky)">${ic('plus',20)}<div class="small"><b>Trop facile ?</b><br>${e.harder}</div></div>`:''}
+  <div class="tip" style="--c2:var(--butter)">${ic('info',20)}<div class="small"><b>Règle des 3 en réserve</b><br>Arrête chaque série quand tu pourrais encore en faire 3. Une douleur vive (pas une simple brûlure) : tu stoppes.</div></div>
+  <button class="btn block" style="margin-top:16px" data-act="add" data-v="${e.id}" ${inDraft(e.id)?'disabled':''}>${inDraft(e.id)?'Déjà dans ta séance':'Ajouter à ma séance'}</button>`}
+ if(s.t==='prog'){const p=PROGS.find(x=>x.id===s.id);b=`<div class="row between"><div class="chip" style="background:color-mix(in srgb,${p.c} 18%,#fff)">${ic(p.ic,15)} ${p.w}</div><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div><h1 style="font-size:23px;margin:10px 0">${p.n}</h1><p>${p.desc}</p><div class="sec"><h2>Comment progresser</h2></div><ol class="steps">${p.prog.map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join('')}</ol><div class="sec"><h2>Les séances</h2></div><div class="stack">${p.s.map((se,si)=>`<div class="card soft"><h3>${se.n}</h3><div class="muted small" style="margin:2px 0 8px">${se.i.length} exercices · environ ${minutes(se.i)} min</div>${se.i.map(([id,sets,reps])=>`<button class="row between" style="width:100%;padding:7px 0;text-align:left" data-act="openEx" data-v="${id}"><span class="row">${ic(ZONES[EX[id].zone].ic,18)}<span>${EX[id].name}</span></span><b>${sets} × ${repsLabel(EX[id],reps).replace(' / côté','')}</b></button>`).join('')}<div class="row" style="margin-top:10px"><button class="btn grow" data-act="startProg" data-p="${p.id}" data-s="${si}">${ic('play',16)} Lancer</button><button class="btn soft" data-act="editProg" data-p="${p.id}" data-s="${si}">Modifier</button></div></div>`).join('')}</div>`}
+ if(s.t==='filters'){const f=S.f,pill=(k,v,l,cur)=>`<button class="chip ${cur?'sel':''}" data-act="setF" data-k="${k}" data-v="${v}">${l}</button>`;
+  b=`<div class="row between"><h1 style="font-size:22px">Filtres</h1><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div>
+  <div class="sec"><h2>Où</h2></div><div class="chips">${pill('lieu','any','Partout',f.lieu==='any')}${pill('lieu','maison','Maison',f.lieu==='maison')}${pill('lieu','salle','Salle',f.lieu==='salle')}</div>
+  <div class="sec"><h2>Matériel</h2></div><div class="chips"><button class="chip ${f.noEq?'sel':''}" data-act="noEq">Sans matériel</button>${EQUIP.map(k=>`<button class="chip ${f.eqSel.includes(k)?'sel':''}" data-act="eqSel" data-v="${k}">${EQLAB[k]}</button>`).join('')}</div><div class="small muted" style="margin-top:6px">Avec ton matériel choisi, je montre ce qui se fait avec, ou sans rien.</div>
+  <div class="sec"><h2>Objectif</h2></div><div class="chips">${pill('goal','any','Tous',f.goal==='any')}${Object.entries(GOALS).map(([k,l])=>pill('goal',k,l,f.goal===k)).join('')}</div>
+  <div class="sec"><h2>Niveau</h2></div><div class="chips">${pill('niv',0,'Tous',!f.niv)}${pill('niv',1,'Débutant',f.niv===1)}${pill('niv',2,'Jusqu\'à intermédiaire',f.niv===2)}</div>
+  <div class="sec"><h2>Intensité</h2></div><div class="chips">${pill('sore',0,'Toutes',!f.sore)}${pill('sore',1,'Douce',f.sore===1)}${pill('sore',2,'Tonique',f.sore===2)}${pill('sore',3,'Intense',f.sore===3)}</div>
+  <div class="sec"><h2>Mes zones à ménager</h2></div><button class="chip ${f.hideCare?'sel':''}" data-act="hideCare">${f.hideCare?ic('check',14):''} Masquer ce qui les sollicite</button>
+  <div class="row" style="margin-top:20px"><button class="btn ghost grow" data-act="resetF">Effacer</button><button class="btn grow" data-act="closeSheet">Voir ${filtered().length} résultats</button></div>`}
+ if(s.t==='add'){b=`<div class="row between"><h1 style="font-size:22px">Ajouter un exercice</h1><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div>${Object.keys(ZONES).map(z=>`<div class="sec"><h2 style="color:${ZONES[z].c}">${ZONES[z].n}</h2></div><div class="stack" style="gap:8px">${ALL.filter(e=>e.zone===z).map(e=>exRow(e,inDraft(e.id)?ic('check',20):`<span class="iconbtn" data-act="add" data-v="${e.id}" data-keep="1" style="width:34px;height:34px;background:var(--rose)">${ic('plus',16)}</span>`)).join('')}</div>`).join('')}`}
+ if(s.t==='saved'){b=`<div class="row between"><h1 style="font-size:22px">Mes séances</h1><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div><div class="stack" style="margin-top:14px">${S.saved.length?S.saved.map((x,i)=>`<div class="card soft row"><button class="grow" style="text-align:left" data-act="loadSaved" data-i="${i}"><b>${x.name}</b><div class="muted small">${x.items.length} exercices · ${minutes(x.items)} min</div></button><button class="iconbtn" data-act="delSaved" data-i="${i}" aria-label="Supprimer">${ic('close',16)}</button></div>`).join(''):`<div class="note">Aucune séance sauvegardée pour l'instant.</div>`}</div>`}
+ if(s.t==='measure'){const m=S.measures.at(-1);b=`<div class="row between"><h1 style="font-size:22px">Nouveau relevé</h1><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div><div class="muted small" style="margin:6px 0 10px">Mesure toujours au même moment (matin, à jeun), sans serrer le mètre.</div><div class="card soft">${[['taille','Tour de taille'],['hanches','Hanches'],['poitrine','Poitrine'],['bras','Bras'],['cuisse','Cuisse']].map(([k,l])=>`<div class="field"><label for="m_${k}">${l} (cm)</label><input id="m_${k}" type="number" step="0.1" inputmode="decimal" value="${m[k]}"></div>`).join('')}</div><button class="btn block" style="margin-top:14px" data-act="saveMeasure">Enregistrer</button>`}
+ if(s.t==='how'){b=`<div class="row between"><h1 style="font-size:22px">Comment mesurer</h1><button class="iconbtn" data-act="closeSheet" aria-label="Fermer">${ic('close',18)}</button></div><ol class="steps" style="margin-top:14px">${[['Tour de taille',"Au point le plus étroit du ventre, souffle normalement, mètre à plat, sans serrer."],['Hanches',"À l'endroit le plus large des fesses, pieds joints."],['Poitrine',"Sous les bras, à hauteur du plus fort de la poitrine, mètre horizontal."],['Bras',"Bras détendu, au milieu entre l'épaule et le coude."],['Cuisse',"À mi-hauteur entre le haut de la jambe et le genou."]].map(([t,x],i)=>`<li><i>${i+1}</i><span><b>${t}</b><br>${x}</span></li>`).join('')}</ol>`}
+ return`<div class="ov" data-act="ovClose"><div class="sheet" id="sheet">${b}</div></div>`}
+const inDraft=id=>S.draft.items.some(i=>i.id===id);
+function modalHTML(){const m=UI.modal,u={ci:'coin',cur:'étoiles'};
+ if(m.t==='reward')return`<div class="ov modal"><div class="box"><div class="spark" style="color:var(--rose-dd)">${ic('sparkle',56)}</div><h1 style="font-size:24px;margin:6px 0">${m.title||'Séance terminée !'}</h1><div class="row" style="justify-content:center;gap:10px;margin:12px 0"><span class="chip rose">+${m.xp} XP</span><span class="chip butter">${ic(u.ci,14)} +${m.coins} ${u.cur}</span></div>${m.up?`<div class="card" style="background:var(--lav);margin:12px 0"><div class="small" style="font-weight:700">Nouveau niveau</div><div class="serif" style="font-size:44px;line-height:1">${m.up}</div><div class="serif" style="font-size:22px">${title(m.up)}</div></div>`:''}${m.feel?`<p class="small" style="margin:10px 0">${m.feel}</p>`:`<div class="small" style="margin:10px 0 6px"><b>Comment était la séance ?</b></div><div class="row" style="justify-content:center;gap:8px"><button class="chip mint" data-act="feel" data-v="facile">Facile</button><button class="chip butter" data-act="feel" data-v="bien">Juste bien</button><button class="chip peach" data-act="feel" data-v="dur">Dure</button></div>`}<button class="btn block" style="margin-top:16px" data-act="closeModal">Super</button></div></div>`;
+ return''}
+
+const spark=(v)=>{if(v.length<2)return'';const W=300,H=64,mn=Math.min(...v)-1,mx=Math.max(...v)+1,pt=v.map((x,i)=>[8+i*(W-16)/(v.length-1),H-8-(x-mn)/(mx-mn)*(H-16)]);const d=pt.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:64px" role="img" aria-label="Évolution du tour de taille"><path d="${d}L${pt.at(-1)[0]} ${H}L8 ${H}Z" fill="#D4E9F8" opacity=".6"/><path d="${d}" fill="none" stroke="#3F86B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pt.at(-1)[0]}" cy="${pt.at(-1)[1]}" r="5" fill="#3F86B8" stroke="#fff" stroke-width="2"/></svg>`};
+function advice(){const a=[],m=S.measures.at(-1),f=S.measures[0];
+ if(m&&S.height){const r=m.taille/S.height;a.push(r<.5?['target','Ton tour de taille est dans le repère',`Il fait ${r.toFixed(2).replace('.',',')} fois ta taille (repère : moins de 0,5). Ton objectif : définir plutôt qu'alléger, avec gainage et posture.`,'mint']:['target','Priorité : marche et régularité',`Ton tour de taille fait ${r.toFixed(2).replace('.',',')} fois ta taille (repère : moins de 0,5). La marche quotidienne et un léger déficit pèsent plus que les abdos.`,'butter'])}
+ if(m&&f&&S.measures.length>1){const dd=(m.taille-f.taille).toFixed(1).replace('.',',').replace('-','−');a.push(['tape','Ton tour de taille a bougé de '+dd+' cm',`Entre le ${fmtD(f.d)} et le ${fmtD(m.d)}. Mesure toujours au même moment : le matin, à jeun.`,'sky'])}
+ if(S.care.includes('dos'))a.push(['butterfly','Dos à ménager',"Je mets en avant bird-dog, dead bug et pont fessier. Le swing kettlebell est à éviter pour l'instant.",'peach']);
+ if(S.care.includes('poignets'))a.push(['hand','Poignets à ménager',"Préfère les pompes inclinées ou sur les poings, et étire les avant-bras après chaque séance de vissage.",'peach']);
+ if(S.care.includes('epaules'))a.push(['sun','Épaules à ménager',"Évite les développés au-dessus de la tête et les dips pour l'instant. Le tirage visage les protège.",'peach']);
+ if(S.care.includes('genoux'))a.push(['bag','Genoux à ménager',"Remplace les fentes et squats profonds par le pont fessier et la charnière de hanche.",'peach']);
+ a.push(['bag','Pour soulever 30 kg',"Charge collée au corps, dos plat, tu pivotes avec les pieds. Le programme « Spécial boulot » s'y prépare.",'lav']);
+ a.push(['moon','Récupération',"2 séances par semaine suffisent pour progresser. Dors assez : c'est là que le corps se renforce.",'lav']);
+ return a}
+const doneToday=()=>S.history.some(x=>x.d.slice(0,10)===todayK());
+function cornerPanel(k){const c=CORNERS[k],L=lvl(S.xp).l,its=ITEMS.filter(i=>i.co===k),ow=its.filter(i=>S.owned.includes(i.id)).length;let h=`<div class="card" style="margin-top:12px"><div class="row" style="margin-bottom:6px"><span class="zic" style="--c:#3F86B8">${ic(c.ic,28)}</span><div class="grow"><h3>${c.n}</h3><div class="muted small">${c.d}</div></div><span class="pill">${ow}/${its.length}</span></div>`;
+ if(c.dom){const d=DOM[c.dom],v=S.stats[d.stat]||0;h+=`<div class="row between small" style="margin:8px 0 4px;font-weight:700"><span>${d.lbl}</span><span>${v} pts</span></div><div class="bar" style="background:#E1EDEE"><i style="width:${Math.min(100,v*2)}%;background:linear-gradient(90deg,${d.c}99,${d.c})"></i></div><div class="stack" style="gap:8px;margin-top:12px">${QUESTS.filter(q=>q.dom===c.dom).map(q=>{const dn=S.quests.done.includes(q.id);return`<button class="q ${dn?'done':''}" data-act="quest" data-v="${q.id}"><span class="box">${dn?ic('check',16):''}</span><span class="grow t">${q.t}</span><span class="pill">+${q.xp}</span></button>`}).join('')}</div>`}
+ if(k==='balcon')h+=`<div class="note" style="margin:8px 0 4px">Ton jardin pousse avec ton niveau : <b>niveau ${L}</b>, ${Math.min(12,L+2)} fleurs${L>=3?' et un arbre':''}. Au niveau 3 un arbre apparaît.</div>`;
+ if(k==='pet')h+=`<div class="row" style="margin:10px 0;gap:8px">${Object.entries(PETS).map(([id,n])=>`<button class="uni ${S.pet.sp===id?'on':''}" style="flex-direction:column;padding:10px 6px;gap:2px" data-act="petSp" data-v="${id}">${petIcon(id,54)}<b class="small">${n}</b></button>`).join('')}</div><div class="field"><label for="pname">Son prénom</label><input id="pname" type="text" value="${S.pet.name.replace(/"/g,'&quot;')}" data-bind="pname"></div><div class="small muted" style="margin-top:6px">Il grandit avec ton niveau : bébé, jeune, puis adulte à couronne. Il dort les jours de repos.</div>`;
+ h+=`<div class="sec" style="margin-top:16px"><h2 style="font-size:15px">Boutique du coin</h2></div><div class="shop">${its.map(it=>{const o=S.owned.includes(it.id),lk=L<it.l;return`<div class="item ${o?'own':lk?'locked':''}"><div class="pic" style="width:76px;height:64px">${itemIcon(it.id,64)}</div><b style="font-size:13.5px">${it.n}</b><div class="row small muted" style="gap:4px">${o?'Dans ta pièce':lk?`${ic('lock',13)} Niveau ${it.l} requis`:`${ic('coin',16)} ${it.p}`}</div>${o?`<span class="chip mint">${ic('check',14)} Posé</span>`:`<button class="btn" data-act="buyItem" data-v="${it.id}" ${lk||S.coins<it.p?'disabled':''}>${lk?'Verrouillé':S.coins<it.p?'Pas assez':'Acheter'}</button>`}</div>`}).join('')}</div></div>`;return h}
+function piece(){const L=lvl(S.xp),k=S.corner,seg=UI.rseg||'room',own=S.owned.length;
+ let h=`<div class="row between"><h1 style="font-size:24px">Ma pièce</h1><div class="coin">${ic('coin',20)} ${S.coins}</div></div><div class="seg" style="margin:12px 0"><button data-act="rseg" data-v="room" class="${seg==='room'?'on':''}">Vue d'ensemble</button><button data-act="rseg" data-v="succ" class="${seg==='succ'?'on':''}">Succès</button></div>`;
+ if(seg==='room'){h+=`<div class="scenebox">${sceneSVG(k)}</div><div class="muted small" style="text-align:center;margin:8px 0">Touche un coin pour entrer dans ses objectifs · ${own} objets · niveau ${L.l}</div><div class="hscroll">${Object.entries(CORNERS).map(([id,c])=>`<button class="chip ${k===id?'sel':''}" data-act="corner" data-v="${id}">${ic(c.ic,18)} ${c.n}</button>`).join('')}</div>${cornerPanel(k)}`}
+ else{const m=S.measures.length,badges=[['Première séance',S.history.length>=1,S.history.length,'dumbbell'],['10 séances',S.history.length>=10,S.history.length/10,'trophy'],['Objectif de la semaine',weekCount()>=S.perWeek,weekCount()/S.perWeek,'star'],['3 relevés de mensurations',m>=3,m/3,'calendar'],['Pièce garnie (10 objets)',own>=10,own/10,'home'],['Niveau 5',L.l>=5,L.l/5,'sun'],['Boss vaincu',S.week.xp>=BOSS_HP,S.week.xp/BOSS_HP,'bolt']];
+  h+=`<div class="stack" style="gap:8px">${badges.map(([n,ok,p,i])=>`<div class="badge ${ok?'':'off'}"><span class="pic">${ic(i,28)}</span><div class="grow"><b>${n}</b><div class="mini"><i style="width:${Math.min(1,p)*100}%"></i></div></div>${ok?ic('check',20):''}</div>`).join('')}</div>`}
+ return h}
+
+function profil(){const m=S.measures.at(-1),pm=S.measures.at(-2),tw=S.measures.map(x=>x.taille);
+ const dl=(k)=>pm?((m[k]-pm[k]).toFixed(1).replace('.',',').replace('-','−')):'';
+ const ratioW=m&&S.height?m.taille/S.height:0,whr=m?m.taille/m.hanches:0;
+ const tg=(a,k,l,lab)=>`<button class="chip ${a.includes(k)?'sel':''}" data-act="${l}" data-v="${k}">${a.includes(k)?ic('check',14):''} ${lab}</button>`;
+ return`<div class="row"><div class="avatar" style="width:64px;height:64px;font-size:34px">${(S.name||'?')[0]}</div><div><h1 style="font-size:24px">${S.name||'Toi'}</h1><div class="muted small">Niveau ${lvl(S.xp).l} · ${title(lvl(S.xp).l)}</div></div></div>
+ ${sec('Mes infos')}<div class="card soft"><div class="field"><label for="name">Prénom</label><input id="name" type="text" value="${S.name}" data-bind="name"></div><div class="field"><label for="height">Taille (cm)</label><input id="height" type="number" inputmode="decimal" value="${S.height}" data-bind="height"></div><div class="field"><label for="weight">Poids (kg) <span class="muted small">facultatif</span></label><input id="weight" type="number" inputmode="decimal" value="${S.weight}" placeholder="—" data-bind="weight"></div><div class="field"><span>Séances par semaine</span><div class="stepper"><button data-act="pw" data-d="-1" aria-label="Moins">${ic('minus',14)}</button><b>${S.perWeek}</b><button data-act="pw" data-d="1" aria-label="Plus">${ic('plus',14)}</button></div></div></div>
+ ${sec('Mon équipement',`<button class="link" data-act="onb">Tout régler</button>`)}
+ <div class="card soft stack" style="gap:14px"><div><b>Où je m'entraîne</b><div class="seg" style="margin-top:8px"><button data-act="lieu" data-v="maison" class="${S.lieu==='maison'?'on':''}">Maison</button><button data-act="lieu" data-v="salle" class="${S.lieu==='salle'?'on':''}">Salle</button><button data-act="lieu" data-v="both" class="${S.lieu==='both'?'on':''}">Les deux</button></div></div><div><b>Mon matériel</b><div class="chips" style="margin-top:8px">${EQUIP.map(k=>tg(S.eq,k,'pe',EQLAB[k])).join('')}</div><div class="row" style="margin-top:10px;gap:8px"><button class="chip" data-act="eqAll">Salle complète</button><button class="chip" data-act="eqNone">Rien du tout</button></div></div><div><b>Intensité que je préfère</b><div class="seg" style="margin-top:8px">${[['douce','Douce'],['tonique','Tonique'],['intense','Intense']].map(([k,l])=>`<button data-act="inten" data-v="${k}" class="${S.inten===k?'on':''}">${l}</button>`).join('')}</div><div class="muted small" style="margin-top:6px">Douce : peu de courbatures. Tonique : on travaille. Intense : charges lourdes, courbatures possibles.</div></div></div>
+ ${sec('Mes mensurations',`<button class="link" data-act="howSheet">Comment mesurer ?</button>`)}
+ <div class="card"><div class="row between"><div><div class="muted small">Tour de taille</div><div class="serif" style="font-size:40px;line-height:1">${m.taille.toString().replace('.',',')} <span style="font-size:18px">cm</span></div></div><div class="chip mint">${pm?dl('taille')+' cm depuis le dernier relevé':''}</div></div>${spark(tw)}<div class="muted small" style="text-align:center">${S.measures.length} relevés · exemples à remplacer par tes mesures</div>
+ <div class="shop" style="grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px">${[['poitrine','Poitrine'],['hanches','Hanches'],['bras','Bras'],['cuisse','Cuisse']].map(([k,l])=>`<div class="item" style="padding:10px;gap:2px;background:#F3FAF6;box-shadow:none"><span class="small muted">${l}</span><b style="font-size:18px">${m[k].toString().replace('.',',')} cm</b><span class="small muted">${pm?dl(k)+' cm':''}</span></div>`).join('')}</div><button class="btn block" style="margin-top:14px" data-act="measureSheet">${ic('calendar',18)} Nouveau relevé (+15 XP)</button></div>
+ ${sec('Mes repères')}<div class="card soft"><div class="row between"><div><b>Taille / hauteur</b><div class="muted small">Repère : moins de 0,5</div></div><span class="chip ${ratioW<.5?'mint':ratioW<.6?'butter':'peach'}">${ratioW.toFixed(2).replace('.',',')}</span></div><div class="field" style="margin-top:6px"><div><b>Taille / hanches</b><div class="muted small">Repère OMS pour une femme : moins de 0,85</div></div><span class="chip ${whr<.85?'mint':'butter'}">${whr.toFixed(2).replace('.',',')}</span></div><div class="note" style="margin-top:8px">Ce sont des repères généraux, pas un diagnostic. Le plus parlant reste ta propre évolution.</div></div>
+ ${sec('Conseils pour toi')}<div class="stack" style="gap:8px">${advice().map(([i,t,x,c])=>`<div class="tip" style="--c2:var(--${c});margin:0">${ic(i,24)}<div class="small"><b>${t}</b><br>${x}</div></div>`).join('')}</div>
+ ${sec('Mes préférences')}<div class="card soft stack" style="gap:14px"><div><b>Mes objectifs</b><div class="chips" style="margin-top:8px">${Object.keys(GOALS).map(k=>tg(S.goalsel,k,'pg',GOALS[k])).join('')}</div></div><div><b>Zones à ménager</b><div class="muted small">Les exercices concernés sont signalés, et masquables.</div><div class="chips" style="margin-top:8px">${Object.keys(CARES).map(k=>tg(S.care,k,'pc',CARES[k])).join('')}</div></div></div><div class="note" style="margin:14px 0">Mon familier, ma pièce et mes objets se gèrent dans l'onglet « Ma pièce ».</div>`}
+
+function onbHTML(){const tg=(a,k,l,lab)=>`<button class="chip ${a.includes(k)?'sel':''}" data-act="${l}" data-v="${k}">${a.includes(k)?ic('check',14):''} ${lab}</button>`;
+ return`<div class="ov"><div class="sheet" id="sheet"><div class="row between"><h1 style="font-size:22px">Ton équipement</h1><button class="iconbtn" data-act="onbDone" aria-label="Fermer">${ic('close',18)}</button></div><p class="muted small" style="margin:6px 0 12px">Je te proposerai seulement ce que tu peux faire. Tu pourras tout modifier plus tard dans le profil.</p>
+ <div class="sec" style="margin-top:6px"><h2>Où tu t'entraînes</h2></div><div class="seg"><button data-act="lieu" data-v="maison" class="${S.lieu==='maison'?'on':''}">Maison</button><button data-act="lieu" data-v="salle" class="${S.lieu==='salle'?'on':''}">Salle</button><button data-act="lieu" data-v="both" class="${S.lieu==='both'?'on':''}">Les deux</button></div>
+ <div class="sec"><h2>Ton matériel</h2></div><div class="chips">${EQUIP.map(k=>tg(S.eq,k,'pe',EQLAB[k])).join('')}</div><div class="row" style="margin-top:10px;gap:8px"><button class="chip" data-act="eqAll">Salle complète</button><button class="chip" data-act="eqNone">Rien du tout</button></div>
+ <div class="sec"><h2>Intensité que tu préfères</h2></div><div class="seg">${[['douce','Douce'],['tonique','Tonique'],['intense','Intense']].map(([k,l])=>`<button data-act="inten" data-v="${k}" class="${S.inten===k?'on':''}">${l}</button>`).join('')}</div><div class="muted small" style="margin-top:6px">Douce : peu de courbatures. Tonique : on travaille. Intense : charges lourdes, courbatures possibles.</div>
+ <div class="sec"><h2>Zones à ménager</h2></div><div class="chips">${Object.keys(CARES).map(k=>tg(S.care,k,'pc',CARES[k])).join('')}</div>
+ <div class="sec"><h2>Ton familier</h2></div><div class="row" style="gap:8px">${Object.entries(PETS).map(([id,n])=>`<button class="uni ${S.pet.sp===id?'on':''}" style="flex-direction:column;padding:10px 6px;gap:2px" data-act="petSp" data-v="${id}">${petIcon(id,54)}<b class="small">${n}</b></button>`).join('')}</div>
+ <button class="btn block" style="margin-top:20px" data-act="onbDone">C'est parti</button></div></div>`}
+
+
+// ───────── Séance en cours ─────────
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const needsLoad=e=>e.eq.some(x=>['Haltères','Barre','Kettlebell','Machine'].includes(x))||e.id==='soulever_sol';
+function runHTML(){const r=UI.run,total=r.items.reduce((a,i)=>a+i.sets,0),pr=r.ph==='warm'?0:r.done/total;
+ const head=`<div class="row between" style="padding:14px 18px 8px"><button class="iconbtn" data-act="quitRun" aria-label="Quitter la séance">${ic('close',18)}</button><b>${r.title}</b><span style="width:40px"></span></div><div class="bar" style="margin:0 18px 4px;background:#E1EDEE"><i style="width:${pr*100}%"></i></div>`;
+ let b='';
+ if(r.ph==='warm'){b=`<h1 style="font-size:24px">Échauffement · 3 minutes</h1><p class="muted" style="margin:6px 0 16px">Il réveille les muscles et limite les courbatures. Ne le saute pas.</p><ol class="steps">${['Marche sur place ou dans la pièce, 1 minute.',"Cercles d'épaules vers l'arrière, 10 fois.",'Rotations des poignets dans les deux sens, 10 fois.','À quatre pattes : dos rond puis dos creux, doucement, 8 fois.','Debout, charnière de hanche sans poids, 8 fois.'].map((x,i)=>`<li><i>${i+1}</i><span>${x}</span></li>`).join('')}</ol><button class="btn block" style="margin-top:20px" data-act="warmGo">${ic('play',18)} C'est fait, on commence</button>`}
+ else if(r.ph==='work'){const it=r.items[r.i],e=EX[it.id],z=ZONES[e.zone],w=S.weights[e.id]??5;
+  b=`<div class="small" style="color:${z.c};font-weight:700">Exercice ${r.i+1} / ${r.items.length}</div><h1 style="font-size:23px;margin:2px 0 12px">${e.name}</h1>${diagram(e,false)}<div class="card soft row between" style="margin:12px 0;padding:12px 16px"><b>Série ${r.s} / ${it.sets}</b><b style="color:${z.c}">${repsLabel(e,it.reps)}</b></div>
+  ${needsLoad(e)?`<div class="card soft row between" style="margin-bottom:12px;padding:12px 16px"><div><b>Charge</b><div class="small muted">${S.weights[e.id]!=null?'Dernière fois : '+S.weights[e.id]+' kg':'Commence léger'}</div></div><div class="stepper"><button data-act="wstep" data-id="${e.id}" data-d="-1" aria-label="Moins">${ic('minus',14)}</button><b>${w} kg</b><button data-act="wstep" data-id="${e.id}" data-d="1" aria-label="Plus">${ic('plus',14)}</button></div></div>`:''}
+  <p>${e.tip}</p><button class="link" style="margin:6px 0 14px" data-act="openEx" data-v="${e.id}">Explication détaillée</button>
+  ${e.timed?(r.timing?`<div class="btn block serif" style="font-size:38px;padding:8px" id="runTimer">${clock(r.left)}</div>`:`<button class="btn block" data-act="tstart">${ic('clock',18)} Lancer le chrono (${repsLabel(e,it.reps)})</button>`):`<button class="btn block" data-act="setDone">${ic('check',18)} Série terminée</button>`}
+  <div class="small muted" style="text-align:center;margin-top:10px">Garde 3 répétitions en réserve : arrête avant de forcer.</div><button class="link" style="display:block;margin:12px auto" data-act="demoFinish">Terminer maintenant (démo)</button>`}
+ else{const it=r.items[r.i],same=r.s<it.sets,nx=same?EX[it.id]:EX[r.items[r.i+1].id];
+  b=`<div style="text-align:center;padding-top:30px"><h1 style="font-size:24px">Repos</h1><div class="serif" style="font-size:96px;line-height:1;margin:14px 0;color:var(--rose-dd)" id="runTimer">${clock(r.left)}</div><p class="muted">Respire calmement, secoue les bras.</p><div class="card soft" style="margin:24px 0;text-align:left"><div class="small muted">${same?'Série suivante':'Exercice suivant'}</div><b>${nx.name}</b></div><button class="btn ghost" data-act="skipRest">${ic('chevR',16)} Passer le repos</button><button class="link" style="display:block;margin:14px auto" data-act="demoFinish">Terminer maintenant (démo)</button></div>`}
+ return`<div class="run">${head}<main>${b}</main></div>`}
+function clearTm(){clearInterval(UI.tm);UI.tm=null}
+function startRun(title,items){clearTm();UI.sheet=null;UI.run={title,items,ph:'warm',i:0,s:1,left:0,timing:false,done:0,t0:Date.now()};render()}
+function afterRest(){clearTm();const r=UI.run,it=r.items[r.i];if(r.s<it.sets)r.s++;else{r.i++;r.s=1}r.ph='work';render()}
+function setDone(){const r=UI.run,it=r.items[r.i],e=EX[it.id];r.done++;if(r.i===r.items.length-1&&r.s>=it.sets){finishRun();return}if(e.rest<=0){afterRest();return}r.ph='rest';r.left=e.rest;render();clearTm();UI.tm=setInterval(()=>{if(!UI.run||UI.run.ph!=='rest'){clearTm();return}r.left--;if(r.left<=0)afterRest();else{const el=$('#runTimer');if(el)el.textContent=clock(r.left)}},1000)}
+function startTimed(){const r=UI.run,it=r.items[r.i];r.timing=true;r.left=it.reps;render();clearTm();UI.tm=setInterval(()=>{if(!UI.run||!r.timing){clearTm();return}r.left--;if(r.left<=0){r.timing=false;clearTm();setDone()}else{const el=$('#runTimer');if(el)el.textContent=clock(r.left)}},1000)}
+function finishRun(demo){clearTm();const r=UI.run,done=Math.max(r.done,demo?3:0),xp=40+Math.min(done,12)*5,coins=Math.round(xp/2.5),mins=Math.max(1,Math.round((Date.now()-r.t0)/60000));
+ S.history.unshift({d:iso(new Date()),n:r.title,min:mins,ex:r.items.length,xp});const up=gain(xp,coins,'','force');UI.run=null;UI.modal={t:'reward',xp,coins,up};render()}
+
+// ───────── Actions ─────────
+function fillZones(zs){const d=S.draft;for(const z of zs){const c=ALL.filter(e=>e.zone===z&&!d.items.some(i=>i.id===e.id)&&e.eq.every(x=>S.eq.includes(x))&&(S.lieu==='both'||e.lieu==='both'||e.lieu===S.lieu)&&!e.care.some(x=>S.care.includes(x))).sort((a,b)=>a.sore-b.sore||a.niv-b.niv);for(const e of c.slice(0,2))d.items.push({id:e.id,sets:e.sets,reps:e.reps})}save()}
+const tgl=(arr,v)=>{const i=arr.indexOf(v);i>=0?arr.splice(i,1):arr.push(v)};
+const A={
+ tab:t=>{S.tab=t.dataset.v;save();UI.top=1;render()},
+ seg:t=>{S.seg=t.dataset.v;save();render()},
+ rseg:t=>{UI.rseg=t.dataset.v;render()},
+ shift:t=>{S.shift=t.dataset.v;save();render()},
+ quest:t=>{const id=t.dataset.v;if(S.quests.done.includes(id))return;const q=QUESTS.find(x=>x.id===id);S.quests.done.push(id);const up=gain(q.xp,q.c,'',DOM[q.dom].stat);if(up)UI.modal={t:'reward',xp:q.xp,coins:q.c,up,title:'Défi relevé !',feel:'Continue comme ça.'};render()},
+ openEx:t=>{UI.sheet={t:'ex',id:t.dataset.v};render();const s=$('#sheet');if(s)s.scrollTop=0},
+ openProg:t=>{UI.sheet={t:'prog',id:t.dataset.v};render()},
+ closeSheet:()=>{UI.sheet=null;render()},
+ startProg:t=>{const p=PROGS.find(x=>x.id===t.dataset.p),s=p.s[+t.dataset.s];startRun(s.n,s.i.map(([id,sets,reps])=>({id,sets,reps})))},
+ editProg:t=>{const p=PROGS.find(x=>x.id===t.dataset.p),s=p.s[+t.dataset.s];S.draft={name:s.n,items:s.i.map(([id,sets,reps])=>({id,sets,reps}))};S.tab='seances';S.seg='comp';UI.sheet=null;save();UI.top=1;render()},
+ pack:t=>{UI.packs=UI.packs||[];tgl(UI.packs,t.dataset.v);render()},
+ fill:()=>{fillZones(UI.packs||[]);UI.packs=[];render();toast('Séance remplie')},
+ add:t=>{const e=EX[t.dataset.v];if(!inDraft(e.id))S.draft.items.push({id:e.id,sets:e.sets,reps:e.reps});save();if(!t.dataset.keep){UI.sheet=null;toast('Ajouté à ta séance')}render()},
+ addSheet:()=>{UI.sheet={t:'add'};render()},
+ rm:t=>{S.draft.items.splice(+t.dataset.i,1);save();render()},
+ mv:t=>{const i=+t.dataset.i;if(i>0){const a=S.draft.items;[a[i-1],a[i]]=[a[i],a[i-1]]}save();render()},
+ sets:t=>{const it=S.draft.items[+t.dataset.i];it.sets=Math.max(1,Math.min(6,it.sets+ +t.dataset.d));save();render()},
+ reps:t=>{const it=S.draft.items[+t.dataset.i];it.reps=Math.max(1,Math.min(1800,it.reps+ +t.dataset.d));save();render()},
+ startDraft:()=>startRun(S.draft.name||'Ma séance',S.draft.items.map(i=>({...i}))),
+ saveDraft:()=>{S.saved=S.saved.filter(x=>x.name!==S.draft.name);S.saved.push({name:S.draft.name,items:S.draft.items.map(i=>({...i}))});save();toast('Séance sauvegardée');render()},
+ savedSheet:()=>{UI.sheet={t:'saved'};render()},
+ loadSaved:t=>{const x=S.saved[+t.dataset.i];S.draft={name:x.name,items:x.items.map(i=>({...i}))};UI.sheet=null;save();render()},
+ delSaved:t=>{S.saved.splice(+t.dataset.i,1);save();render()},
+ filterSheet:()=>{UI.sheet={t:'filters'};render()},
+ setF:t=>{const k=t.dataset.k,v=t.dataset.v;S.f[k]=(k==='niv'||k==='sore')?+v:v;save();render()},
+ noEq:()=>{S.f.noEq=!S.f.noEq;save();render()},
+ eqSel:t=>{tgl(S.f.eqSel,t.dataset.v);save();render()},
+ hideCare:()=>{S.f.hideCare=!S.f.hideCare;save();render()},
+ resetF:()=>{S.f={q:'',zone:'all',coll:'all',lieu:'any',eqSel:[],noEq:false,mine:false,goal:'any',niv:0,sore:0,hideCare:false};save();render()},
+ zone:t=>{S.f.zone=t.dataset.v;save();render()},
+ buyItem:t=>{const it=IT[t.dataset.v];if(!it||S.owned.includes(it.id)||S.coins<it.p||lvl(S.xp).l<it.l)return;S.coins-=it.p;S.owned.push(it.id);save();toast(it.n+' posé dans ta pièce');render()},
+ pg:t=>{tgl(S.goalsel,t.dataset.v);save();render()},
+ pe:t=>{tgl(S.eq,t.dataset.v);save();render()},
+ pc:t=>{tgl(S.care,t.dataset.v);save();render()},
+ lieu:t=>{S.lieu=t.dataset.v;save();render()},
+ pw:t=>{S.perWeek=Math.max(1,Math.min(6,S.perWeek+ +t.dataset.d));save();render()},
+ corner:t=>{S.corner=t.dataset.v;save();render()},
+ rest:()=>{S.rest=S.rest===todayK()?'':todayK();save();render()},
+ petSp:t=>{S.pet.sp=t.dataset.v;save();render()},
+ inten:t=>{S.inten=t.dataset.v;save();render()},
+ qdom:t=>{UI.qdom=t.dataset.v;render()},
+ coll:t=>{S.f.coll=t.dataset.v;save();render()},
+ mine:()=>{S.f.mine=!S.f.mine;save();render()},
+ pcat:t=>{S.pcat=t.dataset.v;save();render()},
+ eqAll:()=>{S.eq=[...EQUIP];save();render()},
+ eqNone:()=>{S.eq=[];save();render()},
+ onb:()=>{UI.onb=true;render()},
+ onbDone:()=>{S.onboarded=true;UI.onb=false;save();render()},
+ claimBoss:()=>{if(S.week.xp>=BOSS_HP&&!S.week.claimed){S.week.claimed=true;S.coins+=80;save();toast('Butin récupéré : +80 étoiles');render()}},
+ measureSheet:()=>{UI.sheet={t:'measure'};render()},
+ howSheet:()=>{UI.sheet={t:'how'};render()},
+ saveMeasure:()=>{const m={d:iso(new Date())};for(const k of['taille','hanches','poitrine','bras','cuisse']){const v=parseFloat($('#m_'+k).value);m[k]=isNaN(v)?S.measures.at(-1)[k]:v}S.measures.push(m);UI.sheet=null;const up=gain(15,6,'relevé enregistré');if(up)UI.modal={t:'reward',xp:15,coins:6,up,title:'Nouveau niveau !',feel:'Tes relevés régulièrs comptent.'};render()},
+ warmGo:()=>{UI.run.ph='work';render()},
+ setDone:()=>setDone(),
+ tstart:()=>startTimed(),
+ skipRest:()=>afterRest(),
+ demoFinish:()=>finishRun(true),
+ quitRun:()=>{clearTm();UI.run=null;render()},
+ wstep:t=>{const id=t.dataset.id,w=Math.max(0,(S.weights[id]??5)+ +t.dataset.d);S.weights[id]=w;save();render()},
+ feel:t=>{const v=t.dataset.v;UI.modal.feel=v==='facile'?"Parfait : la prochaine fois, ajoute 1 répétition ou 1 kg sur ce qui t'a paru facile.":v==='bien'?"Idéal : garde les mêmes charges et vise 1 répétition de plus.":"Pas de souci : même charge ou un peu moins la prochaine fois, et repose-toi. C'est comme ça qu'on progresse.";render()},
+ closeModal:()=>{UI.modal=null;render()},
+ ovClose:(t,ev)=>{if(ev.target===t){UI.sheet=null;render()}}
+};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(!t)return;const f=A[t.dataset.act];if(f)f(t,ev)});
+document.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.bind;if(!k)return;const v=ev.target.value;if(k==='pname'){S.pet.name=v;save();return}if(k==='q'){S.f.q=v;render();const el=$('#q');if(el){el.focus();el.setSelectionRange(v.length,v.length)}}else if(k==='dname'){S.draft.name=v;save()}});
+document.addEventListener('change',ev=>{const k=ev.target.dataset&&ev.target.dataset.bind;if(!k||['q','dname','pname'].includes(k))return;S[k]=k==='name'?ev.target.value:(ev.target.value===''?'':parseFloat(ev.target.value));save();render()});
+
+// ───────── Rendu ─────────
+function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0;
+ const body={home,seances,exos,piece,profil}[S.tab]();
+ app.innerHTML=`<main id="main">${body}</main>${nav()}${UI.sheet?sheetHTML():''}${UI.run?runHTML():''}${(UI.onb||!S.onboarded)?onbHTML():''}${UI.modal?modalHTML():''}`;
+ const m=$('#main');if(m){m.scrollTop=UI.top?0:st}UI.top=0;startAnims()}
+render();
+
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(function(){});}</script></body></html>
