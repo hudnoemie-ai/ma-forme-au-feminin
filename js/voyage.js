@@ -1,13 +1,13 @@
 // ───────── Le voyage de Popi : un chemin, des villages, des saisons, un château de boss ─────────
 const KM_REG=24,UNIT=40,VILLAGE_KM=10;
 const REGIONS=[
- {id:'printemps',n:'La prairie du printemps',se:'Printemps',t:18,v:'Village des Pâquerettes',boss:'mur',castle:['#E8B8A6','#C98E7B','#F5D6C8'],sky:['#BFE9FB','#F4FBEF'],h1:'#BFE8B6',h2:'#A5DB9F',g:'#9AD68F',road:'#EBD9B4',
+ {id:'printemps',n:'La prairie du printemps',se:'Printemps',t:18,v:'Village des Pâquerettes',boss:'doute',castle:['#E8B8A6','#C98E7B','#F5D6C8'],sky:['#BFE9FB','#F4FBEF'],h1:'#BFE8B6',h2:'#A5DB9F',g:'#9AD68F',road:'#EBD9B4',
   ch:{t:'Fais 2 séances',f:()=>{const n=histSince().length;return{p:Math.min(1,n/2),x:`${Math.min(n,2)}/2 séances`}}}},
- {id:'ete',n:'Les dunes de l\'été',se:'Été',t:33,v:'Oasis des Voyageurs',boss:'dragon',castle:['#D7C3F2','#A28BDF','#F0E6FF'],sky:['#FFE3A8','#FFF6DC'],h1:'#F6DDA0',h2:'#EFCB82',g:'#F2D690',road:'#FFF0C8',
+ {id:'ete',n:'Les dunes de l\'été',se:'Été',t:33,v:'Oasis des Voyageurs',boss:'grignoteur',castle:['#D7C3F2','#A28BDF','#F0E6FF'],sky:['#FFE3A8','#FFF6DC'],h1:'#F6DDA0',h2:'#EFCB82',g:'#F2D690',road:'#FFF0C8',
   ch:{t:'Atteins 10 000 pas en un jour',f:()=>{const m=Math.max(0,...Object.entries(S.steps||{}).filter(([d])=>d>=(S.trip.since||'')).map(([,v])=>v));return{p:Math.min(1,m/1e4),x:`${m.toLocaleString('fr-FR')} / 10 000 pas`}}}},
- {id:'automne',n:'La forêt d\'automne',se:'Automne',t:11,v:'Village des Champignons',boss:'colosse',castle:['#B9C6D8','#8091AB','#DDE5F0'],sky:['#FFD7B0','#FFF1E0'],h1:'#F0B987',h2:'#E3A06A',g:'#D8A06A',road:'#F2DDBB',
+ {id:'automne',n:'La forêt d\'automne',se:'Automne',t:11,v:'Village des Champignons',boss:'paresse',castle:['#B9C6D8','#8091AB','#DDE5F0'],sky:['#FFD7B0','#FFF1E0'],h1:'#F0B987',h2:'#E3A06A',g:'#D8A06A',road:'#F2DDBB',
   ch:{t:'Fais une séance d\'au moins 35 min',f:()=>{const m=Math.max(0,...histSince().map(h=>h.min||0));return{p:Math.min(1,m/35),x:`${m} / 35 min`}}}},
- {id:'hiver',n:'Les cimes de l\'hiver',se:'Hiver',t:-3,v:'Hameau des Igloos',boss:'reine',castle:['#F5C1D8','#D98BB2','#FFE8F2'],sky:['#C9DDF5','#F2F8FF'],h1:'#F2F7FF',h2:'#DCE9F8',g:'#EAF2FB',road:'#D5E3F2',
+ {id:'hiver',n:'Les cimes de l\'hiver',se:'Hiver',t:-3,v:'Hameau des Igloos',boss:'roi',castle:['#F5C1D8','#D98BB2','#FFE8F2'],sky:['#C9DDF5','#F2F8FF'],h1:'#F2F7FF',h2:'#DCE9F8',g:'#EAF2FB',road:'#D5E3F2',
   ch:{t:'Fais 3 séances',f:()=>{const n=histSince().length;return{p:Math.min(1,n/3),x:`${Math.min(n,3)}/3 séances`}}}}];
 const histSince=()=>S.history.filter(h=>h.d.slice(0,10)>=(S.trip.since||'0'));
 const regIdx=()=>S.trip.beaten.length%REGIONS.length;
@@ -114,7 +114,7 @@ const walkP=(w,now)=>w.from+(w.to-w.from)*ease(Math.min(1,(now-w.t0)/w.dur));
 function walkLoop(tok){const sv=document.getElementById('wsvg');if(tok!==LOOP||!WALK||!sv)return;const w=WALK,now=performance.now();
  if(!setCam(walkP(w,now)))return;
  if(now-w.t0<w.dur){requestAnimationFrame(()=>walkLoop(tok))}else{sv.classList.remove('walking');WALK=null}}
-function afterHome(){const sv=document.getElementById('wsvg');if(!sv)return;const pos=S.trip.pos,now=performance.now();
+function afterHome(){const sv=document.getElementById('wsvg');if(!sv)return;try{meetCheck()}catch(e){}const pos=S.trip.pos,now=performance.now();
  if(WALK&&now-WALK.t0>=WALK.dur)WALK=null;
  if(!WALK||Math.abs(WALK.to-pos)>.01){
   let from=WALK?walkP(WALK,now):(typeof S.trip.shown==='number'?S.trip.shown:Math.max(0,pos-.5));WALK=null;

@@ -10,16 +10,18 @@ function decorLoad(id){if(DEC[id])return DEC[id];const d=DEC[id]={ready:false};
 function redecor(n=0){if(S.tab!=='home'||document.getElementById('wimg')||n>20)return;if(UI.run||UI.sheet||UI.modal||UI.report||WALK){setTimeout(()=>redecor(n+1),700);return}render()}
 // relief : le chemin monte et descend, Popi suit (y_pieds = popi_feet_y - élévation)
 const relief=(d,q)=>{if(!d||!d.el)return 0;const t=Math.max(0,Math.min(1,q))*(d.el.length-1),i=Math.floor(t),a=d.el[i],b=d.el[Math.min(i+1,d.el.length-1)];return a+(b-a)*(t-i)};
-const feetY=(d,prog)=>((d.m.popi_feet_y-relief(d,prog))*DK).toFixed(1);
+const feetY=(d,prog)=>((d.m.popi_feet_y+8-relief(d,prog))*DK).toFixed(1);
 const zoneAt=p=>{const d=DEC[curReg().id];if(!d||!d.m)return'';const q=Math.min(.999,p/KM_REG),z=d.m.zones.find(z=>q>=z.progress_start&&q<z.progress_end);return z?z.nom:''};
-const locLabel=p=>{const d=DEC[curReg().id];if(d&&d.ready){return p>=KM_REG-.05?'Devant le château':zoneAt(p)}return terrLabel(p)};
-function heroSVG(){const R=curReg(),d=decorLoad(R.id);return d.ready?heroImg(d):heroVec()}
+const locLabel=p=>{const d=DEC[curReg().id];if(d&&d.ready){return p>=KM_REG-.05?'Devant le château':zoneAt(p)}if(d&&!d.fail)return'Chargement du décor…';return terrLabel(p)};
+function heroSVG(){const R=curReg(),d=decorLoad(R.id);return d.ready?heroImg(d):d.fail?heroVec():heroWait(R)}
+// pendant le chargement des images : ciel et sol doux (pas l'ancien décor), puis le vrai décor apparaît
+function heroWait(R){return`<svg id="wsvg_ph" class="sc wsc" viewBox="0 0 360 270" role="img" aria-label="${R.n}"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.sky[0]}"/><stop offset="1" stop-color="${R.sky[1]}"/></linearGradient></defs><rect width="360" height="270" fill="url(#phg)"/><rect y="205" width="360" height="65" fill="${R.h1}" opacity=".85"/><ellipse cx="120" cy="236" rx="60" ry="7" fill="#000" opacity=".07"/><g transform="translate(120 236)"><g transform="scale(.7)">${popi({mood:petMood(),st:S.stage})}</g></g></svg>`}
 function heroImg(d){const r=regIdx(),R=curReg(),m=d.m,id=R.id,p=S.trip.pos,f=fxOn(),mo=petMood(),t=speedTier(),night=isNight(),fy=feetY(d,p/KM_REG);
  const tiles=n=>m.layers[n].tiles.map(x=>`<image href="saisons/${id}/${x.file}" x="${x.x}" y="0" width="${x.w}" height="800" preserveAspectRatio="none"/>`).join('');
  const lay=n=>`<g id="wl_${n}"><g transform="scale(${DK})">${tiles(n)}${n==='near'?d.npcs.filter(q=>q.layer==='near').map(q=>`<g id="npc_${q.id}" transform="translate(${q.x} ${q.y})"><image x="${-150*q.scale}" y="${-380*q.scale}" width="${300*q.scale}" height="${400*q.scale}" href="saisons/personnages/${q.sprite}_idle.webp"/></g>`).join(''):''}</g></g>`;
  let s=`<svg id="wsvg" class="sc wsc ${t===2?'fast':''}" viewBox="0 0 360 270" role="img" aria-label="${R.n}"><g id="wimg"><image href="saisons/${id}/sky.webp" width="360" height="270" preserveAspectRatio="none"/>`;
  for(const n of m.draw_order)if(n!=='front')s+=lay(n);
- s+=`<g id="wpopi" transform="translate(${PX} ${fy})"><g class="dust">${[0,1,2].map(i=>`<circle class="puff" style="animation-delay:-${i*.2}s" cx="${-34-i*7}" cy="${-4-i*3}" r="${5-i}" fill="#fff" opacity=".7"/>`).join('')}</g><g class="spds">${[0,1,2].map(i=>`<path class="spd" style="animation-delay:-${i*.15}s" d="M-50 ${-18-i*16}h-24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('')}</g><g data-act="petPopi" style="cursor:pointer"><g transform="scale(.95)"><g id="wbody" class="${f?'hop':''}">${popi({mood:mo,st:S.stage})}</g></g></g></g>`;
+ s+=`<g id="wpopi" transform="translate(${PX} ${fy})"><g class="dust">${[0,1,2].map(i=>`<circle class="puff" style="animation-delay:-${i*.2}s" cx="${-34-i*7}" cy="${-4-i*3}" r="${5-i}" fill="#fff" opacity=".7"/>`).join('')}</g><g class="spds">${[0,1,2].map(i=>`<path class="spd" style="animation-delay:-${i*.15}s" d="M-50 ${-18-i*16}h-24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('')}</g><g data-act="petPopi" style="cursor:pointer"><g transform="scale(.7)"><g id="wbody" class="${f?'hop':''}">${popi({mood:mo,st:S.stage})}</g></g></g></g>`;
  if(m.draw_order.includes('front'))s+=lay('front');
  s+=`</g>`;
  if(m.overlay)s+=`<image href="saisons/${id}/${m.overlay}" width="360" height="270" preserveAspectRatio="none" pointer-events="none"/>`;
@@ -34,9 +36,15 @@ function heroImg(d){const r=regIdx(),R=curReg(),m=d.m,id=R.id,p=S.trip.pos,f=fxO
 function setCamImg(p){const d=DEC[curReg().id];if(!d||!d.m)return;const prog=p/KM_REG;
  for(const n of d.m.draw_order){const g=document.getElementById('wl_'+n);if(g)g.setAttribute('transform',`translate(${(-prog*d.m.travel_px_near_layer*d.m.layers[n].speed*DK).toFixed(1)} 0)`)}
  const fy=feetY(d,prog);for(const i of ['wpopi','wfx']){const g=document.getElementById(i);if(g)g.setAttribute('transform',`translate(${PX} ${fy})`)}}
-// les personnages du décor se promènent (aller-retour) et changent de pose
-const tri=u=>{const w=((u%2)+2)%2;return w<1?w:2-w};
-function npcTick(){const d=DEC[curReg().id];if(!d||!d.ready||!document.getElementById('wimg')||document.hidden)return;const t=(Date.now()-(UI.npcT0||(UI.npcT0=Date.now())))/1000,R=400;
- for(const q of d.npcs){const g=document.getElementById('npc_'+q.id);if(!g)continue;const u=q.vx*t/R,w=((u%2)+2)%2,off=tri(u)*R*(q.vx>=0?1:-1),right=(w<1)===(q.vx>=0),fr=Math.floor(t*q.fps)%2?'walk1':'walk2',im=g.firstChild;
-  const T=d.m.travel_px_near_layer,X0=d.m.popi_screen_x,yy=q.suit_le_relief&&d.el?q.y+relief(d,(q.x-X0)/T)-relief(d,(q.x+off-X0)/T):q.y;g.setAttribute('transform',`translate(${(q.x+off).toFixed(1)} ${yy.toFixed(1)}) scale(${right?1:-1} 1)`);const h=`saisons/personnages/${q.sprite}_${fr}.webp`;if(im.getAttribute('href')!==h)im.setAttribute('href',h)}}
-setInterval(npcTick,110);
+// les personnages du décor restent immobiles au fond ; certains offrent un cadeau quand Popi les croise
+const GIVERS={marchand:'Le marchand',mamie:'La mamie',bucheron:'Le bûcheron',pecheur:'Le pêcheur',villageoise:'La villageoise',fermier:'Le fermier'};
+function meetCheck(){const d=DEC[curReg().id];if(!d||!d.ready||!S.onboarded)return;const prog=S.trip.pos/KM_REG,key=curReg().id+':'+S.trip.beaten.length;
+ if(S.trip.mk!==key){S.trip.mp=S.trip.mk?0:prog;S.trip.mk=key}
+ const from=S.trip.mp,T=d.m.travel_px_near_layer,X0=d.m.popi_screen_x;let got=[];
+ for(const q of d.npcs){if(q.layer!=='near'||!GIVERS[q.sprite])continue;const pq=(q.x-X0)/T;if(pq>from&&pq<=prog)got.push(q)}
+ S.trip.mp=Math.max(from,prog);if(!got.length){save();return}
+ const msgs=got.map(q=>{const r=hsh(q.id,3),n=GIVERS[q.sprite];
+  if(q.sprite==='marchand'){const c=8+Math.floor(r*8);S.coins+=c;giveItems({[['food','water','toy'][Math.floor(r*3)%3]]:1});return`${n} te donne ${c} étoiles et un petit cadeau`}
+  const k=q.sprite==='pecheur'||q.sprite==='fermier'||q.sprite==='mamie'?'food':q.sprite==='bucheron'?'water':['food','water','toy'][Math.floor(r*3)%3];giveItems({[k]:1});
+  return`${n} te donne ${k==='food'?'une baie':k==='water'?'une goutte d\'eau':'une balle'}`});
+ save();toast(msgs.length>1?`Tu as croisé ${msgs.length} personnes : cadeaux reçus !`:msgs[0])}
