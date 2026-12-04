@@ -40,7 +40,7 @@ const A={
  mv:t=>{const i=+t.dataset.i;if(i>0){const a=S.draft.items;[a[i-1],a[i]]=[a[i],a[i-1]]}save();render()},
  sets:t=>{const it=S.draft.items[+t.dataset.i];it.sets=Math.max(1,Math.min(6,it.sets+ +t.dataset.d));save();render()},
  reps:t=>{const it=S.draft.items[+t.dataset.i];it.reps=Math.max(1,Math.min(1800,it.reps+ +t.dataset.d));save();render()},
- startDraft:()=>startRun(S.draft.name||'Ma séance',S.draft.items.map(i=>({...i}))),
+ startDraft:()=>startRun(S.draft.name||'Ma séance',S.draft.items.map(i=>({...i})),S.draft.target),
  saveDraft:()=>{S.saved=S.saved.filter(x=>x.name!==S.draft.name);S.saved.push({name:S.draft.name,items:S.draft.items.map(i=>({...i}))});save();toast('Séance sauvegardée');render()},
  savedSheet:()=>{UI.sheet={t:'saved'};render()},
  loadSaved:t=>{const x=S.saved[+t.dataset.i];S.draft={name:x.name,items:x.items.map(i=>({...i}))};UI.sheet=null;save();render()},
@@ -83,12 +83,29 @@ const A={
  saveMeasure:()=>{const last=S.measures.at(-1)||{},m={d:iso(new Date())};let any=false;for(const k of['taille','hanches','poitrine','bras','cuisse']){const v=parseFloat($('#m_'+k).value);m[k]=isNaN(v)?(last[k]??null):v;if(!isNaN(v))any=true}
   if(!any){toast('Entre au moins une mesure');return}S.measures.push(m);UI.sheet=null;const up=gain(15,6,'relevé enregistré');lvUp(15,6,up);render()},
  // séance
- warmGo:()=>{UI.run.ph='work';render()},
+ warmGo:()=>{UI.run.ph='work';if(!UI.run.items.length)UI.sheet={t:'runpick',mode:'end'};render()},
+ setTarget:t=>{UI.run.target=+t.dataset.v;render()},
+ runOpen:t=>{UI.sheet={t:'runpick',mode:t.dataset.m};render();const s=$('#sheet');if(s)s.scrollTop=0},
+ runZone:t=>{UI.rz=t.dataset.v;render()},
+ runPick:t=>{const r=UI.run,e=EX[t.dataset.v],it={id:e.id,sets:e.sets,reps:e.reps},mo=UI.sheet.mode;UI.sheet=null;clearTm();
+  if(mo==='swap'&&r.items[r.i]){r.items[r.i]=it;r.s=1;r.timing=false;r.ph='work'}
+  else if(mo==='now'&&r.items[r.i]){r.items.splice(r.i+1,0,it);goIdx(r.i+1)}
+  else if(mo==='add'&&r.items.length&&r.ph!=='end'){r.items.push(it);toast('Ajouté à la suite')}
+  else{r.items.push(it);goIdx(r.items.length-1)}
+  render()},
+ skipEx:()=>{const r=UI.run;clearTm();r.timing=false;if(r.i>=r.items.length-1){r.ph='end'}else goIdx(r.i+1);render()},
+ jumpTo:t=>{goIdx(+t.dataset.i);render()},
+ runRm:t=>{const r=UI.run,i=+t.dataset.i;if(i>r.i)r.items.splice(i,1);render()},
+ runSets:t=>{const r=UI.run,it=r.items[r.i];it.sets=Math.max(r.s,Math.min(8,it.sets+ +t.dataset.d));render()},
+ endRun:()=>finishRun(false),
+ startFree:()=>startRun('Séance libre',[],0),
+ fitDraft:()=>{fitDraft(S.draft.target||30);render();toast('Séance adaptée à '+(S.draft.target||30)+' min')},
+ setDTarget:t=>{S.draft.target=+t.dataset.v;save();render()},
  setDone:()=>setDone(),
  tstart:()=>startTimed(),
  skipRest:()=>afterRest(),
  demoFinish:()=>finishRun(true),
- quitRun:()=>{clearTm();UI.run=null;render()},
+ quitRun:()=>{clearTm();clearInterval(UI.ck);UI.run=null;render()},
  wstep:t=>{const id=t.dataset.id,w=Math.max(0,(S.weights[id]??5)+ +t.dataset.d);S.weights[id]=w;save();render()},
  // rapports
  openRep:t=>{UI.report={id:t.dataset.v,fresh:false};render();const m=$('.repscr main');if(m)m.scrollTop=0},
