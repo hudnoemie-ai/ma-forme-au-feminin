@@ -10,8 +10,8 @@ const A={
    for(const k of['hr','hrmax','kcal','min']){if(r[k]&&(e[k]===''||e[k]==null||k==='min'&&false)){e[k]=r[k];got.push(k)}}
    if(r.steps&&e.d.slice(0,10)===todayK()&&r.steps>stepsToday()){setSteps(r.steps);got.push('steps')}save();toast(got.length?'Chiffres lus : '+got.map(k=>({hr:'FC',hrmax:'FC max',kcal:'kcal',min:'durée',steps:'pas'})[k]).join(', ')+'. Vérifie-les.':'Je n\'ai rien trouvé de net : saisis les chiffres à la main.');render()}
   catch(err){set('');toast(String(err&&err.message)==='offline'?'Pas de connexion : saisis les chiffres à la main.':'Lecture impossible sur cette image.')}},
- saveSteps:()=>{const v=parseInt(($('#stepsin')||{}).value,10);if(!(v>=0)){toast('Entre ton nombre de pas');return}const before=stepsToday();setSteps(v);toast(`${v.toLocaleString('fr-FR')} pas : Popi ${speedTier()===2?'court':speedTier()===1?'trottine':'se promène'} !`);render()},
- beatBoss:()=>{if(!atCastle()||challenge().p<1)return;const reg=curReg();S.trip.beaten.push(regIdx());S.trip.pos=0;S.trip.since='';S.coins+=80;giveItems({food:3,water:3,toy:2});const up=gain(60,0,'boss vaincu');UI.modal={t:'reward',xp:60,coins:80,up,title:'Boss vaincu !',feel:'Popi repart vers '+curReg().n.toLowerCase()+'.'};save();render()},
+ saveSteps:()=>{const v=parseInt(($('#stepsin')||{}).value,10);if(!(v>=0)){toast('Entre ton nombre de pas');return}const before=stepsToday();setSteps(v);UI.top=1;toast(`${v.toLocaleString('fr-FR')} pas : Popi ${speedTier()===2?'court':speedTier()===1?'trottine':'se promène'} !`);render()},
+ beatBoss:()=>{if(!atCastle()||challenge().p<1)return;const reg=curReg();S.trip.beaten.push(regIdx());S.trip.pos=0;S.trip.shown=0;S.trip.since='';S.coins+=80;giveItems({food:3,water:3,toy:2});const up=gain(60,0,'boss vaincu');UI.modal={t:'reward',xp:60,coins:80,up,title:'Boss vaincu !',feel:'Popi repart vers '+curReg().n.toLowerCase()+'.'};save();render()},
  tab:t=>{S.tab=t.dataset.v;save();UI.top=1;render()},
  seg:t=>{S.seg=t.dataset.v;save();render()},
  pseg:t=>{S.pseg=t.dataset.v;save();render()},
@@ -134,7 +134,7 @@ function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0;newDa
  const body=({home,seances,exos,piece,profil}[S.tab]||home)();
  app.classList.toggle('calm',!!S.calm);
  app.innerHTML=`<main id="main">${body}</main>${nav()}${UI.sheet?sheetHTML():''}${UI.run?runHTML():''}${UI.report?reportHTML():''}${!S.onboarded?wizHTML():(UI.onb?equipHTML():'')}${UI.modal?modalHTML():''}${UI.view?`<div class="imgview" data-act="closeImg"><img data-img="${UI.view}" alt="Capture d'écran"></div>`:''}`;
- const m=$('#main');if(m){m.scrollTop=UI.top?0:st}UI.top=0;startAnims();hydrateImgs();
+ const m=$('#main');if(m){m.scrollTop=UI.top?0:st}UI.top=0;startAnims();hydrateImgs();if(S.tab==='home')afterHome();
  if(UI.giftToast){UI.giftToast=false;toast('Cadeau du jour : 1 baie et 1 goutte pour Popi')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!UI.run&&!document.querySelector('input:focus,textarea:focus'))render()});
 render();
