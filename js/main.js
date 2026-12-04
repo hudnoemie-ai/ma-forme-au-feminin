@@ -2,6 +2,14 @@
 const lvUp=(xp,coins,up,title2)=>{if(up)UI.modal={t:'reward',xp,coins,up,title:title2||'Nouveau niveau !'}};
 const setKind=k=>{const old=SP[petKind()].n.split(' ')[0];if(!S.pet.name||S.pet.name===old)S.pet.name=SP[k].n.split(' ')[0];S.pet.kind=k};
 const A={
+ refresh:()=>render(),
+ setInten:t=>{S.inten=t.dataset.v;save();toast('Intensité : '+({douce:'Douce',tonique:'Tonique',intense:'Intense'})[S.inten]);render()},
+ analyse:async t=>{const e=S.history.find(x=>x.id===t.dataset.v);if(!e||!(e.imgs||[]).length)return;const st=$('#ocrst'),set=x=>{const el=$('#ocrst');if(el)el.textContent=x};
+  set('Chargement du lecteur… (la première fois, ça peut prendre un moment)');
+  try{const txt=await ocrImages(e.imgs,p=>set('Lecture en cours… '+Math.round(p*100)+' %'));const r=parseWatch(txt),got=[];
+   for(const k of['hr','hrmax','kcal','min']){if(r[k]&&(e[k]===''||e[k]==null||k==='min'&&false)){e[k]=r[k];got.push(k)}}
+   save();toast(got.length?'Chiffres lus : '+got.map(k=>({hr:'FC',hrmax:'FC max',kcal:'kcal',min:'durée'})[k]).join(', ')+'. Vérifie-les.':'Je n\'ai rien trouvé de net : saisis les chiffres à la main.');render()}
+  catch(err){set('');toast(String(err&&err.message)==='offline'?'Pas de connexion : saisis les chiffres à la main.':'Lecture impossible sur cette image.')}},
  tab:t=>{S.tab=t.dataset.v;save();UI.top=1;render()},
  seg:t=>{S.seg=t.dataset.v;save();render()},
  pseg:t=>{S.pseg=t.dataset.v;save();render()},
