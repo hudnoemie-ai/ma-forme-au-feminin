@@ -1,4 +1,4 @@
-const VERSION='12';
+const VERSION='13';
 // ───────── Popi : état, niveaux, soins, boss ─────────
 const LV=['Débutante','Motivée','Régulière','Tonique','Solide','Déterminée','Athlète','Reine de la salle','Légende'];
 const QUESTS=[
@@ -21,7 +21,7 @@ const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 const weekKey=()=>{const d=weekStart();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // Départ à zéro : aucun niveau, aucune donnée d'exemple
 function defaults(){return{v:1,name:'',height:'',weight:'',goalsel:['force','ventre','posture'],lieu:'both',eq:[],care:[],perWeek:2,shift:'matin',inten:'tonique',onboarded:false,obs:0,
- birth:'',trip:{pos:0,beaten:[],since:'',stepKm:{}},steps:{},pet:{name:'Popi',kind:'popi',have:['popi','blob'],outfit:'',outs:[]},xp:0,coins:0,inv:{food:2,water:2,toy:1},needs:{food:75,water:75,joy:75,t:Date.now()},stage:1,
+ birth:'',trip:{pos:0,beaten:[],since:'',stepKm:{},mk:'',mp:0},steps:{},pet:{name:'Popi',kind:'popi',have:['popi','blob'],outfit:'',outs:[]},xp:0,coins:0,inv:{food:2,water:2,toy:1},needs:{food:75,water:75,joy:75,t:Date.now()},stage:1,
  room:{cur:1,done:[]},owned:[],var:{},quests:{d:todayK(),done:[]},rest:'',gift:'',week:{k:weekKey(),xp:0,claimed:false},
  measures:[],history:[],weights:{},wlog:{},draft:{name:'Ma séance',items:[]},saved:[],tab:'home',seg:'prog',pcat:'all',pseg:'rap',
  f:{q:'',zone:'all',coll:'all',lieu:'any',eqSel:[],noEq:false,mine:false,goal:'any',niv:0,sore:0,hideCare:false},calm:false}}
@@ -65,7 +65,8 @@ const zChip=z=>`<span class="zic" style="--c:${ZONES[z].c}">${ic(ZONES[z].ic,26)
 const doable=e=>e.eq.every(x=>S.eq.includes(x))&&(e.lieu==='both'||S.lieu==='both'||e.lieu===(S.lieu==='salle'?'salle':'maison'));
 const progDoable=p=>p.s.every(se=>se.i.every(([id])=>EX[id]&&doable(EX[id])));
 const progItems=p=>p.s.flatMap(s=>s.i);
-const bossNow=()=>BOSSES[Math.abs(Math.floor((weekStart()-new Date('2026-01-05'))/6048e5))%BOSSES.length];
+const SINS=BOSSES.filter(x=>x.k==='sin');
+const bossNow=()=>SINS[Math.abs(Math.floor((weekStart()-new Date('2026-01-05'))/6048e5))%SINS.length];
 const bossHp=()=>Math.max(0,1-S.week.xp/BOSS_HP);
 function gain(xp,coins,msg){const before=lvl(S.xp).l,bhp=bossHp();S.xp+=xp;S.coins+=coins;S.week.xp+=xp;const after=lvl(S.xp).l;if(bossHp()<bhp)UI.hit=Date.now()+700;save();toast(`+${xp} XP · +${coins} étoiles`+(msg?` · ${msg}`:''));return after>before?after:0}
 const giveItems=(o)=>{for(const k of Object.keys(o))S.inv[k]=Math.min(99,(S.inv[k]||0)+o[k])};
