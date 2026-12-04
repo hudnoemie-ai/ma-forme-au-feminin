@@ -83,6 +83,8 @@ const A={
  saveMeasure:()=>{const last=S.measures.at(-1)||{},m={d:iso(new Date())};let any=false;for(const k of['taille','hanches','poitrine','bras','cuisse']){const v=parseFloat($('#m_'+k).value);m[k]=isNaN(v)?(last[k]??null):v;if(!isNaN(v))any=true}
   if(!any){toast('Entre au moins une mesure');return}S.measures.push(m);UI.sheet=null;const up=gain(15,6,'relevé enregistré');lvUp(15,6,up);render()},
  // séance
+ prepChk:t=>{const r=UI.run,k=t.dataset.v;r.chk[k]=!r.chk[k];render()},
+ prepGo:()=>{UI.run.ph='warm';UI.run.t0=Date.now();render()},
  warmGo:()=>{UI.run.ph='work';if(!UI.run.items.length)UI.sheet={t:'runpick',mode:'end'};render()},
  setTarget:t=>{UI.run.target=+t.dataset.v;render()},
  runOpen:t=>{UI.sheet={t:'runpick',mode:t.dataset.m};render();const s=$('#sheet');if(s)s.scrollTop=0},
@@ -152,7 +154,7 @@ function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0;newDa
  app.classList.toggle('calm',!!S.calm);
  app.innerHTML=`<main id="main">${body}</main>${nav()}${UI.sheet?sheetHTML():''}${UI.run?runHTML():''}${UI.report?reportHTML():''}${!S.onboarded?wizHTML():(UI.onb?equipHTML():'')}${UI.modal?modalHTML():''}${UI.view?`<div class="imgview" data-act="closeImg"><img data-img="${UI.view}" alt="Capture d'écran"></div>`:''}`;
  const m=$('#main');if(m){m.scrollTop=UI.top?0:st}UI.top=0;startAnims();hydrateImgs();if(S.tab==='home')afterHome();
- if(UI.giftToast){UI.giftToast=false;toast('Cadeau du jour : 1 baie et 1 goutte pour Popi')}}
+ if(UI.giftToast){UI.giftToast=false;toast(`Cadeau du jour : 1 baie et 1 goutte pour ${PN()}`)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!UI.run&&!document.querySelector('input:focus,textarea:focus'))render()});
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
