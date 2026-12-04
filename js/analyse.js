@@ -15,6 +15,7 @@ function parseWatch(raw){const t=(raw||'').replace(/\r/g,'').replace(/[Oo](?=\d)
  if(!out.hrmax&&bpms.length>1){const mxv=Math.max(...bpms);if(mxv>(out.hr||0))out.hrmax=mxv}
  const k=L.match(/(?<![:\d])(\d{2,4})[ \t]*(?:kcal|cal\b)/)||L.match(/(?:calories|kcal|énergie)[^\d:]{0,20}(?<![:\d])(\d{2,4})(?![:\d])/);
  if(k&&num(k[1],10,2500))out.kcal=+k[1];
+ const pm=L.match(/(?<![:\d])(\d{1,3}(?:[ \u00a0.,]\d{3})|\d{3,5})[ \t]*(?:pas|steps)\b/)||L.match(/(?:pas|steps)[ \t]*[:\n ]{1,3}(\d{1,3}(?:[ \u00a0.,]\d{3})|\d{3,5})(?![:\d])/);if(pm){const n=parseInt(pm[1].replace(/\D/g,''),10);if(n>=100&&n<=60000)out.steps=n}
  const d=L.match(/\b(\d{1,2}):(\d{2}):(\d{2})\b/);
  if(d)out.min=Math.max(1,Math.round(+d[1]*60+ +d[2]+ +d[3]/60));
  else{const d2=L.match(/(\d{1,3})\s*(?:min|minutes)\b/);if(d2&&num(d2[1],5,300))out.min=+d2[1]}
