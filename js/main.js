@@ -8,13 +8,15 @@ const A={
   set('Chargement du lecteur… (la première fois, ça peut prendre un moment)');
   try{const txt=await ocrImages(e.imgs,p=>set('Lecture en cours… '+Math.round(p*100)+' %'));const r=parseWatch(txt),got=[];
    for(const k of['hr','hrmax','kcal','min']){if(r[k]&&(e[k]===''||e[k]==null||k==='min'&&false)){e[k]=r[k];got.push(k)}}
-   save();toast(got.length?'Chiffres lus : '+got.map(k=>({hr:'FC',hrmax:'FC max',kcal:'kcal',min:'durée'})[k]).join(', ')+'. Vérifie-les.':'Je n\'ai rien trouvé de net : saisis les chiffres à la main.');render()}
+   if(r.steps&&e.d.slice(0,10)===todayK()&&r.steps>stepsToday()){setSteps(r.steps);got.push('steps')}save();toast(got.length?'Chiffres lus : '+got.map(k=>({hr:'FC',hrmax:'FC max',kcal:'kcal',min:'durée',steps:'pas'})[k]).join(', ')+'. Vérifie-les.':'Je n\'ai rien trouvé de net : saisis les chiffres à la main.');render()}
   catch(err){set('');toast(String(err&&err.message)==='offline'?'Pas de connexion : saisis les chiffres à la main.':'Lecture impossible sur cette image.')}},
+ saveSteps:()=>{const v=parseInt(($('#stepsin')||{}).value,10);if(!(v>=0)){toast('Entre ton nombre de pas');return}const before=stepsToday();setSteps(v);toast(`${v.toLocaleString('fr-FR')} pas : Popi ${speedTier()===2?'court':speedTier()===1?'trottine':'se promène'} !`);render()},
+ beatBoss:()=>{if(!atCastle()||challenge().p<1)return;const reg=curReg();S.trip.beaten.push(regIdx());S.trip.pos=0;S.trip.since='';S.coins+=80;giveItems({food:3,water:3,toy:2});const up=gain(60,0,'boss vaincu');UI.modal={t:'reward',xp:60,coins:80,up,title:'Boss vaincu !',feel:'Popi repart vers '+curReg().n.toLowerCase()+'.'};save();render()},
  tab:t=>{S.tab=t.dataset.v;save();UI.top=1;render()},
  seg:t=>{S.seg=t.dataset.v;save();render()},
  pseg:t=>{S.pseg=t.dataset.v;save();render()},
  shift:t=>{S.shift=t.dataset.v;save();render()},
- quest:t=>{const id=t.dataset.v;if(S.quests.done.includes(id))return;const q=QUESTS.find(x=>x.id===id);S.quests.done.push(id);giveItems({[q.r]:q.n});commitNeeds();const up=gain(q.xp,q.c,'+'+q.n+' '+RW[q.r].l+(q.n>1?'s':''));lvUp(q.xp,q.c,up,'Défi relevé !');render()},
+ quest:t=>{const id=t.dataset.v;if(S.quests.done.includes(id))return;const q=QUESTS.find(x=>x.id===id);S.quests.done.push(id);addKm(.5);giveItems({[q.r]:q.n});commitNeeds();const up=gain(q.xp,q.c,'+'+q.n+' '+RW[q.r].l+(q.n>1?'s':''));lvUp(q.xp,q.c,up,'Défi relevé !');render()},
  care:t=>{const k=t.dataset.v;commitNeeds();const n=S.needs;
   if(S.inv[k]<1){toast({food:'Plus de baies ! Fais un défi pour en gagner.',water:'Plus de gouttes ! Un défi, et c\'est reparti.',toy:'Plus de balles ! Fais un défi pour en gagner.'}[k]);return}
   S.inv[k]--;
