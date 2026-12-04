@@ -2,7 +2,7 @@
 const INK='#33466B';
 const star5=(x,y,r,c)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.45:r;p+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+' '+(y+k*Math.sin(a)).toFixed(1)}return`<path d="${p}Z" fill="${c}" stroke="#F2B63C" stroke-width="1" stroke-linejoin="round"/>`};
 const heartP=(x,y,k,c)=>`<path d="M${x} ${y+5*k}c-9-5-11-12-6-14 3-1 5 1 6 3 1-2 3-4 6-3 5 2 3 9-6 14z" fill="${c}"/>`;
-const EXPR=['clin','surpris','etoiles','coeur','langue','baille','gene','regard'];
+const EXPR=['clin','surpris','etoiles','coeur','langue','baille','gene','regard','motive','fatigue'];
 const popiEyes=(m,look)=>{
  const arcU=`<path class="pl" d="M-21 -37q7-9 14 0M7 -37q7-9 14 0"/>`,arcD=`<path class="pl" d="M-21 -40q7 6 14 0M7 -40q7 6 14 0"/>`;
  const e=(x,rx=6,ry=7.8)=>`<g class="popi-e"><ellipse cx="${x+look}" cy="-40" rx="${rx}" ry="${ry}" fill="${INK}"/><circle cx="${x+look-2.1}" cy="-43.2" r="2.5" fill="#fff"/><circle cx="${x+look+2.3}" cy="-36.6" r="1.2" fill="#fff"/></g>`;
@@ -13,6 +13,8 @@ const popiEyes=(m,look)=>{
  if(m==='surpris')return e(-14,7.4,9.2)+e(14,7.4,9.2);
  if(m==='etoiles')return star5(-14,-40,10,'#FFD95A')+star5(14,-40,10,'#FFD95A')+`<circle cx="-16" cy="-43" r="1.8" fill="#fff"/><circle cx="12" cy="-43" r="1.8" fill="#fff"/>`;
  if(m==='coeur')return heartP(-14,-43,1.1,'#FF6F96')+heartP(14,-43,1.1,'#FF6F96');
+ if(m==='fatigue')return`<path d="M-22 -39h16M6 -39h16" class="pl"/><ellipse cx="${-14+look}" cy="-35" rx="5.5" ry="3.2" fill="${INK}"/><ellipse cx="${14+look}" cy="-35" rx="5.5" ry="3.2" fill="${INK}"/><path d="M30 -58q-4 6 0 9 4-3 0-9z" fill="#8CD3F5"/>`;
+ if(m==='motive')return e(-14)+e(14)+`<path class="pl" d="M-24 -52l15 5M24 -52l-15 5"/><path class="pl" style="stroke:#FFC22E;stroke-width:2" d="M-38 -62l-5-6M-34 -70l-2-7M38 -62l5-6M34 -70l2-7"/>`;
  if(m==='gene')return e(-14)+e(14)+`<path d="M30 -58q-4 6 0 9 4-3 0-9z" fill="#8CD3F5"/>`;
  return e(-14)+e(14)+(m==='triste'?`<path class="pl" d="M-22 -52q7-4 13 1M9 -51q7-5 13-1"/>`:'')};
 const popiMouth=m=>m==='content'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D9566B" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="0" cy="-26.6" rx="3.2" ry="1.9" fill="#FF9FB2"/>`
@@ -23,13 +25,14 @@ const popiMouth=m=>m==='content'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D956
  :m==='baille'?`<ellipse cx="0" cy="-27" rx="6.5" ry="8" fill="#D9566B" stroke="${INK}" stroke-width="1.7"/><ellipse cx="0" cy="-23.5" rx="3.6" ry="2.6" fill="#FF9FB2"/>`
  :m==='langue'?`<path class="pl" d="M-6.5 -31q6.5 8 13 0"/><path d="M-2.6 -27.4v5.5a2.6 2.6 0 0 0 5.2 0v-5.5z" fill="#FF8FA6" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`
  :m==='etoiles'||m==='coeur'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D9566B" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>`
- :m==='gene'?`<path class="pl" d="M-6 -29q3-3 6 0t6 0"/>`
- :`<path class="pl" d="M-4.5 -31q4.5 5 9 0"/>`;
+ :m==='gene'||m==='fatigue'?`<path class="pl" d="M-6 -29q3-3 6 0t6 0"/>`
+ :m==='motive'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D9566B" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>`
+ :`<path class="pl" style="stroke-width:2" d="M-6 -31q3 4.500 6 0 3 4.500 6 0"/>`;
 const flower=(x,y,s=1,c='#FFC6D8')=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-4.4" rx="3" ry="4.4" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#FFE27A"/></g>`;
 
 // ───────── les compagnons : même gabarit (pieds à y=0, visage à y≈-40), silhouettes différentes ─────────
 const SP={
- blob:{n:'Popi le blob',d:'Doux et bleu-vert',p:0,c:['url(#popiG)','#6FB5E2','#93D3EC','#80C3E4'],belly:'#EFFFFA'},
+ blob:{n:'Popi le blob',d:'Doux et menthe',p:0,c:['url(#popiG)','#3FA39E','#8FD9D0','#7ACBC3'],belly:'#E2FFF6'},
  chat:{n:'Mochi le chaton',d:'Câlin et malicieux',p:40,c:['#FFE2C6','#F2B58C','#FFD0AC','#F2B58C'],belly:'#FFF7EE'},
  lapin:{n:'Bouba le lapin',d:'Grandes oreilles, grand cœur',p:60,c:['#F5ECFF','#C9B6EE','#E7D9FA','#D9C8F4'],belly:'#FFFFFF'},
  panda:{n:'Mimi le panda',d:'Rond comme un nuage',p:80,c:['#FBFBFE','#C9CFDF','#3C4256','#3C4256'],belly:'#FFFFFF'},
@@ -67,9 +70,9 @@ function popi(o={}){
  g+=`<ellipse cx="0" cy="5" rx="42" ry="6.5" fill="#3A5A7A" opacity=".14"/><ellipse cx="-17" cy="1" rx="10.5" ry="5.6" fill="${foot}"/><ellipse cx="17" cy="1" rx="10.5" ry="5.6" fill="${foot}"/>`;
  g+=`<g class="popi-b">${pt.back}`;
  g+=`<ellipse class="popi-arm" cx="-47" cy="-24" rx="7" ry="10" fill="${c[2]}" transform="rotate(30 -47 -24)"/><ellipse class="popi-arm r" cx="47" cy="-24" rx="7" ry="10" fill="${c[2]}" transform="rotate(-30 47 -24)"/>`;
- g+=`<path d="M-43 -6C-55 -20 -52 -67 0 -68S55 -20 43 -6C39 5 -39 5 -43 -6Z" fill="${c[0]}"/>${pt.front}`;
+ g+=`<path d="M-43 -6C-55 -20 -52 -67 0 -68S55 -20 43 -6C39 5 -39 5 -43 -6Z" fill="${c[0]}" stroke="${k==='blob'?'#3FA39E':c[1]}" stroke-width="2.4" stroke-linejoin="round"/>${pt.front}`;
  g+=`<ellipse cx="0" cy="-8" rx="37" ry="9" fill="${c[1]}" opacity=".26"/><ellipse cx="0" cy="-17" rx="20" ry="12" fill="${sp.belly}" opacity=".7"/>${pt.deco}`;
- g+=`<ellipse cx="-25" cy="-53" rx="8" ry="11" fill="#fff" opacity=".5" transform="rotate(26 -25 -53)"/><circle cx="-12" cy="-62" r="2.7" fill="#fff" opacity=".8"/>`;
+ g+=`<ellipse cx="-25" cy="-53" rx="8.5" ry="12" fill="#fff" opacity=".62" transform="rotate(26 -25 -53)"/><circle cx="-11" cy="-63" r="3" fill="#fff" opacity=".9"/><path d="M30 -52q6 14 2 30" stroke="#3FA39E" stroke-width="5" stroke-linecap="round" fill="none" opacity=".16"/>`;
  g+=`<ellipse cx="-24.5" cy="-29" rx="6.8" ry="4.3" fill="#FFA7BE" opacity=".78"/><ellipse cx="24.5" cy="-29" rx="6.8" ry="4.3" fill="#FFA7BE" opacity=".78"/>`;
  g+=`<g data-face="${k}" data-look="${look}">${faceInner(m,look)}</g>${pt.nose}`;
  if(out)g+=OUTFITS[out].f();
