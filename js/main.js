@@ -1,5 +1,6 @@
 // ───────── Actions ─────────
 const lvUp=(xp,coins,up,title2)=>{if(up)UI.modal={t:'reward',xp,coins,up,title:title2||'Nouveau niveau !'}};
+const setKind=k=>{const old=SP[petKind()].n.split(' ')[0];if(!S.pet.name||S.pet.name===old)S.pet.name=SP[k].n.split(' ')[0];S.pet.kind=k};
 const A={
  tab:t=>{S.tab=t.dataset.v;save();UI.top=1;render()},
  seg:t=>{S.seg=t.dataset.v;save();render()},
@@ -56,8 +57,13 @@ const A={
  onbDone:()=>{UI.onb=false;save();render()},
  calm:()=>{S.calm=!S.calm;save();render()},
  // pièces
- roomTab:t=>{UI.rv=+t.dataset.v;render()},
- buyItem:t=>{const it=IT[t.dataset.v];if(!it||S.owned.includes(it.id)||S.coins<it.p||lvl(S.xp).l<it.l)return;S.coins-=it.p;S.owned.push(it.id);commitNeeds();S.needs.joy=Math.min(100,S.needs.joy+5);save();toast(it.n+' posé dans la pièce');render()},
+ roomTab:t=>{UI.rv=t.dataset.v==='fete'?'fete':+t.dataset.v;render()},
+ petSheet:()=>{UI.sheet={t:'pets'};render()},
+ pickPet:t=>{setKind(t.dataset.v);save();render()},
+ buyPet:t=>{const k=t.dataset.v,sp=SP[k];if(!sp||S.pet.have.includes(k)||S.coins<sp.p)return;S.coins-=sp.p;S.pet.have.push(k);setKind(k);save();toast(sp.n+' rejoint ton aventure !');render()},
+ wear:t=>{S.pet.outfit=t.dataset.v;save();render()},
+ buyOut:t=>{const k=t.dataset.v,o=OUTSE[k];if(!o||!inSeason(SEAS.find(x=>x.id===o.se))||S.pet.outs.includes(k)||S.coins<o.p)return;S.coins-=o.p;S.pet.outs.push(k);S.pet.outfit=k;save();toast(OUTFITS[k].n+' : adopté !');render()},
+ buyItem:t=>{const it=IT[t.dataset.v];if(!it||S.owned.includes(it.id)||S.coins<it.p||lvl(S.xp).l<it.l)return;if(it.se&&!inSeason(SEAS.find(x=>x.id===it.se)))return;S.coins-=it.p;S.owned.push(it.id);commitNeeds();S.needs.joy=Math.min(100,S.needs.joy+5);save();toast(it.n+' posé dans la pièce');render()},
  pickVar:t=>{S.var[t.dataset.v]=+t.dataset.i;save();render()},
  nextRoom:()=>{if(evolve()){UI.rv=S.room.cur;UI.modal={t:'evolve'};render()}},
  claimBoss:()=>{if(bossHp()<=0&&!S.week.claimed){S.week.claimed=true;S.coins+=80;giveItems({food:3,water:3,toy:2});save();toast('Butin récupéré : +80 étoiles et des cadeaux pour Popi');render()}},
@@ -123,3 +129,11 @@ function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0;newDa
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!UI.run&&!document.querySelector('input:focus,textarea:focus'))render()});
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+// expressions aléatoires : Popi change de tête de temps en temps (sans tout redessiner)
+function randomFace(){const els=document.querySelectorAll('[data-face]');if(!els.length||UI.modal||UI.run||UI.report)return;
+ const base=petMood();if(base!=='attend'&&base!=='content')return;if(UI.fx&&UI.fx.until>Date.now())return;
+ const m=EXPR[Math.floor(Math.random()*EXPR.length)],look=m==='regard'?(Math.random()<.5?-4:4):0,mm=m==='regard'?'attend':m;
+ els.forEach(el=>{el.innerHTML=faceInner(mm,look)});
+ setTimeout(()=>{document.querySelectorAll('[data-face]').forEach(el=>{el.innerHTML=faceInner(petMood(),0)})},1800+Math.random()*600)}
+(function loop(){setTimeout(()=>{randomFace();loop()},3500+Math.random()*3500)})();
