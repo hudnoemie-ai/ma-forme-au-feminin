@@ -163,8 +163,8 @@ nav button.on .ic{animation:navpop .5s}
 @keyframes munch{50%{transform:scaleY(.35)}}
 .popi-orbit{animation:orbit 7s linear infinite}
 @keyframes orbit{to{transform:rotate(360deg)}}
-.hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .8s cubic-bezier(.3,.7,.4,1) infinite}
-@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.93)}45%{transform:translateY(-16px) scale(.95,1.06)}}
+.hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .8s cubic-bezier(.3,.7,.4,1) 3}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.93)}45%{transform:translateY(-10px) scale(.97,1.03)}}
 .idle{transform-box:fill-box;transform-origin:50% 100%;animation:idle 5s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-5px) rotate(-2deg)}70%{transform:translateX(5px) rotate(2deg)}}
 .zz{animation:zz 3s ease-in infinite;opacity:0;font-family:var(--fk);font-weight:600;fill:#6FA9D6}
@@ -352,7 +352,7 @@ nav button.on .ic{animation:navpop .5s}
 .wsc.walking .dust{display:block}.wsc.walking.fast .spds{display:block}
 #wbody{transform-box:fill-box;transform-origin:50% 100%}
 .wsc.walking #wbody{animation:mwalk var(--d,.5s) ease-in-out infinite}
-@keyframes mwalk{0%,100%{transform:translateY(0) scale(1.07,.92) rotate(-2.5deg)}25%{transform:translateY(-10px) scale(.95,1.07) rotate(0)}50%{transform:translateY(0) scale(1.07,.92) rotate(2.5deg)}75%{transform:translateY(-10px) scale(.95,1.07) rotate(0)}}
+@keyframes mwalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .puff{animation:puff .7s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes puff{from{transform:translate(8px,0) scale(.4);opacity:.8}to{transform:translate(-14px,-6px) scale(1.5);opacity:0}}
 .calm .puff{animation:none}

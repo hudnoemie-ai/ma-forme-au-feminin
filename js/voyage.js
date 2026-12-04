@@ -114,7 +114,7 @@ const walkP=(w,now)=>w.from+(w.to-w.from)*ease(Math.min(1,(now-w.t0)/w.dur));
 function walkLoop(tok){const sv=document.getElementById('wsvg');if(tok!==LOOP||!WALK||!sv)return;const w=WALK,now=performance.now();
  if(!setCam(walkP(w,now)))return;
  if(now-w.t0<w.dur){requestAnimationFrame(()=>walkLoop(tok))}else{sv.classList.remove('walking');WALK=null}}
-function afterHome(){const sv=document.getElementById('wsvg');if(!sv)return;try{meetCheck()}catch(e){}const pos=S.trip.pos,now=performance.now();
+function afterHome(){const sv=document.getElementById('wsvg');if(!sv)return;const pos=S.trip.pos,now=performance.now();
  if(WALK&&now-WALK.t0>=WALK.dur)WALK=null;
  if(!WALK||Math.abs(WALK.to-pos)>.01){
   let from=WALK?walkP(WALK,now):(typeof S.trip.shown==='number'?S.trip.shown:Math.max(0,pos-.5));WALK=null;
