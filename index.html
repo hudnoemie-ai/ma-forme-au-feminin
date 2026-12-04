@@ -10,5 +10,5 @@
 </defs></svg>
 <div id="app"></div>
 <script src="js/icons.js"></script><script src="js/data.js"></script><script src="js/poses.js"></script><script src="js/popi.js"></script><script src="js/rooms.js"></script><script src="js/saisons.js"></script><script src="js/core.js"></script><script src="js/analyse.js"></script><script src="js/ui.js"></script><script src="js/voyage.js"></script><script src="js/screens.js"></script><script src="js/main.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){});var rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(rl||!navigator.serviceWorker.controller)return;rl=true;location.reload()});}</script>
 </body></html>
