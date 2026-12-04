@@ -20,7 +20,7 @@ const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 const weekKey=()=>{const d=weekStart();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // Départ à zéro : aucun niveau, aucune donnée d'exemple
 function defaults(){return{v:1,name:'',height:'',weight:'',goalsel:['force','ventre','posture'],lieu:'both',eq:[],care:[],perWeek:2,shift:'matin',inten:'tonique',onboarded:false,obs:0,
- pet:{name:'Popi',kind:'blob',have:['blob'],outfit:'',outs:[]},xp:0,coins:0,inv:{food:2,water:2,toy:1},needs:{food:75,water:75,joy:75,t:Date.now()},stage:1,
+ birth:'',pet:{name:'Popi',kind:'blob',have:['blob'],outfit:'',outs:[]},xp:0,coins:0,inv:{food:2,water:2,toy:1},needs:{food:75,water:75,joy:75,t:Date.now()},stage:1,
  room:{cur:1,done:[]},owned:[],var:{},quests:{d:todayK(),done:[]},rest:'',gift:'',week:{k:weekKey(),xp:0,claimed:false},
  measures:[],history:[],weights:{},wlog:{},draft:{name:'Ma séance',items:[]},saved:[],tab:'home',seg:'prog',pcat:'all',pseg:'rap',
  f:{q:'',zone:'all',coll:'all',lieu:'any',eqSel:[],noEq:false,mine:false,goal:'any',niv:0,sore:0,hideCare:false},calm:false}}
