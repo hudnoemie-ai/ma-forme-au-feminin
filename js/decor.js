@@ -18,7 +18,7 @@ function heroSVG(){const R=curReg(),d=decorLoad(R.id);return d.ready?heroImg(d):
 function heroWait(R){return`<svg id="wsvg_ph" class="sc wsc" viewBox="0 0 360 270" role="img" aria-label="${R.n}"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.sky[0]}"/><stop offset="1" stop-color="${R.sky[1]}"/></linearGradient></defs><rect width="360" height="270" fill="url(#phg)"/><rect y="205" width="360" height="65" fill="${R.h1}" opacity=".85"/><ellipse cx="120" cy="236" rx="60" ry="7" fill="#000" opacity=".07"/><g transform="translate(120 236)"><g transform="scale(.7)">${popi({mood:petMood(),st:S.stage})}</g></g></svg>`}
 function heroImg(d){const r=regIdx(),R=curReg(),m=d.m,id=R.id,p=S.trip.pos,f=fxOn(),mo=petMood(),t=speedTier(),night=isNight(),fy=feetY(d,p/KM_REG);
  const tiles=n=>m.layers[n].tiles.map(x=>`<image href="saisons/${id}/${x.file}" x="${x.x}" y="0" width="${x.w}" height="800" preserveAspectRatio="none"/>`).join('');
- const lay=n=>`<g id="wl_${n}"><g transform="scale(${DK})">${tiles(n)}${n==='near'?d.npcs.filter(q=>q.layer==='near').map(q=>`<g id="npc_${q.id}" transform="translate(${q.x} ${q.y})"><image x="${-150*q.scale}" y="${-380*q.scale}" width="${300*q.scale}" height="${400*q.scale}" href="saisons/personnages/${q.sprite}_idle.webp"/></g>`).join(''):''}</g></g>`;
+ const lay=n=>`<g id="wl_${n}" transform="translate(${(-(p/KM_REG)*m.travel_px_near_layer*m.layers[n].speed*DK).toFixed(1)} 0)"><g transform="scale(${DK})">${tiles(n)}</g></g>`;
  let s=`<svg id="wsvg" class="sc wsc ${t===2?'fast':''}" viewBox="0 0 360 270" role="img" aria-label="${R.n}"><g id="wimg"><image href="saisons/${id}/sky.webp" width="360" height="270" preserveAspectRatio="none"/>`;
  for(const n of m.draw_order)if(n!=='front')s+=lay(n);
  s+=`<g id="wpopi" transform="translate(${PX} ${fy})"><g class="dust">${[0,1,2].map(i=>`<circle class="puff" style="animation-delay:-${i*.2}s" cx="${-34-i*7}" cy="${-4-i*3}" r="${5-i}" fill="#fff" opacity=".7"/>`).join('')}</g><g class="spds">${[0,1,2].map(i=>`<path class="spd" style="animation-delay:-${i*.15}s" d="M-50 ${-18-i*16}h-24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('')}</g><g data-act="petPopi" style="cursor:pointer"><g transform="scale(.7)"><g id="wbody" class="${f?'hop':''}">${popi({mood:mo,st:S.stage})}</g></g></g></g>`;
@@ -36,15 +36,4 @@ function heroImg(d){const r=regIdx(),R=curReg(),m=d.m,id=R.id,p=S.trip.pos,f=fxO
 function setCamImg(p){const d=DEC[curReg().id];if(!d||!d.m)return;const prog=p/KM_REG;
  for(const n of d.m.draw_order){const g=document.getElementById('wl_'+n);if(g)g.setAttribute('transform',`translate(${(-prog*d.m.travel_px_near_layer*d.m.layers[n].speed*DK).toFixed(1)} 0)`)}
  const fy=feetY(d,prog);for(const i of ['wpopi','wfx']){const g=document.getElementById(i);if(g)g.setAttribute('transform',`translate(${PX} ${fy})`)}}
-// les personnages du décor restent immobiles au fond ; certains offrent un cadeau quand Popi les croise
-const GIVERS={marchand:'Le marchand',mamie:'La mamie',bucheron:'Le bûcheron',pecheur:'Le pêcheur',villageoise:'La villageoise',fermier:'Le fermier'};
-function meetCheck(){const d=DEC[curReg().id];if(!d||!d.ready||!S.onboarded)return;const prog=S.trip.pos/KM_REG,key=curReg().id+':'+S.trip.beaten.length;
- if(S.trip.mk!==key){S.trip.mp=S.trip.mk?0:prog;S.trip.mk=key}
- const from=S.trip.mp,T=d.m.travel_px_near_layer,X0=d.m.popi_screen_x;let got=[];
- for(const q of d.npcs){if(q.layer!=='near'||!GIVERS[q.sprite])continue;const pq=(q.x-X0)/T;if(pq>from&&pq<=prog)got.push(q)}
- S.trip.mp=Math.max(from,prog);if(!got.length){save();return}
- const msgs=got.map(q=>{const r=hsh(q.id,3),n=GIVERS[q.sprite];
-  if(q.sprite==='marchand'){const c=8+Math.floor(r*8);S.coins+=c;giveItems({[['food','water','toy'][Math.floor(r*3)%3]]:1});return`${n} te donne ${c} étoiles et un petit cadeau`}
-  const k=q.sprite==='pecheur'||q.sprite==='fermier'||q.sprite==='mamie'?'food':q.sprite==='bucheron'?'water':['food','water','toy'][Math.floor(r*3)%3];giveItems({[k]:1});
-  return`${n} te donne ${k==='food'?'une baie':k==='water'?'une goutte d\'eau':'une balle'}`});
- save();toast(msgs.length>1?`Tu as croisé ${msgs.length} personnes : cadeaux reçus !`:msgs[0])}
+function meetCheck(){}
