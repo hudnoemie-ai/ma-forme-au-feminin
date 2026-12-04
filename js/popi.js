@@ -1,31 +1,81 @@
 // ───────── Popi, le compagnon (blob bleu-vert pastel) + les monstres du boss ─────────
 const INK='#33466B';
+const star5=(x,y,r,c)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.45:r;p+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+' '+(y+k*Math.sin(a)).toFixed(1)}return`<path d="${p}Z" fill="${c}" stroke="#F2B63C" stroke-width="1" stroke-linejoin="round"/>`};
+const heartP=(x,y,k,c)=>`<path d="M${x} ${y+5*k}c-9-5-11-12-6-14 3-1 5 1 6 3 1-2 3-4 6-3 5 2 3 9-6 14z" fill="${c}"/>`;
+const EXPR=['clin','surpris','etoiles','coeur','langue','baille','gene','regard'];
 const popiEyes=(m,look)=>{
- if(m==='dort')return`<path class="pl" d="M-21 -40q7 6 14 0M7 -40q7 6 14 0"/>`;
- if(m==='mange'||m==='content')return`<path class="pl" d="M-21 -37q7-9 14 0M7 -37q7-9 14 0"/>`;
- const e=x=>`<g class="popi-e"><ellipse cx="${x+look}" cy="-40" rx="6" ry="7.8" fill="${INK}"/><circle cx="${x+look-2.1}" cy="-43.2" r="2.5" fill="#fff"/><circle cx="${x+look+2.3}" cy="-36.6" r="1.2" fill="#fff"/></g>`;
+ const arcU=`<path class="pl" d="M-21 -37q7-9 14 0M7 -37q7-9 14 0"/>`,arcD=`<path class="pl" d="M-21 -40q7 6 14 0M7 -40q7 6 14 0"/>`;
+ const e=(x,rx=6,ry=7.8)=>`<g class="popi-e"><ellipse cx="${x+look}" cy="-40" rx="${rx}" ry="${ry}" fill="${INK}"/><circle cx="${x+look-2.1}" cy="-43.2" r="2.5" fill="#fff"/><circle cx="${x+look+2.3}" cy="-36.6" r="1.2" fill="#fff"/></g>`;
+ if(m==='dort')return arcD;
+ if(m==='mange'||m==='content')return arcU;
+ if(m==='baille')return`<path class="pl" d="M-21 -41h14M7 -41h14"/>`;
+ if(m==='clin')return e(-14)+`<path class="pl" d="M7 -38q7-8 14 0"/>`;
+ if(m==='surpris')return e(-14,7.4,9.2)+e(14,7.4,9.2);
+ if(m==='etoiles')return star5(-14,-40,10,'#FFD95A')+star5(14,-40,10,'#FFD95A')+`<circle cx="-16" cy="-43" r="1.8" fill="#fff"/><circle cx="12" cy="-43" r="1.8" fill="#fff"/>`;
+ if(m==='coeur')return heartP(-14,-43,1.1,'#FF6F96')+heartP(14,-43,1.1,'#FF6F96');
+ if(m==='gene')return e(-14)+e(14)+`<path d="M30 -58q-4 6 0 9 4-3 0-9z" fill="#8CD3F5"/>`;
  return e(-14)+e(14)+(m==='triste'?`<path class="pl" d="M-22 -52q7-4 13 1M9 -51q7-5 13-1"/>`:'')};
 const popiMouth=m=>m==='content'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D9566B" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="0" cy="-26.6" rx="3.2" ry="1.9" fill="#FF9FB2"/>`
  :m==='mange'?`<g class="popi-munch"><ellipse cx="0" cy="-29" rx="4.8" ry="4.2" fill="#D9566B" stroke="${INK}" stroke-width="1.7"/></g>`
  :m==='dort'?`<ellipse cx="0" cy="-29.5" rx="2.2" ry="2.6" fill="#E8667A" opacity=".85"/>`
  :m==='triste'?`<path class="pl" d="M-4.5 -27q4.5-4.5 9 0"/>`
+ :m==='surpris'?`<ellipse cx="0" cy="-28.5" rx="3.2" ry="4.2" fill="#D9566B" stroke="${INK}" stroke-width="1.6"/>`
+ :m==='baille'?`<ellipse cx="0" cy="-27" rx="6.5" ry="8" fill="#D9566B" stroke="${INK}" stroke-width="1.7"/><ellipse cx="0" cy="-23.5" rx="3.6" ry="2.6" fill="#FF9FB2"/>`
+ :m==='langue'?`<path class="pl" d="M-6.5 -31q6.5 8 13 0"/><path d="M-2.6 -27.4v5.5a2.6 2.6 0 0 0 5.2 0v-5.5z" fill="#FF8FA6" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`
+ :m==='etoiles'||m==='coeur'?`<path d="M-6.5 -31q6.5 12.5 13 0z" fill="#D9566B" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>`
+ :m==='gene'?`<path class="pl" d="M-6 -29q3-3 6 0t6 0"/>`
  :`<path class="pl" d="M-4.5 -31q4.5 5 9 0"/>`;
 const flower=(x,y,s=1,c='#FFC6D8')=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-4.4" rx="3" ry="4.4" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#FFE27A"/></g>`;
+
+// ───────── les compagnons : même gabarit (pieds à y=0, visage à y≈-40), silhouettes différentes ─────────
+const SP={
+ blob:{n:'Popi le blob',d:'Doux et bleu-vert',p:0,c:['url(#popiG)','#6FB5E2','#93D3EC','#80C3E4'],belly:'#EFFFFA'},
+ chat:{n:'Mochi le chaton',d:'Câlin et malicieux',p:40,c:['#FFE2C6','#F2B58C','#FFD0AC','#F2B58C'],belly:'#FFF7EE'},
+ lapin:{n:'Bouba le lapin',d:'Grandes oreilles, grand cœur',p:60,c:['#F5ECFF','#C9B6EE','#E7D9FA','#D9C8F4'],belly:'#FFFFFF'},
+ panda:{n:'Mimi le panda',d:'Rond comme un nuage',p:80,c:['#FBFBFE','#C9CFDF','#3C4256','#3C4256'],belly:'#FFFFFF'},
+ renard:{n:'Roux le renard',d:'Vif et rigolo',p:100,c:['#FFC896','#EE9A5E','#FFB178','#7A5240'],belly:'#FFF5E8'},
+ grenouille:{n:'Gaga la grenouille',d:'Toujours de bonne humeur',p:120,c:['#BDEFB3','#7FCB8D','#A5E39C','#7FCB8D'],belly:'#F2FFE9'},
+ pingouin:{n:'Pino le pingouin',d:'Un peu frileux, très mignon',p:150,c:['#9DB4F0','#6F88D6','#8AA4EA','#FFB45E'],belly:'#FFFFFF'}};
+const SPK=Object.keys(SP);
+const spParts=k=>{const c=SP[k].c,w=c[0],ears=(l,r)=>l+r;let back='',front='',deco='',nose='';
+ if(k==='chat'){back=`<path d="M40 -12q26-4 22-30" stroke="${c[1]}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  front=`<path d="M-33 -56L-36 -86 -12 -70z" fill="${w}"/><path d="M33 -56L36 -86 12 -70z" fill="${w}"/><path d="M-31 -62L-32 -78 -19 -70z" fill="#FFB3C6"/><path d="M31 -62L32 -78 19 -70z" fill="#FFB3C6"/>`;
+  deco=`<path d="M-4 -70q0 8 3 12M0 -71v10M4 -70q0 8-3 12" stroke="${c[1]}" stroke-width="2.4" stroke-linecap="round" fill="none"/><path class="pl" style="stroke-width:1.3" d="M-27 -33l-13-2M-27 -29l-13 2M27 -33l13-2M27 -29l13 2"/>`;nose=`<path d="M-2.6 -35.5h5.2l-2.6 3z" fill="#FF8FA6"/>`}
+ if(k==='lapin'){back=`<ellipse cx="-15" cy="-96" rx="8.5" ry="25" fill="${w}" transform="rotate(-9 -15 -96)"/><ellipse cx="15" cy="-96" rx="8.5" ry="25" fill="${w}" transform="rotate(9 15 -96)"/><ellipse cx="-15" cy="-96" rx="4.4" ry="19" fill="#FFC1D4" transform="rotate(-9 -15 -96)"/><ellipse cx="15" cy="-96" rx="4.4" ry="19" fill="#FFC1D4" transform="rotate(9 15 -96)"/><circle cx="42" cy="-10" r="8" fill="#fff"/>`;nose=`<path d="M-2.4 -35.5h4.8l-2.4 2.8z" fill="#FF8FA6"/>`}
+ if(k==='panda'){front=`<circle cx="-30" cy="-66" r="11.5" fill="${c[2]}"/><circle cx="30" cy="-66" r="11.5" fill="${c[2]}"/>`;back=`<circle cx="44" cy="-10" r="6" fill="#fff"/>`;deco=`<ellipse cx="-14" cy="-40" rx="11" ry="13" fill="${c[2]}" transform="rotate(18 -14 -40)"/><ellipse cx="14" cy="-40" rx="11" ry="13" fill="${c[2]}" transform="rotate(-18 14 -40)"/>`;nose=`<ellipse cx="0" cy="-34.5" rx="3.4" ry="2.4" fill="${c[2]}"/>`}
+ if(k==='renard'){back=`<path d="M38 -10q30 2 26-34-18 6-30 24z" fill="${c[0]}"/><path d="M64 -44q-4 14-16 16 6-6 6-14z" fill="#fff"/>`;
+  front=`<path d="M-34 -58L-38 -90 -12 -70z" fill="${c[0]}"/><path d="M34 -58L38 -90 12 -70z" fill="${c[0]}"/><path d="M-33 -66L-35 -83 -21 -72z" fill="${c[3]}"/><path d="M33 -66L35 -83 21 -72z" fill="${c[3]}"/>`;
+  deco=`<ellipse cx="0" cy="-27" rx="17" ry="11" fill="#fff" opacity=".92"/><path d="M-40 -36l-9 3 9 7zM40 -36l9 3-9 7z" fill="#fff"/>`;nose=`<ellipse cx="0" cy="-34.5" rx="3" ry="2.2" fill="#5A3F36"/>`}
+ if(k==='grenouille'){back=`<circle cx="-22" cy="-70" r="14" fill="${c[0]}"/><circle cx="22" cy="-70" r="14" fill="${c[0]}"/>`;front=`<ellipse cx="-26" cy="-76" rx="4" ry="6" fill="#fff" opacity=".55" transform="rotate(25 -26 -76)"/>`;deco=`<circle cx="-20" cy="-56" r="2.4" fill="#6FBF80" opacity=".7"/><circle cx="-12" cy="-62" r="1.8" fill="#6FBF80" opacity=".7"/><circle cx="19" cy="-58" r="2.2" fill="#6FBF80" opacity=".7"/>`}
+ if(k==='pingouin'){back=`<ellipse cx="-44" cy="-26" rx="7" ry="15" fill="${c[1]}" transform="rotate(20 -44 -26)"/><ellipse cx="44" cy="-26" rx="7" ry="15" fill="${c[1]}" transform="rotate(-20 44 -26)"/>`;deco=`<path d="M-26 -62q26-22 52 0 0 28-26 28T-26 -62z" fill="#fff" opacity=".96"/>`;nose=`<path d="M-4.5 -36q4.5-3 9 0l-4.5 6z" fill="#FFB45E" stroke="#E8923A" stroke-width="1" stroke-linejoin="round"/>`}
+ return{back,front,deco,nose}};
+// accessoires (tenues) : se posent sur la tête
+const OUTFITS={
+ bonnet:{n:'Bonnet de Noël',f:()=>`<g transform="translate(2 -68) rotate(8)"><path d="M-22 0q4-30 24-34 14 3 20 34z" fill="#E8556A"/><path d="M-24 0q24 8 46 0l1-7q-24 8-48 0z" fill="#fff"/><circle cx="2" cy="-35" r="6.5" fill="#fff"/></g>`},
+ sorciere:{n:'Chapeau de sorcière',f:()=>`<g transform="translate(0 -69) rotate(-6)"><ellipse cx="0" cy="0" rx="30" ry="6" fill="#6E58B8"/><path d="M-16 -1q2-24 10-34 4 8 10 34z" fill="#8A72D8"/><rect x="-16" y="-8" width="24" height="5" fill="#FFB35E"/></g>`},
+ noeud:{n:'Nœud Saint-Valentin',f:()=>`<g transform="translate(-24 -66) rotate(-18)"><path d="M0 0L-13-8v16zM0 0L13-8v16z" fill="#FF7FA6"/><circle r="4" fill="#FF5D8E"/></g>`},
+ oreilles:{n:'Serre-tête de Pâques',f:()=>`<path d="M-26 -62q26-18 52 0" stroke="#FFD0E2" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="-82" rx="5.6" ry="16" fill="#FFE3EE" transform="rotate(-12 -14 -82)"/><ellipse cx="14" cy="-82" rx="5.6" ry="16" fill="#FFE3EE" transform="rotate(12 14 -82)"/><ellipse cx="-14" cy="-82" rx="2.8" ry="11" fill="#FFB3CB" transform="rotate(-12 -14 -82)"/><ellipse cx="14" cy="-82" rx="2.8" ry="11" fill="#FFB3CB" transform="rotate(12 14 -82)"/>`},
+ lunettes:{n:'Lunettes de soleil',f:()=>`<g><rect x="-24" y="-47" width="20" height="14" rx="6" fill="#3B3F66" opacity=".92"/><rect x="4" y="-47" width="20" height="14" rx="6" fill="#3B3F66" opacity=".92"/><path d="M-4 -42h8" stroke="#3B3F66" stroke-width="2.4"/><path d="M-21 -45l7-1" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g>`}};
+const petKind=()=>{try{return(S.pet&&S.pet.kind&&SP[S.pet.kind])?S.pet.kind:'blob'}catch(e){return'blob'}};
+const petOutfit=()=>{try{return S.pet&&S.pet.outfit&&OUTFITS[S.pet.outfit]?S.pet.outfit:''}catch(e){return''}};
+const faceInner=(m,look)=>popiEyes(m,look)+popiMouth(m);
 function popi(o={}){
- const m=o.mood||'attend',st=Math.max(1,Math.min(4,o.st||1)),look=o.look||0;
+ const m=o.mood||'attend',st=Math.max(1,Math.min(4,o.st||1)),look=o.look||0,k=o.kind&&SP[o.kind]?o.kind:petKind(),out=o.outfit!==undefined?o.outfit:petOutfit(),sp=SP[k],c=sp.c,pt=spParts(k),hat=out&&out!=='lunettes'&&out!=='noeud';
  let g='';
  if(st>=4)g+=`<g transform="translate(0 -40)"><g class="popi-orbit">${[0,120,240].map(a=>`<path d="M0 -62l2.4 5.6 5.8 2.2-5.8 2.2-2.4 5.6-2.4-5.6-5.8-2.2 5.8-2.2z" fill="#FFE27A" transform="rotate(${a})"/>`).join('')}</g></g>`;
- g+=`<ellipse cx="0" cy="5" rx="36" ry="6.5" fill="#3A5A7A" opacity=".14"/><ellipse cx="-17" cy="1" rx="10.5" ry="5.6" fill="#80C3E4"/><ellipse cx="17" cy="1" rx="10.5" ry="5.6" fill="#80C3E4"/>`;
- g+=`<g class="popi-b">`;
- g+=`<ellipse class="popi-arm" cx="-39" cy="-25" rx="6.5" ry="10" fill="#93D3EC" transform="rotate(28 -39 -25)"/><ellipse class="popi-arm r" cx="39" cy="-25" rx="6.5" ry="10" fill="#93D3EC" transform="rotate(-28 39 -25)"/>`;
- g+=`<path d="M-38 -5C-46 -36 -31 -74 0 -74S46 -36 38 -5C35 5 -35 5 -38 -5Z" fill="url(#popiG)"/>`;
- g+=`<ellipse cx="0" cy="-8" rx="31" ry="9" fill="#6FB5E2" opacity=".22"/><ellipse cx="0" cy="-17" rx="20" ry="12" fill="#EFFFFA" opacity=".62"/>`;
- g+=`<ellipse cx="-19" cy="-57" rx="7.5" ry="12" fill="#fff" opacity=".6" transform="rotate(28 -19 -57)"/><circle cx="-8" cy="-67" r="2.6" fill="#fff" opacity=".85"/><circle cx="-29" cy="-44" r="1.7" fill="#fff" opacity=".7"/>`;
+ const foot=k==='pingouin'?c[3]:k==='panda'?c[2]:k==='renard'?c[3]:c[3];
+ g+=`<ellipse cx="0" cy="5" rx="36" ry="6.5" fill="#3A5A7A" opacity=".14"/><ellipse cx="-17" cy="1" rx="10.5" ry="5.6" fill="${foot}"/><ellipse cx="17" cy="1" rx="10.5" ry="5.6" fill="${foot}"/>`;
+ g+=`<g class="popi-b">${pt.back}`;
+ g+=`<ellipse class="popi-arm" cx="-39" cy="-25" rx="6.5" ry="10" fill="${c[2]}" transform="rotate(28 -39 -25)"/><ellipse class="popi-arm r" cx="39" cy="-25" rx="6.5" ry="10" fill="${c[2]}" transform="rotate(-28 39 -25)"/>`;
+ g+=`<path d="M-38 -5C-46 -36 -31 -74 0 -74S46 -36 38 -5C35 5 -35 5 -38 -5Z" fill="${c[0]}"/>${pt.front}`;
+ g+=`<ellipse cx="0" cy="-8" rx="31" ry="9" fill="${c[1]}" opacity=".26"/><ellipse cx="0" cy="-17" rx="20" ry="12" fill="${sp.belly}" opacity=".7"/>${pt.deco}`;
+ g+=`<ellipse cx="-19" cy="-57" rx="7.5" ry="12" fill="#fff" opacity=".5" transform="rotate(28 -19 -57)"/><circle cx="-8" cy="-67" r="2.6" fill="#fff" opacity=".8"/>`;
  g+=`<ellipse cx="-24.5" cy="-29" rx="6.8" ry="4.3" fill="#FFA7BE" opacity=".78"/><ellipse cx="24.5" cy="-29" rx="6.8" ry="4.3" fill="#FFA7BE" opacity=".78"/>`;
- g+=popiEyes(m,look)+popiMouth(m);
- if(st>=2)g+=`<g class="popi-leaf"><path d="M0 -72q-2-8 2-15" stroke="#5FB985" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M2 -87q-15-11-24 1 9 9 24-1z" fill="#8EE0A5"/><path d="M2 -87q14-12 24-1-9 9-24 1z" fill="#6CCB93"/><path d="M-3 -88q-8-2-14 0" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round" fill="none"/></g>`;
+ g+=`<g data-face="${k}" data-look="${look}">${faceInner(m,look)}</g>${pt.nose}`;
+ if(out)g+=OUTFITS[out].f();
+ if(st>=2&&!hat&&k!=='lapin'&&k!=='grenouille')g+=`<g class="popi-leaf"><path d="M0 -72q-2-8 2-15" stroke="#5FB985" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M2 -87q-15-11-24 1 9 9 24-1z" fill="#8EE0A5"/><path d="M2 -87q14-12 24-1-9 9-24 1z" fill="#6CCB93"/></g>`;
  if(st>=3)g+=flower(-27,-63,.95,'#FFC6D8')+flower(-17,-69,.6,'#fff');
- if(st>=4)g+=`<g transform="translate(15 -70) rotate(14)"><path d="M-10 0l2.5-9 5 5 2.5-8 2.5 8 5-5 2.5 9z" fill="#FFD95A" stroke="#F2B63C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-3.6" r="1.7" fill="#FF8FA6"/></g>`;
+ if(st>=4&&!hat)g+=`<g transform="translate(15 -70) rotate(14)"><path d="M-10 0l2.5-9 5 5 2.5-8 2.5 8 5-5 2.5 9z" fill="#FFD95A" stroke="#F2B63C" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-3.6" r="1.7" fill="#FF8FA6"/></g>`;
  g+=`</g>`;
  if(m==='dort')g+=`<g><text class="zz" x="28" y="-58" font-size="14">z</text><text class="zz b" x="34" y="-68" font-size="11">z</text><text class="zz c" x="22" y="-72" font-size="9">z</text></g>`;
  return`<g class="${m==='content'||m==='mange'?'pcheer':''}">${g}</g>`}

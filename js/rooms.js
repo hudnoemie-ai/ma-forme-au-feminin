@@ -101,7 +101,7 @@ function roomPopi(room,mood,st){const[x,y]=room.id===3?[4.6,5.8]:[5.2,5.7],[X,Y]
 function roomSVG(id,o={}){const room=roomOf(id),own=S.owned,L=lvl(S.xp),ctx={L:L.l,pct:L.cur/L.max};
  let s=`<svg viewBox="0 0 360 300" class="scene" role="img" aria-label="${room.n}">`+room.bg();
  const its=room.items.filter(i=>own.includes(i.id)),wall=its.filter(i=>i.wall),flo=its.filter(i=>!i.wall).sort((a,b)=>a.d-b.d);
- s+=wall.map(i=>i.f(itemColor(i),ctx)).join('')+flo.map(i=>i.f(itemColor(i),ctx)).join('');
+ const sit=(typeof SITEMS!=='undefined'?SITEMS:[]).filter(i=>own.includes(i.id));s+=wall.concat(sit.filter(i=>i.wall)).map(i=>i.f(itemColor(i),ctx)).join('')+flo.concat(sit.filter(i=>!i.wall)).sort((a,b)=>a.d-b.d).map(i=>i.f(itemColor(i),ctx)).join('');
  if(!o.noGhost)for(const i of room.items)if(!own.includes(i.id)){const[X,Y]=P(i.a[0],i.a[1],Math.min(i.a[2],i.wall?i.a[2]:0));s+=`<g class="twinkle tw" style="animation-delay:-${(i.d*.6)%3}s"><circle cx="${X}" cy="${Y}" r="9" fill="#fff" opacity=".55"/><path d="M${X-4} ${Y}h8M${X} ${Y-4}v8" stroke="#6FA9D6" stroke-width="2" stroke-linecap="round"/></g>`}
  if(!o.noPopi)s+=`<g data-act="petPopi" style="cursor:pointer">${roomPopi(room,o.mood||petMood(),S.stage)}${o.fx||''}</g>`;
  return s+'</svg>'}

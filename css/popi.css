@@ -324,3 +324,10 @@ nav button.on .ic{animation:navpop .5s}
 .walkb{animation:walkb .55s ease-in-out infinite}
 @keyframes walkb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .stage .rst{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.9);font-size:12px}
+
+.stage .rst2{position:absolute;right:12px;top:68px;background:rgba(255,255,255,.92);font-size:12px;z-index:2}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{background:#fff;border-radius:22px;padding:10px 8px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 4px 14px rgba(80,140,160,.12)}
+.pcard.cur{outline:3px solid #8FD9D2}
+.pcard>svg{width:100%;height:118px}
+.pcard b{font-family:var(--fk);font-size:14px}
