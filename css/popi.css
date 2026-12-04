@@ -356,3 +356,10 @@ nav button.on .ic{animation:navpop .5s}
 .puff{animation:puff .7s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes puff{from{transform:translate(8px,0) scale(.4);opacity:.8}to{transform:translate(-14px,-6px) scale(1.5);opacity:0}}
 .calm .puff{animation:none}
+
+/* préparation de séance */
+.steps.prep li b{font-weight:700}
+.gear{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--lav);background:#fff;font:inherit;color:inherit;cursor:pointer;min-height:52px}
+.gear .bx{width:26px;height:26px;border-radius:9px;border:2px solid #C9D3E3;display:grid;place-items:center;flex:none;background:#fff;color:#fff}
+.gear.on{border-color:var(--rose-d);background:var(--rose)}
+.gear.on .bx{background:var(--rose-d);border-color:var(--rose-d)}
