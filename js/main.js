@@ -149,11 +149,12 @@ document.addEventListener('change',async ev=>{const t=ev.target,d=t.dataset||{};
  const k=d.bind;if(!k||['q','dname','pname'].includes(k))return;S[k]=k==='name'?t.value:(t.value===''?'':parseFloat(t.value));save();render()});
 
 // ───────── Rendu ─────────
-function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0;newDay();
+const SCR=['#main','#sheet','.repscr main','.run main','.wiz'];
+function render(){const app=$('#app'),st=$('#main')?$('#main').scrollTop:0,sv=SCR.map(q=>{const e=$(q);return e?e.scrollTop:0}),wy=window.scrollY;newDay();
  const body=({home,seances,exos,piece,profil}[S.tab]||home)();
  app.classList.toggle('calm',!!S.calm);
  app.innerHTML=`<main id="main">${body}</main>${nav()}${UI.sheet?sheetHTML():''}${UI.run?runHTML():''}${UI.report?reportHTML():''}${!S.onboarded?wizHTML():(UI.onb?equipHTML():'')}${UI.modal?modalHTML():''}${UI.view?`<div class="imgview" data-act="closeImg"><img data-img="${UI.view}" alt="Capture d'écran"></div>`:''}`;
- const m=$('#main');if(m){m.scrollTop=UI.top?0:st}UI.top=0;startAnims();hydrateImgs();if(S.tab==='home')afterHome();try{syncWake()}catch(e){}
+ const top=UI.top;UI.top=0;const back=()=>{SCR.forEach((q,i)=>{const e=$(q);if(e&&!(top&&i===0))e.scrollTop=sv[i]});const m=$('#main');if(m)m.scrollTop=top?0:st;if(!top&&wy)window.scrollTo(0,wy)};back();requestAnimationFrame(back);startAnims();hydrateImgs();if(S.tab==='home')afterHome();try{syncWake()}catch(e){}
  if(UI.giftToast){UI.giftToast=false;toast(`Cadeau du jour : 1 baie et 1 goutte pour ${PN()}`)}}
 document.addEventListener('visibilitychange',()=>{if(UI.run){if(!document.hidden){if(UI.tmTick)UI.tmTick();try{tickClock()}catch(e){}}syncWake();return}if(!document.hidden&&!UI.run&&!document.querySelector('input:focus,textarea:focus'))render()});
 render();
