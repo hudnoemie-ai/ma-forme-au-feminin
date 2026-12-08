@@ -3,6 +3,10 @@
 ## À venir
 - Piste : nouveau style Popi pour les boutons, les cartes et les icônes de toute l'appli
 
+## 0.18 — 2026-12-08 — Dossier icons
+### Nouveautés
+- Les logos et pictogrammes sont rangés dans le dossier icons : icône de l'appli en deux tailles et bibliothèque des pictogrammes.
+
 ## 0.17 — 2026-12-08 — Journal des versions
 ### Nouveautés
 - Ajout du fichier CHANGELOG.md avec tout l'historique des versions.
