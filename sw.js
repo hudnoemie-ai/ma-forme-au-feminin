@@ -1,5 +1,5 @@
-const C='popi-v17';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','css/popi.css','js/icons.js','js/data.js','js/poses.js','js/mechants.js','js/popi.js','js/rooms.js','js/saisons.js','js/core.js','js/analyse.js','js/ui.js','js/voyage.js','js/decor.js','js/screens.js','js/main.js'];
+const C='popi-v18';
+const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','css/popi.css','icons/icons.js','js/data.js','js/poses.js','js/mechants.js','js/popi.js','js/rooms.js','js/saisons.js','js/core.js','js/analyse.js','js/ui.js','js/voyage.js','js/decor.js','js/screens.js','js/main.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // réseau d'abord (toujours la dernière version), cache en secours hors ligne
